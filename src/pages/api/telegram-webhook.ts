@@ -10,6 +10,7 @@ const PREMIUM_1_12_CHAT_ID = import.meta.env.PREMIUM_1_12_CHAT_ID || '-100395141
 const UZGETS_CHAT_ID = import.meta.env.UZGETS_CHAT_ID || '-1003986767336';
 const PREMIUM24_CHAT_ID = import.meta.env.PREMIUM24_CHAT_ID || '-1004462532058';
 const REFERRAL_CHAT_ID = import.meta.env.REFERRAL_CHAT_ID || '-1004335921186';
+const UDONAT_CHAT_ID = import.meta.env.UDONAT_CHAT_ID || '-1005652492510'; // "Udonat | Orders" (01.12.2026)
 
 interface TelegramUpdate {
   update_id?: number;
@@ -108,6 +109,34 @@ function parsePremiumMessage(text: string) {
   };
 }
 
+function parseDonatMessage(text: string) {
+  // Donat xabari (StarsJoy, UzGets, UDONAT kanallari bir xil format; "📈 Foyda" faqat UDONAT'da):
+  // 🎮 Yangi donat sotildi!
+  // 📦 Order: #4 · UDONAT · udonat.uz
+  // 🕹 PUBG Mobile: 660 UC
+  // 👤 52358874906 · nik
+  // 💰 Summa: 126,350 so'm
+  // 📈 Foyda: 16,481 so'm
+  // ✅ Status: Yetkazildi
+  const orderMatch = text.match(/#(\d+)/);
+  const itemMatch = text.match(/🕹\s*([^\n]+)/);
+  const priceMatch = text.match(/💰\s*Summa:\s*([\d\s,.]+)\s*so['']m/i);
+  const profitMatch = text.match(/📈\s*Foyda:\s*(-?[\d\s,.]+)\s*so['']m/i);
+  const statusMatch = text.match(/✅\s*Status:\s*(.+)/);
+  if (!priceMatch) return null;
+  const num = (v: string) => parseInt(v.replace(/[\s,.]/g, ''), 10);
+  return {
+    orderNumber: orderMatch?.[1] || '',
+    type: 'donat' as const,
+    username: '', // o'yinchi ID Telegram username emas, top xaridorlarga aralashmasin
+    amount: itemMatch?.[1]?.trim() || '',
+    price: num(priceMatch[1]),
+    profit: profitMatch ? num(profitMatch[1]) : null,
+    transactionId: '',
+    status: statusMatch?.[1]?.trim() || 'Yetkazildi',
+  };
+}
+
 function parsePremium112Message(text: string) {
   // Premium: 12 oy
   // Narxi: 320,000
@@ -170,35 +199,12 @@ function bonusSourceFromHeader(text: string): 'starsjoy' | 'premium24' | 'uzgets
   return null;
 }
 
-function parseDonatMessage(text: string) {
-  // 🎮 Yangi donat sotildi!
-  // 📦 Order: #22883 · StarsJoy · donat.starsjoy.uz
-  // 🕹 Free Fire: 110
-  // 👤 10474250092 · Nik
-  // 💰 Summa: 12,150 so'm
-  // ✅ Status: Yetkazildi
-  const orderMatch = text.match(/#(\d+)/);
-  const itemMatch = text.match(/🕹\s*([^\n]+)/);
-  const priceMatch = text.match(/💰\s*Summa:\s*([\d\s,.]+)\s*so['']m/i);
-  const statusMatch = text.match(/✅\s*Status:\s*(.+)/);
-  if (!priceMatch) return null;
-  return {
-    orderNumber: orderMatch?.[1] || '',
-    type: 'donat' as const,
-    username: '', // o'yinchi ID Telegram username emas — top xaridorlarga aralashmasin
-    amount: itemMatch?.[1]?.trim() || '',
-    price: parseInt(priceMatch[1].replace(/[\s,.]/g, ''), 10),
-    transactionId: '',
-    status: statusMatch?.[1]?.trim() || 'Yetkazildi',
-  };
-}
-
 function parseOrderMessage(text: string, isPremium112: boolean = false) {
   // Premium 1/12 kanal — boshqa format (no emojis)
   if (isPremium112) {
     return parsePremium112Message(text);
   }
-  // Donat: 🎮 Yangi donat sotildi! (Stars/Gift tekshiruvidan oldin)
+  // Donat: 🎮 Yangi donat sotildi! (Stars/Gift tekshiruvidan oldin; SJ, UZ va UDONAT kanallari)
   if (text.includes('donat sotildi')) {
     return parseDonatMessage(text);
   }
@@ -250,6 +256,7 @@ export const POST: APIRoute = async ({ request }) => {
     const isUzgets = chatId === UZGETS_CHAT_ID;
     const isPremium24 = chatId === PREMIUM24_CHAT_ID;
     const isReferral = chatId === REFERRAL_CHAT_ID;
+    const isUdonat = chatId === UDONAT_CHAT_ID;
 
     // DEBUG: log incoming chat_id va text
     console.log('[WEBHOOK] chat_id=' + chatId + ' | premium_send=' + isPremiumSend + ' | premium_1_12=' + isPremium112 + ' | uzgets=' + isUzgets);
@@ -274,7 +281,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Bonus yechish — chiqim: sotuvga kirmaydi, o'z loyihasining foydasidan ayiriladi.
     // Orders kanallari deploy davridagi eski xabarlar uchun qoldirilgan.
-    if (text.includes('User bonus oldi') && !isPremiumSend && !isPremium112) {
+    if (text.includes('User bonus oldi') && !isPremiumSend && !isPremium112 && !isUdonat) {
       const bonus = parseBonusMessage(text);
       const source = isReferral
         ? bonusSourceFromHeader(text)
@@ -306,6 +313,20 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     console.log('[WEBHOOK] parsed:', JSON.stringify(order));
+
+    // UDONAT kanali: o'z type'i bilan (udonat_donat, udonat_stars, udonat_premium); gift yo'q
+    if (isUdonat) {
+      if (order.type === 'gift') {
+        return new Response(JSON.stringify({ ok: true, skipped: true, reason: 'udonat has no gift', chatId }), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      order.type = ('udonat_' + order.type) as any;
+      await addOrder({ ...order, timestamp, msgKey });
+      return new Response(JSON.stringify({ ok: true, order: order.type, number: order.orderNumber }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
     // Premium Send kanalidan kelgan buyurtmalar: Stars xabari bo'lsa 'premium_send_stars'
     // (yangi — 50 stars/15 000 so'm, foyda 2 admin o'rtasida 50/50), aks holda (Premium

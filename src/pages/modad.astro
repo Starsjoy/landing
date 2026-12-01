@@ -297,6 +297,7 @@ if (authenticated && !dbReady) {
               <a data-section="profit" data-source="premium_send" onclick="showSection('profit','premium_send')"><span class="dd-label">Premium Send</span></a>
               <a data-section="profit" data-source="uzgets" onclick="showSection('profit','uzgets')"><span class="dd-label">Uzgets</span></a>
               <a data-section="profit" data-source="premium24" onclick="showSection('profit','premium24')"><span class="dd-label">Premium24</span></a>
+              <a data-section="profit" data-source="udonat" onclick="showSection('profit','udonat')"><span class="dd-label">UDONAT</span></a>
               <a data-section="profit" data-source="all" onclick="showSection('profit','all')"><span class="dd-label">Umumiy</span></a>
             </div>
           </div>
@@ -3415,10 +3416,13 @@ if (authenticated && !dbReady) {
         if (type === 'premium24_gift') return { pill: 'pill-uzgets_stars', label: 'P24 Gift' };
         if (type === 'donat') return { pill: 'pill-gift', label: 'Donat' };
         if (type === 'uzgets_donat') return { pill: 'pill-uzgets_stars', label: 'UZ Donat' };
+        if (type === 'udonat_donat') return { pill: 'pill-uzgets_premium', label: 'UD Donat' };
+        if (type === 'udonat_stars') return { pill: 'pill-uzgets_stars', label: 'UD Stars' };
+        if (type === 'udonat_premium') return { pill: 'pill-uzgets_premium', label: 'UD Premium' };
         return { pill: 'pill-premium', label: 'Premium' };
       }
 
-      var sourceLabels = { starsjoy: 'Starsjoy', premium_send: 'Premium Send', uzgets: 'Uzgets', premium24: 'Premium24', all: 'Umumiy' };
+      var sourceLabels = { starsjoy: 'Starsjoy', premium_send: 'Premium Send', uzgets: 'Uzgets', premium24: 'Premium24', udonat: 'UDONAT', all: 'Umumiy' };
 
       function renderSales() {
         var o = statsData.orders;
@@ -3750,14 +3754,15 @@ if (authenticated && !dbReady) {
         // 'uzgets' ko'rinishida ma'lumot orders ichida, 'all' da esa alohida so'rovdan
         var uz = calcUzgets(currentSource === 'uzgets' ? ov : uzgetsOv);
         var p24Profit = ov.p24Profit || 0;
-        var jamiProfit = starsjoyProfit + uz.total + psProfitTotal + p24Profit;
+        var udProfit = ov.udProfit || 0;
+        var jamiProfit = starsjoyProfit + uz.total + psProfitTotal + p24Profit + udProfit;
 
         var isAll = currentSource === 'all';
         var cardsEl = document.querySelector('.profit-cards');
-        var bonusBase = isAll ? jamiProfit : currentSource === 'premium24' ? p24Profit
+        var bonusBase = isAll ? jamiProfit : currentSource === 'premium24' ? p24Profit : currentSource === 'udonat' ? udProfit
           : currentSource === 'uzgets' ? uz.total : currentSource === 'premium_send' ? psProfitTotal : starsjoyProfit;
         var bonusCardHTML = `
-            <div class="profit-card profit-bonus">
+            <div class="profit-card profit-bonus"${isAll ? ' style="grid-column:auto"' : ''}>
               <div class="pc-label">Bonus ayrilganda</div>
               <div class="pc-value">${fmtMoney(bonusBase - bonusCost)}</div>
               <div class="pc-sub">so'm qoldi: ${fmtMoney(bonusBase)} - ${fmtMoney(bonusCost)} bonus (${fmtMoney(ov.bonusStars || 0)} ⭐, ${ov.bonusCount || 0} ta)</div>
@@ -3797,24 +3802,31 @@ if (authenticated && !dbReady) {
               <div class="pc-value">${fmtMoney(p24Profit)}</div>
               <div class="pc-sub">so'm sof foyda</div>
             </div>
+            <div class="profit-card profit-sub">
+              <div class="pc-label">UDONAT</div>
+              <div class="pc-value">${fmtMoney(udProfit)}</div>
+              <div class="pc-sub">so'm sof foyda (donat + Stars/Premium)</div>
+            </div>
             <div class="profit-card">
               <div class="pc-label">Umumiy daromad</div>
-              <div class="pc-value pc-dim">${fmtMoney(revenue + uzExtraRevenue + (ov.p24Revenue || 0))}</div>
+              <div class="pc-value pc-dim">${fmtMoney(revenue + uzExtraRevenue + (ov.p24Revenue || 0) + (ov.udRevenue || 0))}</div>
               <div class="pc-sub">so'm — barcha yo'nalishlar</div>
             </div>
             <div class="profit-card">
               <div class="pc-label">Buyurtmalar</div>
-              <div class="pc-value pc-dim">${ov.totalOrders + uzExtraOrders + (ov.p24Orders || 0)}</div>
+              <div class="pc-value pc-dim">${ov.totalOrders + uzExtraOrders + (ov.p24Orders || 0) + (ov.udOrders || 0)}</div>
               <div class="pc-sub">ta — barcha yo'nalishlar</div>
             </div>` + bonusCardHTML;
         } else {
           var profit = currentSource === 'starsjoy' ? starsjoyProfit
             : currentSource === 'premium_send' ? psProfitTotal
             : currentSource === 'premium24' ? p24Profit
+            : currentSource === 'udonat' ? udProfit
             : uz.total;
           var profitLabel = currentSource === 'premium_send' ? "Sof foyda (10% + Stars 1/6)" :
             currentSource === 'starsjoy' ? 'Sof foyda (12%/10%)' :
-            currentSource === 'premium24' ? 'Sof foyda (Stars + Premium)' : 'Sof foyda (10% + fixed)';
+            currentSource === 'premium24' ? 'Sof foyda (Stars + Premium)' :
+            currentSource === 'udonat' ? 'Sof foyda (donat + Stars 12% + Premium 10%)' : 'Sof foyda (10% + fixed)';
           cardsEl.className = 'profit-cards';
           cardsEl.innerHTML = `
             <div class="profit-card profit-main">
@@ -3863,6 +3875,12 @@ if (authenticated && !dbReady) {
           + p24Row('P24 Premium 6 oy', (ov.p246Count || 0) + ' ta', (ov.p246Count || 0) * p24Rates[6])
           + p24Row('P24 Premium 12 oy', (ov.p2412Count || 0) + ' ta', (ov.p2412Count || 0) * p24Rates[12]);
 
+        // UDONAT: donat aniq foyda (sotuv − StarsPaymee tannarxi), Stars 12%, Premium 10% (narx StarsJoy bilan bir xil)
+        var udRows = `
+            <div class="pb-row"><span class="pb-dot" style="background:#a78bfa"></span><span class="pb-name">UD Donat</span><span class="pb-revenue">${fmtMoney(ov.udDonatRevenue || 0)} so'm · ${ov.udDonatCount || 0} ta</span><span class="pb-arrow">&rarr;</span><span class="pb-profit">${fmtMoney(ov.udDonatProfit || 0)} so'm (aniq)</span></div>
+            <div class="pb-row"><span class="pb-dot" style="background:#facc15"></span><span class="pb-name">UD Stars</span><span class="pb-revenue">${fmtMoney(ov.udStarsRevenue || 0)} so'm</span><span class="pb-arrow">&rarr;</span><span class="pb-profit">${fmtMoney(ov.udStarsProfit || 0)} so'm (12%)</span></div>
+            <div class="pb-row"><span class="pb-dot" style="background:#c084fc"></span><span class="pb-name">UD Premium</span><span class="pb-revenue">${fmtMoney(ov.udPremiumRevenue || 0)} so'm</span><span class="pb-arrow">&rarr;</span><span class="pb-profit">${fmtMoney(ov.udPremiumProfit || 0)} so'm (10%)</span></div>`;
+
         var breakdownHTML = '<div class="pb-header">Tafsilot</div>';
         if (isAll) {
           breakdownHTML += `<div class="pb-group">Starsjoy<span class="pb-group-sum">${fmtMoney(starsjoyProfit)} so'm</span></div>`
@@ -3872,7 +3890,9 @@ if (authenticated && !dbReady) {
             + `<div class="pb-group">Premium Send<span class="pb-group-sum">${fmtMoney(psProfitTotal)} so'm</span></div>`
             + psRows
             + `<div class="pb-group">Premium24<span class="pb-group-sum">${fmtMoney(p24Profit)} so'm</span></div>`
-            + p24Rows;
+            + p24Rows
+            + `<div class="pb-group">UDONAT<span class="pb-group-sum">${fmtMoney(udProfit)} so'm</span></div>`
+            + udRows;
         } else if (currentSource === 'starsjoy') {
           breakdownHTML += sjRows;
         } else if (currentSource === 'premium_send') {
@@ -3881,6 +3901,8 @@ if (authenticated && !dbReady) {
           breakdownHTML += uzRows;
         } else if (currentSource === 'premium24') {
           breakdownHTML += p24Rows;
+        } else if (currentSource === 'udonat') {
+          breakdownHTML += udRows;
         }
         document.querySelector('.profit-breakdown').innerHTML = breakdownHTML;
       }
@@ -5113,8 +5135,9 @@ if (authenticated && !dbReady) {
         if (currentSource === 'starsjoy') return starsjoyProfit;
         if (currentSource === 'premium_send') return psProfit - (ov.bonusCost || 0);
         if (currentSource === 'premium24') return (ov.p24Profit || 0) - (ov.bonusCost || 0);
+        if (currentSource === 'udonat') return ov.udProfit || 0;
         if (currentSource === 'uzgets') return calcUzgets(ov).total - (ov.bonusCost || 0);
-        return starsjoyProfit + psProfit + calcUzgets(uzOv).total + (ov.p24Profit || 0);
+        return starsjoyProfit + psProfit + calcUzgets(uzOv).total + (ov.p24Profit || 0) + (ov.udProfit || 0);
       }
 
       function mqsOrdersOf(ov, uzOv) {
@@ -5123,7 +5146,7 @@ if (authenticated && !dbReady) {
         // uzOv.totalOrders cutoff'dan keyingi Premium Send buyurtmalarini ham o'z ichiga oladi —
         // ular ov.totalOrders'da allaqachon bor, shu qismni ikki marta qo'shmaslik uchun ayiramiz.
         if (currentSource === 'all' && uzOv) n += (uzOv.totalOrders || 0) - (uzOv.psCount || 0);
-        if (currentSource === 'all') n += ov.p24Orders || 0;
+        if (currentSource === 'all') n += (ov.p24Orders || 0) + (ov.udOrders || 0);
         return n;
       }
 

@@ -59,6 +59,8 @@ export async function initDB() {
   // Telegram webhook retry'da bir xil xabar ikki marta yozilmasligi uchun
   await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS msg_key TEXT`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_msg_key ON orders(msg_key)`;
+  // Aniq foyda (so'm): UDONAT donati kanal xabaridagi "📈 Foyda" qatoridan. Boshqa turlarda NULL (formula ishlatiladi)
+  await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS profit INTEGER`;
   await sql`
     CREATE TABLE IF NOT EXISTS bonus_redemptions (
       id SERIAL PRIMARY KEY,
@@ -1208,20 +1210,26 @@ export async function addOrder(params: {
   status: string;
   timestamp: Date;
   msgKey?: string;
+  profit?: number | null;
 }) {
   const sql = getSQL();
   // msgKey = "<chat_id>:<message_id>" — Telegram webhook'ni qayta yuborsa
   // (timeout/retry) o'sha buyurtma ikkinchi marta yozilmasligi uchun.
   const msgKey = params.msgKey || null;
   await sql`
-    INSERT INTO orders (order_number, type, username, amount, price, transaction_id, status, timestamp, msg_key)
-    VALUES (${params.orderNumber}, ${params.type}, ${params.username}, ${params.amount}, ${params.price}, ${params.transactionId}, ${params.status}, ${params.timestamp}, ${msgKey})
+    INSERT INTO orders (order_number, type, username, amount, price, transaction_id, status, timestamp, msg_key, profit)
+    VALUES (${params.orderNumber}, ${params.type}, ${params.username}, ${params.amount}, ${params.price}, ${params.transactionId}, ${params.status}, ${params.timestamp}, ${msgKey}, ${params.profit ?? null})
     ON CONFLICT (msg_key) DO NOTHING
   `;
 }
 
 /** Bonusga berilgan har 1 star uchun foydadan ayiriladigan summa (so'm). */
 export const BONUS_STAR_COST = 220;
+
+// UDONAT foydasi (01.12.2026): donat — aniq foyda (summa − StarsPaymee USDT × kurs, kanal xabaridan);
+// Stars va Premium narxi StarsJoy bilan bir xil, shuning uchun StarsJoy formulasi: Stars 12%, Premium 10%.
+export const UD_STARS_RATE = 0.12;
+export const UD_PREMIUM_RATE = 0.10;
 
 // Premium24 foydasi: Stars — har 50 tadan 2 500 so'm.
 // Premium — (Premium24 narxi − StarsJoy narxi) + StarsJoy'ning shu tarifdagi 10% foydasi.
@@ -1454,6 +1462,7 @@ function sourceFilter(source: string): string[] {
   if (source === 'premium_1_12') return ['premium_1_12'];
   if (source === 'uzgets') return ['uzgets_stars', 'uzgets_premium', 'uzgets_donat'];
   if (source === 'premium24') return ['premium24_stars', 'premium24_premium', 'premium24_gift'];
+  if (source === 'udonat') return ['udonat_donat', 'udonat_stars', 'udonat_premium'];
   return ['stars', 'gift', 'premium', 'donat', 'premium_send', 'premium_send_stars', 'premium_1_12']; // all (uzgets'siz)
 }
 
@@ -1556,6 +1565,27 @@ export async function getOrderStats(period: string, from?: string, to?: string, 
         WHERE timestamp >= ${since} AND timestamp <= ${until} AND type = ANY(${sourceFilter('premium24')})
       `
     : [{ orders: 0, revenue: 0, stars_count: 0, stars_revenue: 0, stars_total_amount: 0, premium_count: 0, premium_revenue: 0, premium_total_months: 0, p3: 0, p6: 0, p12: 0 }];
+
+  // UDONAT: Premium24 kabi "Umumiy" sotuv qatorlariga kirmaydi, lekin foydasiga qo'shiladi
+  const [ud] = source === 'all' || source === 'udonat'
+    ? await sql`
+        SELECT
+          COUNT(*) as orders,
+          COALESCE(SUM(price), 0) as revenue,
+          COUNT(*) FILTER (WHERE type = 'udonat_donat') as donat_count,
+          COALESCE(SUM(price) FILTER (WHERE type = 'udonat_donat'), 0) as donat_revenue,
+          COALESCE(SUM(profit) FILTER (WHERE type = 'udonat_donat'), 0) as donat_profit,
+          COUNT(*) FILTER (WHERE type = 'udonat_stars') as stars_count,
+          COALESCE(SUM(price) FILTER (WHERE type = 'udonat_stars'), 0) as stars_revenue,
+      COALESCE(SUM(CASE WHEN type = 'udonat_stars' THEN NULLIF(REGEXP_REPLACE(SPLIT_PART(amount, ' ', 1), '[^0-9]', '', 'g'), '')::INTEGER ELSE 0 END), 0) as stars_total_amount,
+          COUNT(*) FILTER (WHERE type = 'udonat_premium') as premium_count,
+          COALESCE(SUM(price) FILTER (WHERE type = 'udonat_premium'), 0) as premium_revenue
+        FROM orders
+        WHERE timestamp >= ${since} AND timestamp <= ${until} AND type = ANY(${sourceFilter('udonat')})
+      `
+    : [{ orders: 0, revenue: 0, donat_count: 0, donat_revenue: 0, donat_profit: 0, stars_count: 0, stars_revenue: 0, stars_total_amount: 0, premium_count: 0, premium_revenue: 0 }];
+  const udStarsProfit = Math.round(+ud.stars_revenue * UD_STARS_RATE);
+  const udPremiumProfit = Math.round(+ud.premium_revenue * UD_PREMIUM_RATE);
 
   // PremiumSend sotuvi 'premium_send' manbasida, bonus yozuvi esa 'premiumsend' nomi bilan
   const bonusSource = source === 'premium_send' ? 'premiumsend' : source;
@@ -1686,6 +1716,19 @@ export async function getOrderStats(period: string, from?: string, to?: string, 
         +p24.p3 * P24_PREMIUM_PROFIT[3] +
         +p24.p6 * P24_PREMIUM_PROFIT[6] +
         +p24.p12 * P24_PREMIUM_PROFIT[12],
+      udOrders: +ud.orders,
+      udRevenue: +ud.revenue,
+      udDonatCount: +ud.donat_count,
+      udDonatRevenue: +ud.donat_revenue,
+      udDonatProfit: +ud.donat_profit,
+      udStarsCount: +ud.stars_count,
+      udStarsRevenue: +ud.stars_revenue,
+      udStarsTotalAmount: +ud.stars_total_amount,
+      udStarsProfit,
+      udPremiumCount: +ud.premium_count,
+      udPremiumRevenue: +ud.premium_revenue,
+      udPremiumProfit,
+      udProfit: +ud.donat_profit + udStarsProfit + udPremiumProfit,
       bonusCount: +bonus.cnt,
       bonusStars: +bonus.stars,
       bonusCost: +bonus.cost,
