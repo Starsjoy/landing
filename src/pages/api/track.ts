@@ -28,6 +28,11 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response('bad request', { status: 400 });
     }
 
+    // Faqat oddiy sayt yo'li qabul qilinadi (XSS payload saqlanmasin)
+    if (typeof body.path !== 'string' || body.path.length > 300 || !/^\/[A-Za-z0-9\-._~\/%?=&+#]*$/.test(body.path)) {
+      return new Response('bad request', { status: 400 });
+    }
+
     // Skip dashboard and API routes
     if (body.path.startsWith('/modad') || body.path.startsWith('/api')) {
       return new Response('skip', { status: 200 });
