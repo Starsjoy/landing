@@ -19,11 +19,19 @@ export interface EnPost {
   excerpt: string;
   /** ISO sana */
   date: string;
-  tag: 'Stars' | 'Premium' | 'Gifts' | 'Guide';
+  tag: 'Stars' | 'Premium' | 'Gifts' | 'Guide' | 'Top-up';
 }
 
 // Eng yangisi birinchi
 export const EN_POSTS: EnPost[] = [
+  {
+    slug: 'cheapest-pubg-uc-uzbekistan',
+    title: 'Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo',
+    excerpt:
+      'The price of PUBG UC depends on the pack size: in a big pack each UC is noticeably cheaper. What 1 UC costs in every pack, why small packs bought again and again cost more, and what to watch for in offers that look too cheap.',
+    date: '2026-12-02',
+    tag: 'Top-up',
+  },
   {
     slug: 'pay-telegram-premium-with-stars',
     title: 'Can You Pay for Telegram Premium with Stars? Uzcard, Humo',

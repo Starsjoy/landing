@@ -1,0 +1,210 @@
+---
+import BlogPostEn from '../../../layouts/BlogPostEn.astro';
+import { pubgUcCalc, todayTashkent } from '../../../lib/pubg-uc-blog';
+
+// Prices come from the live top-up catalog on every request. If it does not answer, the text has no numbers.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+
+const faqs = [
+  {
+    q: 'Which pack has the cheapest PUBG UC?',
+    a: C.ready
+      ? `1 UC is cheapest in the ${C.best!.name} pack: ${f(C.best!.perUc)} UZS. In the smallest pack 1 UC costs ${f(C.worst!.perUc)} UZS. Prices as of ${date}.`
+      : 'The biggest pack has the cheapest UC and the smallest pack the most expensive. Current prices are on the PUBG Mobile page.',
+  },
+  {
+    q: 'Is buying a small pack several times cheaper?',
+    a: C.small
+      ? `No. Buying 60 UC eleven times costs ${f(C.small.many)} UZS, while one 660 UC pack is ${f(C.small.one)} UZS. That is ${f(C.small.diff)} UZS more.`
+      : 'No. Several small packs cost more than one big pack with the same amount of UC.',
+  },
+  {
+    q: 'How do I pay for UC?',
+    a: `Transfer the exact amount from an Uzcard or Humo card via Click, Payme or a banking app to the card shown. You have ${C.payMin} minutes to pay.`,
+  },
+  {
+    q: 'What do I need besides my Player ID?',
+    a: 'Nothing. No password, login or SMS code. Before you pay, the site shows your nickname for that ID, so you can confirm it is the right account.',
+  },
+  {
+    q: 'How fast does UC arrive?',
+    a: 'It is sent automatically once the payment is confirmed, usually within a few minutes.',
+  },
+  {
+    q: 'Can the price go up while I pay?',
+    a: 'No. The amount at the moment you place the order applies, and the payment window shows the exact sum.',
+  },
+  {
+    q: 'Why is UC so cheap elsewhere?',
+    a: 'UC far below the market price is often bait to get your account details. If anyone asks for a password or code, stop.',
+  },
+  {
+    q: 'Can I buy UC for someone else?',
+    a: 'Yes, enter their Player ID. UC goes to that ID, so check the number twice.',
+  },
+];
+---
+
+<BlogPostEn
+  slug="cheapest-pubg-uc-uzbekistan"
+  title="Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo"
+  heading="Cheapest PUBG UC in Uzbekistan: which pack gives the lowest price per UC and how to pay with Uzcard or Humo"
+  crumb="Cheapest PUBG UC"
+  tag="Top-up"
+  description={C.ready
+    ? `How to buy PUBG UC cheaper: 1 UC costs ${f(C.worst!.perUc)} to ${f(C.best!.perUc)} UZS, and a big pack saves about ${C.savePct}%. Pay with Uzcard or Humo, only your Player ID needed.`
+    : 'How to buy PUBG UC cheaper: which pack gives the lowest price per UC, whether small packs pay off and what to watch for in offers that look too cheap. Uzcard and Humo.'}
+  keywords="cheapest pubg uc, cheap uc, pubg uc price, pubg uc uzcard, pubg uc humo, buy uc uzbekistan, price per uc, pubg uc packs"
+  publishDate="2026-12-02"
+  modifiedDate="2026-12-02"
+  uzHref="https://starsjoy.uz/blog/pubg-uc-eng-arzon"
+  ruHref="https://starsjoy.uz/ru/blog/pubg-uc-eng-arzon"
+  faqs={faqs}
+  cta={{ title: 'Get PUBG UC in Uzbek som', sub: 'Pay with Uzcard or Humo. Only your Player ID is needed, no password.', button: 'Get UC', href: SHOP }}
+>
+  {C.ready && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "PUBG Mobile UC",
+      "description": "PUBG Mobile UC by Player ID, paid in UZS with Uzcard or Humo.",
+      "brand": { "@type": "Brand", "name": "StarsJoy" },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://starsjoy.uz/en/donat/pubg-mobile",
+        "lowPrice": `${Math.min(...C.rows.map((r) => r.price))}`,
+        "highPrice": `${Math.max(...C.rows.map((r) => r.price))}`,
+        "offerCount": `${C.rows.length}`,
+        "priceCurrency": "UZS",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "StarsJoy" }
+      }
+    })} />
+  )}
+
+  <section>
+    <p class="post-lead"><strong>Short answer:</strong>{' '}
+      {C.ready ? (
+        <Fragment>the price of PUBG UC depends on the pack size. At <strong>StarsJoy</strong> 1 UC in the <strong>{C.best!.name}</strong> pack costs <strong>{f(C.best!.perUc)} UZS</strong>, while in the {C.worst!.name} pack it is {f(C.worst!.perUc)} UZS. So a big pack saves you about <strong>{C.savePct}%</strong>. You pay in UZS with <strong>Uzcard or Humo</strong> and only need your Player ID.</Fragment>
+      ) : (
+        <Fragment>the price of PUBG UC depends on the pack size: each UC is cheaper in a big pack than in a small one. At <strong>StarsJoy</strong> you pay in UZS with <strong>Uzcard or Humo</strong> and only need your Player ID. Current prices are on the <a href="/en/donat/pubg-mobile">PUBG Mobile page</a>.</Fragment>
+      )}
+    </p>
+    <p><small>Prices from the StarsJoy top-up catalog as of {date}. The exact amount is shown when you place the order.</small></p>
+  </section>
+
+  <section>
+    <p>When people ask where UC is cheapest, they usually expect one number. In practice the price of UC depends on which pack you buy: the same 660 UC can be one pack or a dozen small top-ups, and the difference is noticeable.</p>
+    <p>Below we work out what 1 UC costs in every pack, show why buying small packs over and over does not pay off, and list what to check in offers that look too cheap.</p>
+  </section>
+
+  <section>
+    <h2>Which pack has the cheapest UC?</h2>
+    <p>The rule is simple: the bigger the pack, the cheaper each UC. Here are all UC packs at StarsJoy and the price per UC:</p>
+    {C.ready ? (
+      <table>
+        <thead>
+          <tr><th>Pack</th><th>Price</th><th>1 UC</th><th>Per 100 UC</th></tr>
+        </thead>
+        <tbody>
+          {C.rows.map((r) => (
+            <tr>
+              <td>{r.uc === C.best!.uc ? <strong>{r.name}</strong> : r.name}</td><td>{f(r.price)} UZS</td><td>{f(r.perUc)} UZS</td><td>{f(r.perUc * 100)} UZS</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <p>Prices did not load right now. The current table is on the <a href="/en/donat/pubg-mobile">PUBG Mobile UC page</a>.</p>
+    )}
+    {C.ready && (
+      <p>The best value is <strong>{C.best!.name}</strong>: 1 UC for {f(C.best!.perUc)} UZS. In the smallest pack it is {f(C.worst!.perUc)} UZS, a difference of about {C.savePct}%. So if you plan a big top-up, do it in one go rather than in parts.</p>
+    )}
+    <p>Pick a pack and top up by Player ID on <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. All packs and prices: <a href="/en/donat/pubg-mobile">PUBG Mobile UC</a>.</p>
+  </section>
+
+  <section>
+    <h2>Does buying a small pack many times pay off?</h2>
+    {C.small ? (
+      <p>No, it usually costs more. For example, buying 60 UC eleven times gets you 660 UC for <strong>{f(C.small.many)} UZS</strong>, while one 660 UC pack costs <strong>{f(C.small.one)} UZS</strong>. The extra {f(C.small.diff)} UZS goes only on splitting the pack. On top of that, every order needs its own transfer.</p>
+    ) : (
+      <p>No, it usually costs more: several small packs add up to more than one big pack with the same UC. On top of that, every order needs its own transfer.</p>
+    )}
+    <p>A small pack is handy when you are just a little short of UC for one specific item. If you know you will top up several times a month, a bigger pack now with the rest saved for later is cheaper.</p>
+  </section>
+
+  <section>
+    <h2>If I need about 2000 UC, what is the cheapest way?</h2>
+    {C.combo ? (
+      <p>Let us compare two options. {C.combo.a.label} together give {C.combo.a.uc} UC for <strong>{f(C.combo.a.sum)} UZS</strong>, so 1 UC is {f(C.combo.a.per)} UZS. {C.combo.b.label} give {C.combo.b.uc} UC for {f(C.combo.b.sum)} UZS, {f(C.combo.b.per)} UZS per UC. The option built on the big pack gives you more UC and each one costs less.</p>
+    ) : (
+      <p>Usually one big pack plus a small one costs less than reaching the same amount with medium packs, and you end up with more UC.</p>
+    )}
+    <p>How to work it out: first check in the game how much UC the item costs. Then start from the biggest pack that covers a bit more than that, and top up the rest with a small pack.</p>
+  </section>
+
+  <section>
+    <h2>What if I need the Elite Pass or Prime?</h2>
+    <p>The catalog has the Elite Pass (LV1-50, LV1-100, Plus) and Prime, Prime Plus as separate packs. If that is what you are after, compare the price of that pack with its cost in UC before saving up UC to buy it in the game. Prices are on the <a href="/en/donat/pubg-mobile">PUBG Mobile page</a>.</p>
+  </section>
+
+  <section>
+    <h2>Why does the UC price change from time to time?</h2>
+    <p>The base price of UC is set in dollars, while we sell in UZS. When the exchange rate moves, the UZS price is updated. The amount at the moment you place the order applies and does not change while you pay.</p>
+    <p>That is why "where is UC cheapest" is best answered with today's prices. The table above comes from the catalog and is shown with a date.</p>
+  </section>
+
+  <section>
+    <h2>What should I watch for in offers that look too cheap?</h2>
+    <p>If the price is far below the market, it is usually not really about UC. Stop if you see any of these:</p>
+    <ul>
+      <li>they ask for your login, password or SMS code. UC needs only your Player ID;</li>
+      <li>it is advertised as a "UC generator", "free UC" or a "hack";</li>
+      <li>they want payment upfront and show no order number or status;</li>
+      <li>it is sold only in private chats, with no website and no clear terms.</li>
+    </ul>
+    <p>At StarsJoy the price is public, your nickname is shown before you pay, and you can follow the order status on the page.</p>
+  </section>
+
+  <section>
+    <h2>How to buy PUBG UC at StarsJoy</h2>
+    <ol>
+      <li>open <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> and choose PUBG Mobile;</li>
+      <li>pick a UC pack{C.ready && <Fragment> (the best value is {C.best!.name})</Fragment>};</li>
+      <li>enter your Player ID. The site shows your nickname, check it is the right account;</li>
+      <li>transfer the exact amount within {C.payMin} minutes from an Uzcard or Humo card via Click, Payme or a banking app;</li>
+      <li>once the payment is confirmed, UC is sent automatically, usually within a few minutes.</li>
+    </ol>
+    <p>Where to find your Player ID: in PUBG Mobile open your profile, the ID is under your nickname.</p>
+  </section>
+
+  <section>
+    <h2>Safety</h2>
+    <p>UC is sent by <strong>Player ID</strong> only. A password, login or SMS code is never asked for. Transfer the amount exactly as shown: the system recognises the payment by its amount. Check the ID twice, because UC goes to the ID you enter.</p>
+    <p>If you paid and UC did not arrive, send the receipt to <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a> and we will check the order.</p>
+  </section>
+
+  <section>
+    <h2>Bottom line</h2>
+    <p>{C.ready ? <Fragment>The cheapest UC is in the {C.best!.name} pack: 1 UC for {f(C.best!.perUc)} UZS. </Fragment> : null}Buying UC in one pack close to the amount you need is cheaper than buying it in parts. Buy where no password is asked and the price is public, and check your ID.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.pubgmobile.com" target="_blank" rel="noopener">PUBG Mobile official website</a></li>
+      <li><a href="https://cdn.midasbuy.com/oversea_web/faq/faq.html" target="_blank" rel="noopener">Midasbuy: UC top-up FAQ</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/en/donat/pubg-mobile">PUBG Mobile UC packs and prices</a></li>
+      <li><a href="/en/donat">All games</a></li>
+    </ul>
+  </section>
+</BlogPostEn>

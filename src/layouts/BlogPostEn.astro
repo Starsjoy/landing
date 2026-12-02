@@ -47,11 +47,13 @@ interface Props {
   ruHref?: string;
   enHref?: string;
   locale?: 'en' | 'uz' | 'ru';
+  /** Pastki CTA'ni almashtirish (masalan donat maqolalari). Berilmasa Stars/Premium CTA'si. */
+  cta?: { title: string; sub: string; button: string; href: string };
 }
 
 const {
   slug, title, description, keywords = '', publishDate, modifiedDate,
-  heading, crumb, tag = 'Guide', faqs = [], ogImage = 'https://starsjoy.uz/og-image.png', uzHref, ruHref, enHref, locale = 'en',
+  heading, crumb, tag = 'Guide', faqs = [], ogImage = 'https://starsjoy.uz/og-image.png', uzHref, ruHref, enHref, locale = 'en', cta,
 } = Astro.props;
 
 const prefix = locale === 'en' ? '/en/blog' : locale === 'ru' ? '/ru/blog' : '/blog';
@@ -162,9 +164,9 @@ const hreflangs = [
           )}
 
           <div class="post-cta-box">
-            <p><strong>{copy.cta}</strong></p>
-            <p class="post-cta-sub">{copy.sub}</p>
-            <a href="https://telegram.me/starsjoybot" class="post-cta-btn" target="_blank" rel="noopener">{copy.button}</a>
+            <p><strong>{cta?.title ?? copy.cta}</strong></p>
+            <p class="post-cta-sub">{cta?.sub ?? copy.sub}</p>
+            <a href={cta?.href ?? 'https://telegram.me/starsjoybot'} class="post-cta-btn" target="_blank" rel="noopener">{cta?.button ?? copy.button}</a>
           </div>
         </div>
       </div>

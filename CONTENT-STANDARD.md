@@ -206,3 +206,55 @@ Mavjud maqola qayta yozilganda quyidagi 4 bosqich to'liq bajariladi. Bitta mezon
 **Har bir maqola tuzilmasi:** "Yo'l xaritasi 2"dagi 7 bandlik tuzilma + yuqoridagi GEO qoidalari. Kafolat va to'lov matni ofertaga mos bo'lishi kerak.
 
 **Rejadan tashqari ochiq ish:** `telegram-stars-eng-arzon-provayderlar` uchun EN versiya.
+
+## Yo'l xaritasi 4: Donat sotuv bloglari (2026-12-02, reja)
+
+**Maqsad:** Stars va Premium bloglaridagi sotuvchi intentlarni o'yin donatiga ko'chirish ("Click orqali Stars" → "Click orqali PUBG UC"). Xarid donat.starsjoy.uz da, blog esa qaror bosqichidagi so'rovni oladi.
+
+**Pul sahifalari:** `/donat`, `/donat/<o'yin>` (pubg-mobile, free-fire, mobile-legends, roblox, delta-force, blood-strike, honor-of-kings, arena-breakout), `/donat/<o'yin>/<paket>`, `/donat/narxlar`, `/donat/click-payme`, `/donat/uzcard-humo`. Har maqola o'z o'yin sahifasiga kamida 3 kontekst link + yuqori va pastki CTA (donat.starsjoy.uz).
+
+**Qoidalar (Yo'l xaritasi 3 dagilar + quyidagilar):**
+1. **Kannibalizatsiya:** paket sahifasi "660 UC narxi" kabi aniq paket so'rovini oladi. Blog paket narxi haqida yozilmaydi; "qaysi paket foydali / qayerdan arzon / qanday / nega kelmadi" so'rovlarini oladi. H1 "sotib olish" bilan boshlanmaydi.
+2. **Uzcard va Humo** to'lov mavzularida title, H1, description va qisqa javobda shart.
+3. **Narx faqat jonli katalogdan** (/api/donat/catalog), sana bilan. Qotirib yozilmaydi.
+4. **Manba sir:** provayder (StarsPaymee), USDT, ustama foizi tilga olinmaydi. Taqqoslash faqat o'yinning rasmiy do'koni (Midasbuy, o'yin ichidagi narx) bilan.
+5. **Standoff 2 yozilmaydi** (StarsJoy'da provayder xato bergan). Katalogda yo'q mahsulot (pass, obuna) haqida maqola yozilmaydi: yozishdan oldin katalogdan qayta tekshiriladi.
+6. **Gift card (Roblox):** Robux akkauntga tushmaydi, kod beriladi va buyurtma sahifasida chiqadi. Matnda shunday yoziladi.
+7. Uch til (uz + ru + en), hreflang ikki tomonlama, tabiiy uslub (uzun chiziqsiz), dublikat faqat StarsJoy ichida tekshiriladi.
+
+**Ustuvorlik:** O'zbekistonda talab bo'yicha PUBG > Free Fire > MLBB > Roblox > qolganlar. Tartib shunga ko'ra.
+
+| # | Sarlavha (UZ) | Slug (UZ/RU → EN) | Asosiy so'rov | Pul sahifasi | Stars/Premium'dagi o'xshashi | Dublikatdan ajratish | Holat |
+|---|---|---|---|---|---|---|---|
+| 1 | Eng arzon PUBG UC O'zbekistonda: qaysi paketda 1 UC arzon, Uzcard va Humo bilan | `pubg-uc-eng-arzon` → `cheapest-pubg-uc-uzbekistan` | arzon pubg uc | /donat/pubg-mobile | telegram-premium-eng-arzon | Paket sahifalari bitta paket narxi; bu maqola 1 UC narxini barcha paketlar bo'yicha solishtiradi | ✅ YOZILDI (2026-12-02) UZ+RU+EN, narx jonli katalogdan (`src/lib/pubg-uc-blog.ts`) |
+| 2 | PUBG UC'ni Click va Payme orqali olsa bo'ladimi? Uzcard va Humo kartadan | `pubg-uc-click-payme` → `pubg-uc-click-payme` | pubg uc click / payme | /donat/pubg-mobile, /donat/click-payme | telegram-stars-click-payme | /donat/click-payme umumiy (barcha o'yin); bu PUBG uchun qadam-baqadam, ilova skrinshotlari bilan | ⏳ |
+| 3 | Player ID qayerdan topiladi: PUBG, Free Fire, MLBB va boshqa o'yinlarda | `oyinda-player-id-qayerda` → `find-player-id-pubg-free-fire-mlbb` | pubg id qayerda, free fire id | /donat | telegram-username-qayerdan-topiladi | Xariddan oldingi to'siq; har o'yin uchun alohida bo'lim (MLBB'da Zone ID ham) | ⏳ |
+| 4 | Visa kartasiz PUBG UC: Midasbuy o'rniga Uzcard va Humo bilan | `pubg-uc-visa-kartasiz` → `pubg-uc-without-visa` | midasbuy uzcard, visasiz uc | /donat/pubg-mobile | telegram-stars-visa-kartasiz | #1 "qaysi paket" haqida, bu "qaysi yo'l" (Midasbuy, o'yin ichi, StarsJoy). Midasbuy to'lov usullari yozishdan oldin tasdiqlanadi | ⏳ |
+| 5 | PUBG Elite Pass narxi so'mda: UC yig'ishdan ko'ra to'g'ridan olish arzonmi? | `pubg-elite-pass-narxi` → `pubg-elite-pass-price` | elite pass narxi, royale pass | /donat/pubg-mobile | telegram-premium-paketlar-taqqoslash | Katalogda: Elite Pass LV1-50, LV1-100, Plus LV1-100. UC orqali va to'g'ridan narx solishtiriladi | ⏳ |
+| 6 | PUBG Prime va Prime Plus arziydimi? Oyiga qancha UC qaytadi | `pubg-prime-arziydimi` → `is-pubg-prime-worth-it` | pubg prime plus | /donat/pubg-mobile | telegram-premium-arziydimi | Qaror maqolasi: kunlik narx va kimga foydali. Prime nima berishi rasmiy manbadan tasdiqlanadi | ⏳ |
+| 7 | UC sotib olsa akkaunt ban bo'ladimi? Xavfsiz donat qanday bo'ladi | `donat-ban-xavfsizmi` → `is-buying-uc-safe-ban` | uc olsa ban bo'ladimi | /donat | telegram-stars-firibgarlik-himoya | Barcha o'yin uchun ishonch maqolasi: faqat Player ID, parol so'ralmaydi, rasmiy to'ldirish | ⏳ |
+| 8 | Tekin UC va almaz, generatorlar: firibgarlikni qanday tanish mumkin | `tekin-uc-almaz-firibgarlik` → `free-uc-diamonds-scam` | tekin uc, uc generator | /donat | telegram-stars-firibgarlik-himoya | #7 "rasmiy xarid xavfsizmi", bu "soxta tekin takliflar". Ikki xil so'rov | ⏳ |
+| 9 | Donat kelmadi: UC, almaz yoki olmos tushmasa nima qilish kerak | `donat-kelmadi` → `game-top-up-not-received` | uc kelmadi, almaz tushmadi | /donat | telegram-stars-sotib-olishda-xatolar | Barcha o'yin; noto'g'ri ID, server, kechikish, buyurtma holatini tekshirish | ⏳ |
+| 10 | PUBG UC'ni do'stga sovg'a qilish: boshqa Player ID'ga to'ldirsa bo'ladimi? | `pubg-uc-dostga-sovga` → `gift-pubg-uc-to-friend` | uc sovg'a qilish | /donat/pubg-mobile | telegram-premium-sovga-qilish | Sovg'a niyati; #3 ID topish, bu boshqa odamga yuborish | ⏳ |
+| 11 | Eng arzon Free Fire almaz: qaysi paket foydali, Uzcard va Humo bilan | `free-fire-almaz-eng-arzon` → `cheapest-free-fire-diamonds` | arzon free fire almaz | /donat/free-fire | telegram-premium-eng-arzon | #1 ning Free Fire versiyasi; 1 almaz narxi paketlar bo'yicha | ⏳ |
+| 12 | Free Fire almazni Click va Payme orqali olish: Uzcard va Humo kartadan | `free-fire-almaz-click-payme` → `free-fire-diamonds-click-payme` | free fire almaz click | /donat/free-fire, /donat/click-payme | telegram-stars-click-payme | #2 ning Free Fire versiyasi | ⏳ |
+| 13 | Free Fire Weekly va Monthly Membership arziydimi? Almazga solishtirib hisob | `free-fire-membership-arziydimi` → `free-fire-weekly-monthly-membership` | free fire haftalik obuna | /donat/free-fire | telegram-premium-arziydimi | Katalogda: Weekly Lite, Weekly, Monthly Membership, Evo Access, Level Up Package | ⏳ |
+| 14 | Free Fire almazni do'stga sovg'a qilish mumkinmi? | `free-fire-almaz-sovga` → `gift-free-fire-diamonds` | free fire almaz sovg'a | /donat/free-fire | telegram-premium-sovga-qilish | #10 ning Free Fire versiyasi | ⏳ |
+| 15 | Eng arzon MLBB olmos O'zbekistonda: qaysi paket foydali | `mlbb-olmos-eng-arzon` → `cheapest-mlbb-diamonds` | arzon mlbb almaz | /donat/mobile-legends | telegram-premium-eng-arzon | #1 ning MLBB versiyasi | ⏳ |
+| 16 | MLBB Zone ID qayerda va nega kerak? Olmos to'g'ri borishi uchun | `mlbb-zone-id` → `mlbb-zone-id` | mlbb zone id | /donat/mobile-legends | telegram-username-qayerdan-topiladi | #3 umumiy; bu faqat MLBB'ning ID + Zone ID juftligi, xato misollari bilan | ⏳ |
+| 17 | MLBB Weekly Pass va Twilight Pass: olmosga nisbatan foydalimi? | `mlbb-weekly-twilight-pass` → `mlbb-weekly-twilight-pass` | weekly diamond pass | /donat/mobile-legends | telegram-premium-paketlar-taqqoslash | Katalogda: Weekly Pass, Twilight Pass | ⏳ |
+| 18 | MLBB olmosni Click va Payme orqali olish: Uzcard va Humo kartadan | `mlbb-olmos-click-payme` → `mlbb-diamonds-click-payme` | mlbb olmos click | /donat/mobile-legends, /donat/click-payme | telegram-stars-click-payme | #2 ning MLBB versiyasi | ⏳ |
+| 19 | Robux O'zbekistonda qanday olinadi: Uzcard va Humo bilan Roblox kartasi | `robux-ozbekistonda` → `buy-robux-uzbekistan` | robux olish uzbekistan | /donat/roblox | telegram-premium-uzbekistan-eng-yaxshi-usullar | Robux kod (gift card) orqali keladi, akkauntga to'g'ridan tushmaydi | ⏳ |
+| 20 | Roblox kodini qanday faollashtirish mumkin: roblox.com/redeem qadamlari | `roblox-kod-faollashtirish` → `redeem-roblox-gift-card` | roblox kod faollashtirish | /donat/roblox | telegram-premium-sovga-kodini-faollashtirish | Xariddan keyingi savol; #19 qayerdan olish haqida | ⏳ |
+| 21 | Eng arzon Robux: qaysi Roblox kartasi foydali va Robux qancha turadi | `robux-eng-arzon` → `cheapest-robux` | arzon robux | /donat/roblox | telegram-stars-eng-arzon-provayderlar | 1 Robux narxi kartalar bo'yicha. Katalogdagi kartalar va hudud (Global/US) tasdiqlanadi | ⏳ |
+| 22 | Bolaga yoki do'stga Robux sovg'a qilish: Roblox kodini yuborish | `robux-sovga-qilish` → `gift-robux` | robux sovg'a | /donat/roblox | telegram-premium-sovga-qilish | Kod sovg'a sifatida; ota-onalar uchun xavfsizlik bo'limi bilan | ⏳ |
+| 23 | Delta Force Delta Coins O'zbekistonda: qancha turadi va qanday to'ldiriladi | `delta-force-coins` → `delta-force-coins-uzbekistan` | delta force coin | /donat/delta-force | telegram-stars-narxi | Yangi o'yin, raqobat kam; paket sahifasi bilan to'qnashmaslik uchun "qanday va qaysi paket" fokus | ⏳ |
+| 24 | Blood Strike Gold va Strike Pass: qanday olinadi va qaysi biri foydali | `blood-strike-gold` → `blood-strike-gold-strike-pass` | blood strike gold | /donat/blood-strike | telegram-premium-paketlar-taqqoslash | Katalogda: BC paketlari, Level Up Pass, Strike Pass Elite/Premium | ⏳ |
+| 25 | Honor of Kings Token va Weekly Card: O'zbekistondan qanday to'ldiriladi | `honor-of-kings-token` → `honor-of-kings-tokens` | honor of kings token | /donat/honor-of-kings | telegram-stars-narxi | Katalogda: Weekly Card, Weekly Card Plus | ⏳ |
+| 26 | Arena Breakout Bonds va Battle Pass: qanday olinadi va qaysi biri foydali | `arena-breakout-bonds` → `arena-breakout-bonds-battle-pass` | arena breakout bonds | /donat/arena-breakout | telegram-premium-paketlar-taqqoslash | Katalogda: Monthly Advanced/Premium Battle Pass, Bulletproof Case | ⏳ |
+| 27 | O'yinga donat qanday qilinadi: O'zbekistonda Uzcard va Humo bilan to'ldirish | `oyinga-donat-uzcard-humo` → `game-top-up-uzbekistan` | o'yinga donat qilish | /donat, /donat/uzcard-humo | telegram-stars-sotib-olish | Pillar maqola: barcha o'yinlar, jarayon 4 qadamda. /donat/uzcard-humo landing; bu "qanday ishlaydi" | ⏳ |
+| 28 | Rossiyada turib PUBG UC va almaz olish: o'zbek kartasi bilan | `rossiyada-uc-almaz` → `top-up-from-russia-uzbek-card` | rossiyada uc olish | /donat/pubg-mobile, /donat/free-fire | chet-elda-telegram-stars-premium-sotib-olish | Migrantlar so'rovi: Uzcard/Humo xorijda ishlashi, server farqi | ⏳ |
+| 29 | Paynet yoki naqd pul bilan UC olsa bo'ladimi? Komissiya va aniq summa | `uc-naqd-paynet` → `pay-uc-with-cash-paynet` | paynet orqali uc | /donat/pubg-mobile | telegram-stars-naqd-pul-bilan-sotib-olish | Kassa komissiyasi aniq summani buzadi, chek bilan murojaat tartibi | ⏳ |
+| 30 | Donat narxi nega o'zgarib turadi? UC va almaz narxi va dollar kursi | `donat-narxi-ozgaradi` → `why-game-top-up-prices-change` | uc narxi oshdi | /donat/narxlar | telegram-stars-narxi | /donat/narxlar joriy narxlar; bu "nega o'zgaradi" savoli, buyurtma paytidagi narx qotishi | ⏳ |
+
+**Yozishdan oldin har safar:** `ls src/pages/blog/`, `/ru/blog/`, `en-blog.ts` bilan tekshirish; narxni katalogdan olish; pass/obuna nima berishini rasmiy manbadan tasdiqlash.

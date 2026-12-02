@@ -26,6 +26,7 @@ StarsJoy sells Telegram Stars, Premium and Gifts to people in Uzbekistan, paid i
 - Blog index (English guides): https://starsjoy.uz/en/blog
 
 ### English guides
+- Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo: https://starsjoy.uz/en/blog/cheapest-pubg-uc-uzbekistan — The price of PUBG UC depends on the pack size: in a big pack each UC is noticeably cheaper. What 1 UC costs in every pack, why small packs bought again and again cost more, and what to watch for in offers that look too cheap.
 - Can You Pay for Telegram Premium with Stars? Uzcard, Humo: https://starsjoy.uz/en/blog/pay-telegram-premium-with-stars — Premium can be gifted with Stars: 3 months for 1,000, a year for 2,500 Stars. In UZS, 12 months of Premium cost 429,000 UZS, while 2,500 Stars cost 635,000 UZS. Which route fits when.
 - How to Buy Fewer Than 100 or 50 Telegram Stars with Uzcard or Humo: https://starsjoy.uz/en/blog/buy-less-than-100-telegram-stars — The Telegram app's smallest pack is 100 Stars. StarsJoy sells 50 Stars for 12,700 UZS, and for fewer you can convert a gift into Stars: 13 Stars for 5,000 UZS. A table shows which route is cheaper.
 - 100 Telegram Stars Price in 2026 — 25,400 UZS, Pay with Uzcard or Humo: https://starsjoy.uz/en/blog/100-telegram-stars-price — 100 Telegram Stars cost 25,400 UZS at StarsJoy (254 UZS per Star), paid with Uzcard or Humo and delivered in about 10 seconds, plus a +4 ⭐ bonus (~244 UZS per Star). Practically the same as the in-app price in Uzbekistan (25,399 UZS) — and what 100 Stars buy.
@@ -145,7 +146,7 @@ StarsJoy har to'liq 50 Stars xaridi uchun +2 ⭐, ya'ni har 100 Stars uchun +4 �
 ## Referral dasturi
 Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yoziladi: Stars'da har to'liq 50 ta uchun +3 ⭐, Premium'da har oy uchun +1 ⭐. Gift xaridi uchun referal bonusi yo'q.
 
-## Maqolalar (76 ta mavzu, har biri o'zbek va rus tilida)
+## Maqolalar (77 ta mavzu, har biri o'zbek va rus tilida)
 
 ### Telegram Stars — asoslar, narx va xarid
 
@@ -244,6 +245,10 @@ Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yozila
 - Telegram'da Stars, Premium va Gifts savdo biznesi: 2026 reseller modeli to'liq tushuntirish: https://starsjoy.uz/blog/telegram-stars-premium-gifts-savdo-biznesi (RU: https://starsjoy.uz/ru/blog/telegram-stars-premium-gifts-savdo-biznesi) — Telegram Stars, Premium va Gifts qayta sotish (reseller) biznesi qanday ishlaydi: daromad mantig'i, mahsulotlar, O'zbekistonda boshlash shartlari va Starsjoy…
 - Telegram kanalda paid post yaratish: 2026 to'liq qo'llanma (Stars qabul qilish): https://starsjoy.uz/blog/telegram-channel-paid-post-yaratish (RU: https://starsjoy.uz/ru/blog/telegram-channel-paid-post-yaratish) — Telegram kanalda pulli post (paid media) qanday yaratiladi: 5 bosqichli amaliy qo'llanma, kerakli shartlar (1000+ obunachi), narx belgilash, Stars'ni TON yoki…
 - Telegram Stars bilan giveaway qanday o'tkaziladi? (2026): https://starsjoy.uz/blog/telegram-stars-giveaway-otkazish (RU: https://starsjoy.uz/ru/blog/telegram-stars-giveaway-otkazish) — Kanal yoki guruhda Stars sovrinli giveaway o'tkazish bosqichlari: kim o'tkaza oladi, g'oliblar qanday tanlanadi va katta giveaway uchun Stars'ni qayerdan arzon…
+
+### O‘yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox)
+
+- Eng arzon PUBG UC: qaysi paketda 1 UC arzon, Uzcard va Humo: https://starsjoy.uz/blog/pubg-uc-eng-arzon (RU: https://starsjoy.uz/ru/blog/pubg-uc-eng-arzon) — PUBG UC'ni arzon olish: qaysi paketda 1 UC arzon, kichik paketlarni ko'p olish foydalimi va juda arzon taklifda nimaga ehtiyot bo'lish kerak.
 
 ### StarsJoy platformasi va boshqa qo‘llanmalar
 

@@ -1,0 +1,545 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import NavbarRu from '../../../components/NavbarRu.astro';
+import FooterRu from '../../../components/FooterRu.astro';
+import { pubgUcCalc, todayTashkent } from '../../../lib/pubg-uc-blog';
+
+// Цены при каждом запросе берутся из живого каталога донатов. Если каталог не ответил, текст без цифр.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+
+const title = "Самые дешёвые UC PUBG: в каком пакете 1 UC дешевле, Uzcard и Humo | StarsJoy";
+const description = "Как купить UC PUBG дешевле: в каком пакете 1 UC дешевле, выгодно ли брать маленькие пакеты много раз и чего опасаться в слишком дешёвых предложениях. Uzcard и Humo.";
+const metaDesc = C.ready
+  ? `Как купить UC PUBG дешевле: 1 UC от ${f(C.worst!.perUc)} до ${f(C.best!.perUc)} сум, в большом пакете экономия около ${C.savePct}%. Оплата Uzcard и Humo, нужен только Player ID.`
+  : description;
+const publishDate = "2026-12-02";
+const modifiedDate = "2026-12-02";
+const wordCount = 1300;
+const canonical = "https://starsjoy.uz/ru/blog/pubg-uc-eng-arzon";
+const ogImage = "https://starsjoy.uz/og-image.png";
+
+const faqs: [string, string][] = [
+  ["В каком пакете самые дешёвые UC?",
+    C.ready ? `Дешевле всего 1 UC в пакете ${C.best!.name}: ${f(C.best!.perUc)} сум. В самом маленьком пакете 1 UC стоит ${f(C.worst!.perUc)} сум. Цены на ${date}.` : "Дешевле всего 1 UC в самом большом пакете, дороже всего в самом маленьком. Точные цены на странице PUBG Mobile."],
+  ["Выгоднее ли брать маленький пакет несколько раз?",
+    C.small ? `Нет. 60 UC одиннадцать раз обойдутся в ${f(C.small.many)} сум, а один пакет 660 UC стоит ${f(C.small.one)} сум. Разница ${f(C.small.diff)} сум.` : "Нет, несколько маленьких пакетов стоят дороже одного большого с тем же количеством UC."],
+  ["Как оплатить UC?",
+    `Переводом точной суммы с карты Uzcard или Humo через Click, Payme или приложение банка на указанную карту. На оплату даётся ${C.payMin} минут.`],
+  ["Что нужно кроме Player ID?",
+    "Ничего. Пароль, логин или SMS-код не нужны. Перед оплатой сайт показывает ваш ник по ID, так вы убедитесь, что аккаунт правильный."],
+  ["Как быстро приходят UC?",
+    "После подтверждения оплаты UC отправляются автоматически, обычно за несколько минут."],
+  ["Может ли цена вырасти во время оплаты?",
+    "Нет. Действует сумма на момент создания заказа, в окне оплаты указана точная сумма."],
+  ["Почему где-то UC продают очень дёшево?",
+    "UC сильно ниже рыночной цены часто используют, чтобы получить данные аккаунта. Если просят пароль или код, остановитесь."],
+  ["Можно ли купить UC другому человеку?",
+    "Да, введите его Player ID. UC зачисляются на этот ID, поэтому проверьте номер дважды."],
+];
+---
+
+<Layout
+  title={title}
+  description={metaDesc}
+  canonical={canonical}
+  keywords="дешевые uc pubg, самые дешевые uc, цена uc pubg, uc pubg uzcard, uc pubg humo, купить uc в узбекистане, цена 1 uc, пакеты uc pubg"
+  ogType="article"
+  ogImage={ogImage}
+  lang="ru"
+  hreflangs={[
+    { lang: "uz", href: "https://starsjoy.uz/blog/pubg-uc-eng-arzon" },
+    { lang: "ru", href: canonical },
+    { lang: "en", href: "https://starsjoy.uz/en/blog/cheapest-pubg-uc-uzbekistan" }
+  ]}
+>
+  <NavbarRu />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Самые дешёвые UC PUBG в Узбекистане: в каком пакете 1 UC дешевле и как купить с Uzcard и Humo",
+    "description": metaDesc,
+    "datePublished": publishDate,
+    "dateModified": modifiedDate,
+    "inLanguage": "ru-RU",
+    "wordCount": wordCount,
+    "articleSection": "Донат",
+    "keywords": "дешевые uc pubg, цена 1 uc, uc pubg uzcard, uc pubg humo, StarsJoy",
+    "author": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "sameAs": ["https://telegram.me/starsjoy", "https://telegram.me/starsjoybot"] },
+    "publisher": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "logo": { "@type": "ImageObject", "url": "https://starsjoy.uz/logo.png" } },
+    "mainEntityOfPage": canonical,
+    "citation": ["https://www.pubgmobile.com", "https://cdn.midasbuy.com/oversea_web/faq/faq.html"],
+    "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://starsjoy.uz/ru" },
+      { "@type": "ListItem", "position": 2, "name": "Блог", "item": "https://starsjoy.uz/ru/blog" },
+      { "@type": "ListItem", "position": 3, "name": "Дешёвые UC PUBG", "item": canonical }
+    ]
+  })} />
+
+  {C.ready && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "PUBG Mobile UC",
+      "description": "PUBG Mobile UC по Player ID, оплата в сумах с Uzcard или Humo.",
+      "brand": { "@type": "Brand", "name": "StarsJoy" },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://starsjoy.uz/ru/donat/pubg-mobile",
+        "lowPrice": `${Math.min(...C.rows.map((r) => r.price))}`,
+        "highPrice": `${Math.max(...C.rows.map((r) => r.price))}`,
+        "offerCount": `${C.rows.length}`,
+        "priceCurrency": "UZS",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "StarsJoy" }
+      }
+    })} />
+  )}
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": canonical,
+    "name": title,
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".tldr-box", ".post-faq"] }
+  })} />
+
+  <article class="blog-post">
+    <header class="post-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/ru">Главная</a>
+          <span>/</span>
+          <a href="/ru/blog">Блог</a>
+          <span>/</span>
+          <span>Дешёвые UC PUBG</span>
+        </nav>
+        <div class="post-tag">Донат</div>
+        <h1 class="post-title">Самые дешёвые UC PUBG в Узбекистане: в каком пакете 1 UC дешевле и как купить с Uzcard и Humo</h1>
+        <div class="post-meta">
+          <span class="post-date">Обновлено: {modifiedDate}</span>
+          <span class="post-author">StarsJoy Blog</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-body">
+      <div class="container">
+        <div class="post-content">
+
+          <div class="tldr-box" aria-label="Короткий ответ">
+            <strong>Короткий ответ:</strong>{' '}
+            {C.ready ? (
+              <Fragment>Цена UC PUBG зависит от размера пакета. В <strong>StarsJoy</strong> сейчас 1 UC в пакете <strong>{C.best!.name}</strong> стоит <strong>{f(C.best!.perUc)} сум</strong>, а в пакете {C.worst!.name} {f(C.worst!.perUc)} сум. То есть большой пакет экономит около <strong>{C.savePct}%</strong>. Оплата в сумах с <strong>Uzcard или Humo</strong>, нужен только Player ID.</Fragment>
+            ) : (
+              <Fragment>Цена UC PUBG зависит от размера пакета: в большом пакете 1 UC дешевле, чем в маленьком. В <strong>StarsJoy</strong> UC покупают в сумах с <strong>Uzcard или Humo</strong>, нужен только Player ID. Актуальные цены на <a href="/ru/donat/pubg-mobile">странице PUBG Mobile</a>.</Fragment>
+            )}
+          </div>
+
+          {C.ready && (
+            <div class="price-facts" aria-label="Цифры">
+              <div><span>1 UC дешевле всего</span><strong>{f(C.best!.perUc)} сум</strong></div>
+              <div><span>1 UC дороже всего</span><strong>{f(C.worst!.perUc)} сум</strong></div>
+              <div><span>Экономия в большом пакете</span><strong>~{C.savePct}%</strong></div>
+              <div><span>Самый маленький пакет</span><strong>{C.rows[0].name}, {f(C.rows[0].price)} сум</strong></div>
+            </div>
+          )}
+          <p class="price-note">Цены из каталога донатов StarsJoy на {date}. Точная сумма видна при создании заказа.</p>
+
+          <section>
+            <p>На вопрос "где UC дешевле" обычно ждут одну цифру. На деле цена UC зависит от того, какой пакет вы берёте: те же 660 UC можно набрать одним пакетом или десятком мелких пополнений, и разница заметная.</p>
+            <p>Ниже мы посчитали, сколько стоит 1 UC в каждом пакете, показали, почему брать маленькие пакеты много раз невыгодно, и написали, на что смотреть в слишком дешёвых предложениях.</p>
+          </section>
+
+          <section>
+            <h2>В каком пакете 1 UC дешевле всего?</h2>
+            <p>Правило простое: чем больше пакет, тем дешевле каждый UC. В таблице все пакеты UC в StarsJoy и цена 1 UC:</p>
+            {C.ready ? (
+              <div class="post-table-wrap">
+                <table class="post-table">
+                  <thead>
+                    <tr><th>Пакет</th><th>Цена</th><th>1 UC</th><th>В пересчёте на 100 UC</th></tr>
+                  </thead>
+                  <tbody>
+                    {C.rows.map((r) => (
+                      <tr class={r.uc === C.best!.uc ? 'highlight-row' : ''}>
+                        <td>{r.name}</td><td>{f(r.price)} сум</td><td>{f(r.perUc)} сум</td><td>{f(r.perUc * 100)} сум</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p>Цены сейчас не загрузились. Актуальная таблица на <a href="/ru/donat/pubg-mobile">странице UC PUBG Mobile</a>.</p>
+            )}
+            {C.ready && (
+              <p>Выгоднее всего <strong>{C.best!.name}</strong>: 1 UC за {f(C.best!.perUc)} сум. В самом маленьком пакете это {f(C.worst!.perUc)} сум, разница около {C.savePct}%. Поэтому если планируете крупное пополнение, лучше сделать его за один раз, а не частями.</p>
+            )}
+            <p class="natural-cta">Выбрать пакет и пополнить по Player ID: <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. Все пакеты и цены: <a href="/ru/donat/pubg-mobile">UC PUBG Mobile</a>.</p>
+          </section>
+
+          <section>
+            <h2>Выгодно ли брать маленький пакет много раз?</h2>
+            {C.small ? (
+              <p>Нет, обычно это дороже. Например, если взять 60 UC одиннадцать раз, за 660 UC вы заплатите <strong>{f(C.small.many)} сум</strong>, а один пакет 660 UC стоит <strong>{f(C.small.one)} сум</strong>. Лишние {f(C.small.diff)} сум уходят только из-за того, что пакет разбит на части. Плюс на каждый заказ нужен отдельный перевод.</p>
+            ) : (
+              <p>Нет, обычно это дороже: несколько маленьких пакетов в сумме стоят больше одного большого с тем же количеством UC. Плюс на каждый заказ нужен отдельный перевод.</p>
+            )}
+            <p>Маленький пакет удобен, когда не хватает чуть-чуть UC на конкретную вещь. Если знаете, что будете пополнять несколько раз в месяц, дешевле взять пакет побольше сразу и оставить остаток на потом.</p>
+          </section>
+
+          <section>
+            <h2>Если нужно около 2000 UC, как набрать дешевле?</h2>
+            {C.combo ? (
+              <p>Сравним два варианта. {C.combo.a.label} вместе дают {C.combo.a.uc} UC за <strong>{f(C.combo.a.sum)} сум</strong>, то есть 1 UC {f(C.combo.a.per)} сум. {C.combo.b.label} дают {C.combo.b.uc} UC за {f(C.combo.b.sum)} сум, 1 UC {f(C.combo.b.per)} сум. Вариант с большим пакетом даёт и больше UC, и каждый дешевле.</p>
+            ) : (
+              <p>Обычно большой пакет плюс маленький обходятся дешевле, чем то же количество из средних пакетов, и UC получается больше.</p>
+            )}
+            <p>Как считать: сначала посмотрите в игре, сколько UC стоит нужная вещь. Затем начните с самого большого пакета, который даёт чуть больше этого количества, и добейте недостающее маленьким.</p>
+          </section>
+
+          <section>
+            <h2>А если нужен Elite Pass или Prime?</h2>
+            <p>В каталоге Elite Pass (LV1-50, LV1-100, Plus) и Prime, Prime Plus есть отдельными пакетами. Если вам нужны именно они, сравните цену такого пакета с ценой в UC, прежде чем копить UC и покупать в игре. Цены на <a href="/ru/donat/pubg-mobile">странице PUBG Mobile</a>.</p>
+          </section>
+
+          <section>
+            <h2>Почему цена UC время от времени меняется?</h2>
+            <p>Исходная цена UC формируется в долларах, а мы продаём в сумах. Когда меняется курс, обновляется и цена в сумах. Действует сумма на момент создания заказа, во время оплаты она не меняется.</p>
+            <p>Поэтому на вопрос "где UC дешевле" правильно отвечать сегодняшними ценами. Таблица выше берётся из каталога и показана с датой.</p>
+          </section>
+
+          <section>
+            <h2>Чего опасаться в слишком дешёвых предложениях UC?</h2>
+            <p>Если цена сильно ниже рынка, чаще всего речь не об UC. Остановитесь, если видите одно из этого:</p>
+            <ul>
+              <li>просят логин, пароль или SMS-код от аккаунта. Для UC нужен только Player ID;</li>
+              <li>рекламируют "генератор UC", "бесплатные UC" или "взлом";</li>
+              <li>требуют предоплату и не показывают номер заказа или его статус;</li>
+              <li>продают только в личной переписке, без сайта и понятных условий.</li>
+            </ul>
+            <p>В StarsJoy цена открыта, перед оплатой показывается ваш ник, а статус заказа видно на странице.</p>
+          </section>
+
+          <section>
+            <h2>Как купить UC PUBG в StarsJoy?</h2>
+            <ol>
+              <li>откройте <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> и выберите PUBG Mobile;</li>
+              <li>выберите пакет UC{C.ready && <Fragment> (выгоднее всего {C.best!.name})</Fragment>};</li>
+              <li>введите Player ID. Сайт покажет ваш ник, проверьте, что аккаунт правильный;</li>
+              <li>переведите точную сумму в течение {C.payMin} минут с карты Uzcard или Humo через Click, Payme или приложение банка;</li>
+              <li>после подтверждения оплаты UC придут автоматически, обычно за несколько минут.</li>
+            </ol>
+            <p>Где найти Player ID: в PUBG Mobile откройте профиль, ID указан под ником.</p>
+          </section>
+
+          <section>
+            <h2>Безопасность</h2>
+            <p>UC отправляются только по <strong>Player ID</strong>. Пароль, логин или SMS-код никогда не спрашиваются. Переводите сумму ровно как указано: система узнаёт платёж по сумме. Проверьте ID дважды, потому что UC зачисляются на введённый ID.</p>
+            <p>Если оплатили, а UC не пришли, отправьте чек в <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a>, мы проверим заказ.</p>
+          </section>
+
+          <div class="cta-box">
+            <h2>Купите UC PUBG в сумах</h2>
+            <p>{C.ready ? `${C.rows[0].name} от ${f(C.rows[0].price)} сум. ` : ''}С Uzcard или Humo, нужен только Player ID.</p>
+            <a class="cta-btn" href={SHOP} target="_blank" rel="noopener">Купить UC</a>
+            <p class="cta-sub"><a href="/ru/donat/pubg-mobile">Все пакеты UC</a> · <a href="/ru/donat">Другие игры</a></p>
+          </div>
+
+          <section>
+            <h2>Итог</h2>
+            <p>{C.ready ? <Fragment>Самые дешёвые UC в пакете {C.best!.name}: 1 UC за {f(C.best!.perUc)} сум. </Fragment> : null}Брать UC выгоднее не частями, а большим пакетом, близким к нужному количеству. Покупайте там, где не просят пароль и цена указана открыто, и проверяйте ID.</p>
+            <p class="end-cta">За UC → <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a></p>
+          </section>
+
+          <section>
+            <h2>Частые вопросы</h2>
+            <div class="post-faq">
+              {faqs.map(([q, a]) => (
+                <div class="post-faq-item"><h3>{q}</h3><p>{a}</p></div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2>Источники</h2>
+            <ul>
+              <li><a href="https://www.pubgmobile.com" target="_blank" rel="noopener">Официальный сайт PUBG Mobile</a></li>
+              <li><a href="https://cdn.midasbuy.com/oversea_web/faq/faq.html" target="_blank" rel="noopener">Midasbuy: FAQ по пополнению UC</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FooterRu />
+</Layout>
+
+<style>
+  .post-hero {
+    padding: 120px 24px 48px;
+    background: #F8F6FF;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .post-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 50px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .post-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    max-width: 760px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .post-body {
+    padding: 60px 24px;
+  }
+
+  .post-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .post-content section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .tldr-box {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 8px 0 28px;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .tldr-box a { color: var(--primary); text-decoration: none; }
+  .tldr-box a:hover { text-decoration: underline; }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 28px 0 12px;
+    line-height: 1.3;
+  }
+
+  .post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 8px;
+  }
+
+  .post-content p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .post-content a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .post-content a:hover { text-decoration: underline; }
+
+  .post-content ul,
+  .post-content ol {
+    padding-left: 24px;
+    margin-bottom: 14px;
+  }
+
+  .post-content li {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+
+  .price-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .price-facts div {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .price-facts span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .price-facts strong { display: block; font-size: 1.02rem; color: var(--primary); margin-top: 2px; }
+  .post-content .price-note { font-size: 0.85rem; margin-bottom: 28px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin: 36px 0;
+    text-align: center;
+  }
+  .post-content .cta-box h2 { color: #fff; margin: 0 0 8px; }
+  .post-content .cta-box p { color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; }
+  .post-content .cta-box .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #5B21B6;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+  .post-content .cta-box .cta-btn:hover { text-decoration: none; opacity: 0.92; }
+  .post-content .cta-box .cta-sub { margin: 16px 0 0; font-size: 0.9rem; }
+  .post-content .cta-box .cta-sub a { color: #fff; text-decoration: underline; }
+
+  .natural-cta {
+    background: rgba(124, 58, 237, 0.04);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+
+  .end-cta {
+    text-align: center;
+    padding: 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 20px 0;
+  }
+
+  .post-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+  }
+
+  .post-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .post-table th {
+    background: rgba(124, 58, 237, 0.06);
+    color: var(--text);
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  }
+
+  .post-table td {
+    padding: 12px 18px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+  }
+
+  .post-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .post-table th, .post-table td { white-space: nowrap; }
+  .post-table .highlight-row {
+    background: rgba(124, 58, 237, 0.04);
+  }
+
+  .post-table td.good { color: var(--primary); font-weight: 700; }
+
+  .post-table .highlight-row td {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .post-faq {
+    margin: 24px 0;
+  }
+
+  .post-faq-item {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .post-faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .post-faq-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .post-hero { padding: 100px 16px 36px; }
+    .post-title { font-size: 1.6rem; }
+    .post-body { padding: 40px 16px; }
+    .post-content h2 { font-size: 1.25rem; margin-top: 36px; }
+    .post-content h3 { font-size: 1.05rem; }
+    .post-content p { font-size: 0.95rem; }
+    .post-content li { font-size: 0.95rem; }
+    .post-faq-item { padding: 20px; }
+    .breadcrumb { font-size: 0.8rem; }
+    .post-table th { padding: 10px 12px; font-size: 0.85rem; }
+    .post-table td { padding: 10px 12px; font-size: 0.85rem; }
+    .tldr-box { padding: 14px 16px; font-size: 0.9rem; }
+    .price-facts { grid-template-columns: repeat(2, 1fr); }
+    .cta-box { padding: 24px 18px; }
+  }
+</style>

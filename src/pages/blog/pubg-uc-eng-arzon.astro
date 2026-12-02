@@ -1,0 +1,544 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { pubgUcCalc, todayTashkent } from '../../lib/pubg-uc-blog';
+
+// Narxlar har so'rovda jonli donat katalogidan. Katalog javob bermasa, raqamsiz matn chiqadi.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+
+const title = "Eng arzon PUBG UC: qaysi paketda 1 UC arzon, Uzcard va Humo | StarsJoy Blog";
+const description = "PUBG UC'ni arzon olish: qaysi paketda 1 UC arzon, kichik paketlarni ko'p olish foydalimi va juda arzon taklifda nimaga ehtiyot bo'lish kerak. Uzcard va Humo bilan.";
+const metaDesc = C.ready
+  ? `PUBG UC'ni arzon olish: 1 UC ${f(C.worst!.perUc)} so'mdan ${f(C.best!.perUc)} so'mgacha, katta paketda ${C.savePct}% tejaysiz. Uzcard va Humo bilan, faqat Player ID kerak.`
+  : description;
+const publishDate = "2026-12-02";
+const modifiedDate = "2026-12-02";
+const wordCount = 1300;
+const canonical = "https://starsjoy.uz/blog/pubg-uc-eng-arzon";
+const ogImage = "https://starsjoy.uz/og-image.png";
+
+const faqs: [string, string][] = [
+  ["Eng arzon PUBG UC qaysi paketda?",
+    C.ready ? `1 UC eng arzon ${C.best!.name} paketida: ${f(C.best!.perUc)} so'm. Eng kichik paketda 1 UC ${f(C.worst!.perUc)} so'm turadi. Narxlar ${date} holatiga.` : "1 UC eng arzon eng katta paketda, eng qimmat esa eng kichigida. Aniq narxlar PUBG Mobile sahifasida."],
+  ["Kichik paketni bir necha marta olsam arzonroq bo'ladimi?",
+    C.small ? `Yo'q. 60 UC'ni 11 marta olish ${f(C.small.many)} so'm, bitta 660 UC paketi ${f(C.small.one)} so'm. Farq ${f(C.small.diff)} so'm.` : "Yo'q, bir necha kichik paket shuncha UC'li bitta katta paketdan qimmatga tushadi."],
+  ["UC'ni qanday to'layman?",
+    `Uzcard yoki Humo kartadan, Click, Payme yoki bank ilovasi orqali ko'rsatilgan kartaga aniq summani o'tkazasiz. Buning uchun ${C.payMin} daqiqa vaqt beriladi.`],
+  ["Player ID'dan boshqa nima kerak?",
+    "Hech narsa. Parol, login yoki SMS kod so'ralmaydi. Sayt to'lovdan oldin ID bo'yicha nikingizni ko'rsatadi, shundan to'g'ri akkaunt ekanini bilasiz."],
+  ["UC qancha vaqtda keladi?",
+    "To'lov tasdiqlangach avtomatik yuboriladi, odatda bir necha daqiqada."],
+  ["To'lov paytida narx oshib ketmaydimi?",
+    "Yo'q. Buyurtma ochilgan paytdagi summa amal qiladi, to'lov oynasida aniq summa ko'rsatiladi."],
+  ["Nega boshqa joyda UC juda arzon?",
+    "Bozor narxidan ancha past UC ko'pincha akkaunt ma'lumotlarini olish uchun ishlatiladi. Parol yoki kod so'rashsa, to'xtang."],
+  ["Boshqa odamga UC olib bersa bo'ladimi?",
+    "Ha, uning Player ID'sini kiritasiz. UC o'sha ID'ga yoziladi, shuning uchun raqamni ikki marta tekshiring."],
+];
+---
+
+<Layout
+  title={title}
+  description={metaDesc}
+  canonical={canonical}
+  keywords="eng arzon pubg uc, arzon uc, pubg uc narxi, pubg uc uzcard, pubg uc humo, uc sotib olish uzbekistan, 1 uc narxi, pubg uc paketlari"
+  ogType="article"
+  ogImage={ogImage}
+  hreflangs={[
+    { lang: "uz", href: canonical },
+    { lang: "ru", href: "https://starsjoy.uz/ru/blog/pubg-uc-eng-arzon" },
+    { lang: "en", href: "https://starsjoy.uz/en/blog/cheapest-pubg-uc-uzbekistan" }
+  ]}
+>
+  <Navbar />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Eng arzon PUBG UC O'zbekistonda: qaysi paketda 1 UC arzon tushadi va Uzcard, Humo bilan qanday olinadi",
+    "description": metaDesc,
+    "datePublished": publishDate,
+    "dateModified": modifiedDate,
+    "inLanguage": "uz-UZ",
+    "wordCount": wordCount,
+    "articleSection": "Donat",
+    "keywords": "eng arzon pubg uc, 1 uc narxi, pubg uc uzcard, pubg uc humo, StarsJoy",
+    "author": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "sameAs": ["https://telegram.me/starsjoy", "https://telegram.me/starsjoybot"] },
+    "publisher": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "logo": { "@type": "ImageObject", "url": "https://starsjoy.uz/logo.png" } },
+    "mainEntityOfPage": canonical,
+    "citation": ["https://www.pubgmobile.com", "https://cdn.midasbuy.com/oversea_web/faq/faq.html"],
+    "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "https://starsjoy.uz" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://starsjoy.uz/blog" },
+      { "@type": "ListItem", "position": 3, "name": "Eng arzon PUBG UC", "item": canonical }
+    ]
+  })} />
+
+  {C.ready && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "PUBG Mobile UC",
+      "description": "PUBG Mobile UC: Player ID orqali, Uzcard yoki Humo bilan so'mda.",
+      "brand": { "@type": "Brand", "name": "StarsJoy" },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://starsjoy.uz/donat/pubg-mobile",
+        "lowPrice": `${Math.min(...C.rows.map((r) => r.price))}`,
+        "highPrice": `${Math.max(...C.rows.map((r) => r.price))}`,
+        "offerCount": `${C.rows.length}`,
+        "priceCurrency": "UZS",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "StarsJoy" }
+      }
+    })} />
+  )}
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": canonical,
+    "name": title,
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".tldr-box", ".post-faq"] }
+  })} />
+
+  <article class="blog-post">
+    <header class="post-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">Bosh sahifa</a>
+          <span>/</span>
+          <a href="/blog">Blog</a>
+          <span>/</span>
+          <span>Eng arzon PUBG UC</span>
+        </nav>
+        <div class="post-tag">Donat</div>
+        <h1 class="post-title">Eng arzon PUBG UC O'zbekistonda: qaysi paketda 1 UC arzon tushadi va Uzcard, Humo bilan qanday olinadi</h1>
+        <div class="post-meta">
+          <span class="post-date">Yangilangan: {modifiedDate}</span>
+          <span class="post-author">StarsJoy Blog</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-body">
+      <div class="container">
+        <div class="post-content">
+
+          <div class="tldr-box" aria-label="Qisqacha javob">
+            <strong>Qisqacha javob:</strong>{' '}
+            {C.ready ? (
+              <Fragment>PUBG UC'ning narxi paket kattaligiga bog'liq. <strong>StarsJoy</strong>'da hozir 1 UC <strong>{C.best!.name}</strong> paketida <strong>{f(C.best!.perUc)} so'm</strong>, {C.worst!.name} paketida esa {f(C.worst!.perUc)} so'm. Ya'ni katta paket bilan taxminan <strong>{C.savePct}%</strong> tejaysiz. <strong>Uzcard yoki Humo</strong> bilan so'mda to'laysiz, faqat Player ID kerak.</Fragment>
+            ) : (
+              <Fragment>PUBG UC'ning narxi paket kattaligiga bog'liq: katta paketda 1 UC kichigidan arzon tushadi. <strong>StarsJoy</strong>'da UC'ni <strong>Uzcard yoki Humo</strong> bilan so'mda olasiz, faqat Player ID kerak. Joriy narxlar <a href="/donat/pubg-mobile">PUBG Mobile sahifasida</a>.</Fragment>
+            )}
+          </div>
+
+          {C.ready && (
+            <div class="price-facts" aria-label="Narx faktlari">
+              <div><span>1 UC eng arzon</span><strong>{f(C.best!.perUc)} so'm</strong></div>
+              <div><span>1 UC eng qimmat</span><strong>{f(C.worst!.perUc)} so'm</strong></div>
+              <div><span>Katta paketda tejash</span><strong>~{C.savePct}%</strong></div>
+              <div><span>Eng kichik paket</span><strong>{C.rows[0].name}, {f(C.rows[0].price)} so'm</strong></div>
+            </div>
+          )}
+          <p class="price-note">Narxlar StarsJoy donat katalogidan, {date} holatiga. Aniq summa buyurtma ochilganda ko'rinadi.</p>
+
+          <section>
+            <p>"Qayerda UC arzon?" degan savolga ko'pchilik bitta raqam kutadi. Aslida UC'ning narxi qaysi paketni olishingizga bog'liq: bir xil 660 UC'ni bitta paket bilan ham, o'nlab kichik to'ldirish bilan ham yig'ish mumkin va farq sezilarli bo'ladi.</p>
+            <p>Quyida har bir paketda 1 UC necha so'mga tushishini hisoblab chiqdik, kichik paketlarni ko'p olish nega foydasiz ekanini ko'rsatdik va juda arzon takliflarda nimaga e'tibor berish kerakligini yozdik.</p>
+          </section>
+
+          <section>
+            <h2>1 UC qaysi paketda eng arzon?</h2>
+            <p>Qoida oddiy: paket qancha katta bo'lsa, har bir UC shuncha arzon. Jadvalda StarsJoy'dagi barcha UC paketlari va 1 UC narxi:</p>
+            {C.ready ? (
+              <div class="post-table-wrap">
+                <table class="post-table">
+                  <thead>
+                    <tr><th>Paket</th><th>Narx</th><th>1 UC</th><th>100 UC hisobida</th></tr>
+                  </thead>
+                  <tbody>
+                    {C.rows.map((r) => (
+                      <tr class={r.uc === C.best!.uc ? 'highlight-row' : ''}>
+                        <td>{r.name}</td><td>{f(r.price)} so'm</td><td>{f(r.perUc)} so'm</td><td>{f(r.perUc * 100)} so'm</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p>Narxlar hozir yuklanmadi. Joriy jadval <a href="/donat/pubg-mobile">PUBG Mobile UC sahifasida</a> turibdi.</p>
+            )}
+            {C.ready && (
+              <p>Eng foydalisi <strong>{C.best!.name}</strong>: 1 UC {f(C.best!.perUc)} so'm. Eng kichik paketda bu {f(C.worst!.perUc)} so'm, farq taxminan {C.savePct}%. Shuning uchun katta to'ldirish rejangiz bo'lsa, uni bo'lib-bo'lib emas, bir martada qilgan ma'qul.</p>
+            )}
+            <p class="natural-cta">Paketni tanlab, Player ID bilan to'ldirish: <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. Barcha paketlar va narxlar: <a href="/donat/pubg-mobile">PUBG Mobile UC</a>.</p>
+          </section>
+
+          <section>
+            <h2>Kichik paketni ko'p marta olish foydalimi?</h2>
+            {C.small ? (
+              <p>Yo'q, odatda qimmatga tushadi. Masalan, 60 UC'ni 11 marta olsangiz 660 UC uchun <strong>{f(C.small.many)} so'm</strong> to'laysiz, bitta 660 UC paketi esa <strong>{f(C.small.one)} so'm</strong>. Ortiqcha {f(C.small.diff)} so'm shunchaki paketni bo'lib olganingiz uchun ketadi. Ustiga har buyurtmaga alohida o'tkazma qilasiz.</p>
+            ) : (
+              <p>Yo'q, odatda qimmatga tushadi: bir necha kichik paketning jami narxi shuncha UC'li bitta katta paketdan ko'p bo'ladi. Ustiga har buyurtmaga alohida o'tkazma qilasiz.</p>
+            )}
+            <p>Kichik paket bitta aniq narsa uchun ozgina UC yetmay turganda qulay. Oyiga bir necha marta to'ldirishni bilsangiz, kattaroq paketni bir yo'la olib, qolganini keyinga saqlash arzonroq.</p>
+          </section>
+
+          <section>
+            <h2>Taxminan 2000 UC kerak bo'lsa, qanday yig'ish arzon?</h2>
+            {C.combo ? (
+              <p>Ikki yo'lni solishtiramiz. {C.combo.a.label} birga {C.combo.a.uc} UC beradi va <strong>{f(C.combo.a.sum)} so'm</strong> turadi, ya'ni 1 UC {f(C.combo.a.per)} so'm. {C.combo.b.label} esa {C.combo.b.uc} UC, {f(C.combo.b.sum)} so'm, 1 UC {f(C.combo.b.per)} so'm. Katta paketga asoslangan yo'l ham ko'proq UC beradi, ham har biri arzon tushadi.</p>
+            ) : (
+              <p>Odatda bitta katta paketga kichigini qo'shish bir xil miqdorni o'rtacha paketlardan yig'ishdan arzon tushadi va ko'proq UC beradi.</p>
+            )}
+            <p>Hisoblash tartibi: avval o'yinda kerakli narsa necha UC turishini ko'ring. Keyin shu miqdordan sal ko'proq beradigan eng katta paketdan boshlang, yetmaganini kichik paket bilan to'ldiring.</p>
+          </section>
+
+          <section>
+            <h2>Elite Pass yoki Prime kerak bo'lsa-chi?</h2>
+            <p>Katalogda Elite Pass (LV1-50, LV1-100, Plus) va Prime, Prime Plus alohida paket sifatida bor. Maqsadingiz aynan shular bo'lsa, oldin UC yig'ib keyin o'yinda sotib olishdan ko'ra shu paketning narxini UC hisobidagi narx bilan solishtiring. Narxlari <a href="/donat/pubg-mobile">PUBG Mobile sahifasida</a>.</p>
+          </section>
+
+          <section>
+            <h2>Nega UC narxi vaqti-vaqti bilan o'zgaradi?</h2>
+            <p>UC'ning asl narxi dollarda shakllanadi, biz esa so'mda sotamiz. Kurs o'zgarganda so'mdagi narx ham yangilanadi. Buyurtma ochilgan paytdagi summa amal qiladi va to'lov davomida o'zgarmaydi.</p>
+            <p>Shuning uchun "UC qayerda arzon" savoliga bugungi narxlar bilan javob berish to'g'ri. Yuqoridagi jadval katalogdan olinadi va sana bilan ko'rsatiladi.</p>
+          </section>
+
+          <section>
+            <h2>Juda arzon UC taklifida nimaga ehtiyot bo'lish kerak?</h2>
+            <p>Narx bozordagidan ancha past bo'lsa, ko'pincha gap UC'da emas. Quyidagilardan birini ko'rsangiz, to'xtang:</p>
+            <ul>
+              <li>akkaunt logini, paroli yoki SMS kodni so'rashadi. UC uchun faqat Player ID kerak;</li>
+              <li>"UC generator", "tekin UC" yoki "hack" deb reklama qilinadi;</li>
+              <li>oldindan to'lov so'rab, buyurtma raqami yoki holatini ko'rsatmaydi;</li>
+              <li>faqat shaxsiy yozishmada sotiladi, sayt ham, aniq shartlar ham yo'q.</li>
+            </ul>
+            <p>StarsJoy'da narx ochiq turadi, to'lovdan oldin nikingiz chiqadi va buyurtma holatini sahifada kuzatasiz.</p>
+          </section>
+
+          <section>
+            <h2>StarsJoy'da PUBG UC qanday olinadi?</h2>
+            <ol>
+              <li><a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> ni oching va PUBG Mobile'ni tanlang;</li>
+              <li>UC paketini belgilang{C.ready && <Fragment> (eng foydalisi {C.best!.name})</Fragment>};</li>
+              <li>Player ID'ni kiriting. Sayt nikingizni ko'rsatadi, to'g'ri akkaunt ekanini tekshiring;</li>
+              <li>ko'rsatilgan aniq summani {C.payMin} daqiqa ichida Uzcard yoki Humo kartadan Click, Payme yoki bank ilovasi orqali o'tkazing;</li>
+              <li>to'lov tasdiqlangach UC avtomatik yuboriladi, odatda bir necha daqiqada.</li>
+            </ol>
+            <p>Player ID qayerda: PUBG Mobile'da profilingizni oching, ID raqam nikingiz ostida turadi.</p>
+          </section>
+
+          <section>
+            <h2>Xavfsizlik</h2>
+            <p>UC faqat <strong>Player ID</strong> orqali yuboriladi. Parol, login yoki SMS kod hech qachon so'ralmaydi. Summani aynan ko'rsatilganidek o'tkazing: tizim to'lovni summa bo'yicha taniydi. ID'ni ikki marta tekshiring, chunki UC kiritilgan ID'ga yoziladi.</p>
+            <p>To'lov qilib, UC kelmasa, chekni <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a> ga yuboring, buyurtmani tekshirib beramiz.</p>
+          </section>
+
+          <div class="cta-box">
+            <h2>PUBG UC'ni so'mda oling</h2>
+            <p>{C.ready ? `${C.rows[0].name} ${f(C.rows[0].price)} so'mdan. ` : ''}Uzcard yoki Humo bilan, faqat Player ID.</p>
+            <a class="cta-btn" href={SHOP} target="_blank" rel="noopener">UC olish</a>
+            <p class="cta-sub"><a href="/donat/pubg-mobile">Barcha UC paketlari</a> · <a href="/donat">Boshqa o'yinlar</a></p>
+          </div>
+
+          <section>
+            <h2>Xulosa</h2>
+            <p>{C.ready ? <Fragment>Eng arzon UC {C.best!.name} paketida: 1 UC {f(C.best!.perUc)} so'm. </Fragment> : null}UC'ni bo'lib-bo'lib emas, kerakli miqdorga yaqin katta paket bilan olish arzon. Parol so'ramaydigan, narxni ochiq ko'rsatadigan joydan oling va ID'ni tekshiring.</p>
+            <p class="end-cta">UC uchun → <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a></p>
+          </section>
+
+          <section>
+            <h2>Ko'p beriladigan savollar</h2>
+            <div class="post-faq">
+              {faqs.map(([q, a]) => (
+                <div class="post-faq-item"><h3>{q}</h3><p>{a}</p></div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2>Manbalar</h2>
+            <ul>
+              <li><a href="https://www.pubgmobile.com" target="_blank" rel="noopener">PUBG Mobile rasmiy sayti</a></li>
+              <li><a href="https://cdn.midasbuy.com/oversea_web/faq/faq.html" target="_blank" rel="noopener">Midasbuy: UC to'ldirish bo'yicha FAQ</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <Footer />
+</Layout>
+
+<style>
+  .post-hero {
+    padding: 120px 24px 48px;
+    background: #F8F6FF;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .post-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 50px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .post-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    max-width: 760px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .post-body {
+    padding: 60px 24px;
+  }
+
+  .post-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .post-content section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .tldr-box {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 8px 0 28px;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .tldr-box a { color: var(--primary); text-decoration: none; }
+  .tldr-box a:hover { text-decoration: underline; }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 28px 0 12px;
+    line-height: 1.3;
+  }
+
+  .post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 8px;
+  }
+
+  .post-content p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .post-content a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .post-content a:hover { text-decoration: underline; }
+
+  .post-content ul,
+  .post-content ol {
+    padding-left: 24px;
+    margin-bottom: 14px;
+  }
+
+  .post-content li {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+
+  .price-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .price-facts div {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .price-facts span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .price-facts strong { display: block; font-size: 1.02rem; color: var(--primary); margin-top: 2px; }
+  .post-content .price-note { font-size: 0.85rem; margin-bottom: 28px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin: 36px 0;
+    text-align: center;
+  }
+  .post-content .cta-box h2 { color: #fff; margin: 0 0 8px; }
+  .post-content .cta-box p { color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; }
+  .post-content .cta-box .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #5B21B6;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+  .post-content .cta-box .cta-btn:hover { text-decoration: none; opacity: 0.92; }
+  .post-content .cta-box .cta-sub { margin: 16px 0 0; font-size: 0.9rem; }
+  .post-content .cta-box .cta-sub a { color: #fff; text-decoration: underline; }
+
+  .natural-cta {
+    background: rgba(124, 58, 237, 0.04);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+
+  .end-cta {
+    text-align: center;
+    padding: 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 20px 0;
+  }
+
+  .post-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+  }
+
+  .post-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .post-table th {
+    background: rgba(124, 58, 237, 0.06);
+    color: var(--text);
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  }
+
+  .post-table td {
+    padding: 12px 18px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+  }
+
+  .post-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .post-table th, .post-table td { white-space: nowrap; }
+  .post-table .highlight-row {
+    background: rgba(124, 58, 237, 0.04);
+  }
+
+  .post-table td.good { color: var(--primary); font-weight: 700; }
+
+  .post-table .highlight-row td {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .post-faq {
+    margin: 24px 0;
+  }
+
+  .post-faq-item {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .post-faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .post-faq-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .post-hero { padding: 100px 16px 36px; }
+    .post-title { font-size: 1.6rem; }
+    .post-body { padding: 40px 16px; }
+    .post-content h2 { font-size: 1.25rem; margin-top: 36px; }
+    .post-content h3 { font-size: 1.05rem; }
+    .post-content p { font-size: 0.95rem; }
+    .post-content li { font-size: 0.95rem; }
+    .post-faq-item { padding: 20px; }
+    .breadcrumb { font-size: 0.8rem; }
+    .post-table th { padding: 10px 12px; font-size: 0.85rem; }
+    .post-table td { padding: 10px 12px; font-size: 0.85rem; }
+    .tldr-box { padding: 14px 16px; font-size: 0.9rem; }
+    .price-facts { grid-template-columns: repeat(2, 1fr); }
+    .cta-box { padding: 24px 18px; }
+  }
+</style>

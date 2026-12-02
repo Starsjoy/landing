@@ -170,6 +170,10 @@ const GROUPS = [
     ],
   },
   {
+    title: 'O‘yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox)',
+    slugs: ['pubg-uc-eng-arzon'],
+  },
+  {
     title: 'StarsJoy platformasi va boshqa qo‘llanmalar',
     slugs: ['starsjoy-mini-app-nima', 'telegram-sms-kod-kelmayapti'],
   },
