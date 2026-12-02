@@ -53,6 +53,17 @@ export interface SubmitInput {
 
 const MAX_PER_IP_PER_DAY = 2;
 
+// Kod/HTML/havola belgilari: bunday sharh saqlanmaydi (XSS va spam himoyasi)
+const CODE_RE = /[<>{}`\\]|&#|javascript:|data:|on[a-z]+\s*=|script|alert\s*\(|eval\s*\(|document\.|window\.|https?:\/\/|www\./i;
+export function looksLikeCode(s: string): boolean {
+  return CODE_RE.test(s);
+}
+
+// Ko'rsatishda qo'shimcha qatlam: eski yozuvlarda ham burchak qavslar chiqmasin
+function cleanText(s: string): string {
+  return String(s || '').replace(/[<>]/g, '');
+}
+
 export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; error?: string }> {
   const name = input.author_name.trim().slice(0, 60);
   const body = input.body.trim().slice(0, 600);
@@ -62,6 +73,9 @@ export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; e
   if (!name || name.length < 2) return { ok: false, error: 'Ism kiriting' };
   if (!(rating >= 1 && rating <= 5)) return { ok: false, error: "Reyting 1-5 bo'lishi kerak" };
   if (body.length < 3) return { ok: false, error: 'Izoh juda qisqa' };
+  // Kod yoki havola bo'lsa jimgina tashlaymiz (yuboruvchi farqini bilmasin)
+  if (looksLikeCode(name) || looksLikeCode(body) || looksLikeCode(product)) return { ok: true };
+  if (!/^[a-z0-9_-]{2,40}$/.test(product)) return { ok: false, error: "Noto'g'ri so'rov" };
 
   const sql = getSQL();
   await initReviewsDB();
@@ -70,7 +84,7 @@ export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; e
   if (input.ip) {
     const rows = await sql`
       SELECT COUNT(*)::int AS n FROM reviews
-      WHERE ip = ${input.ip} AND product = ${product}
+      WHERE ip = ${input.ip}
         AND created_at > NOW() - INTERVAL '1 day'
     ` as { n: number }[];
     if (rows[0]?.n >= MAX_PER_IP_PER_DAY) {
@@ -106,7 +120,11 @@ export async function getApprovedReviews(product = 'premium'): Promise<Review[]>
       ORDER BY created_at DESC
       LIMIT 200
     ` as Review[];
-    cache.set(product, { data: rows, expires: now + CACHE_TTL_MS });
+    const clean = rows
+      .filter((r) => !looksLikeCode(r.author_name) && !looksLikeCode(r.body))
+      .map((r) => ({ ...r, author_name: cleanText(r.author_name), body: cleanText(r.body) }));
+    cache.set(product, { data: clean, expires: now + CACHE_TTL_MS });
+    return clean;
     return rows;
   } catch (e) {
     // DB xato bo'lsa — sahifa buzilmasin, bo'sh qaytaramiz
