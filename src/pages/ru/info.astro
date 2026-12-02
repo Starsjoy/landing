@@ -4,8 +4,8 @@ import NavbarRu from '../../components/NavbarRu.astro';
 import FooterRu from '../../components/FooterRu.astro';
 import { hreflangsFor } from '../../lib/i18n';
 
-const title = "О StarsJoy — Официальная Информация | Telegram Stars, Premium, Gifts";
-const description = "StarsJoy — платформа для покупки Telegram Stars, Premium и Gifts в Узбекистане. Услуги, гарантии, способы оплаты и контакты — полная официальная информация.";
+const title = "О StarsJoy: Telegram Stars, Premium и донат в игры | Официальная информация";
+const description = "StarsJoy: Telegram Stars, Premium, Gifts и донат в игры (UC PUBG, Free Fire, MLBB, Roblox) в Узбекистане. Оплата в сумах с Uzcard и Humo. Услуги, оплата и контакты.";
 ---
 
 <Layout
@@ -33,6 +33,18 @@ const description = "StarsJoy — платформа для покупки Teleg
         "availableLanguage": ["Uzbek", "Russian"]
       }
     ],
+    "areaServed": { "@type": "Country", "name": "Uzbekistan" },
+    "knowsAbout": ["Telegram Stars", "Telegram Premium", "Telegram Gifts", "PUBG Mobile UC", "Free Fire", "Mobile Legends", "Roblox", "Delta Force", "Blood Strike", "Honor of Kings", "Arena Breakout"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Услуги StarsJoy",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Stars" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Premium" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Gifts" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Донат в игры: UC PUBG Mobile, алмазы Free Fire, Mobile Legends, Robux Roblox" } }
+      ]
+    },
     "sameAs": [
       "https://telegram.me/starsjoy",
       "https://telegram.me/starsjoybot"
@@ -65,8 +77,8 @@ const description = "StarsJoy — платформа для покупки Teleg
   <section class="info-section">
     <div class="container">
       <div class="info-content">
-        <p><strong>StarsJoy</strong> — это сервисная платформа для пользователей Telegram в Узбекистане. Мы предоставляем услуги покупки Telegram Stars, подписки Telegram Premium и отправки Telegram Gifts — быстро, надёжно и по выгодным ценам.</p>
-        <p>Наша платформа работает через Telegram-бот <strong>@starsjoybot</strong>. Пользователи выбирают услугу в боте, оплачивают и получают её в течение 10 секунд. Команда StarsJoy несёт полную ответственность за каждый заказ.</p>
+        <p><strong>StarsJoy</strong>: это сервисная платформа для пользователей Telegram в Узбекистане. Мы предоставляем услуги покупки Telegram Stars, подписки Telegram Premium и отправки Telegram Gifts: быстро, надёжно и по выгодным ценам. С 2026 года есть и донат в игры: UC PUBG Mobile, алмазы Free Fire и Mobile Legends, Robux Roblox и другие игры.</p>
+        <p>Наша платформа работает через Telegram-бот <strong>@starsjoybot</strong>. Пользователи выбирают услугу в боте, оплачивают и обычно получают её за несколько секунд. Команда StarsJoy несёт полную ответственность за каждый заказ.</p>
       </div>
     </div>
   </section>
@@ -75,9 +87,10 @@ const description = "StarsJoy — платформа для покупки Teleg
     <div class="container">
       <div class="info-content">
         <h2>Услуги</h2>
-        <p><strong>Telegram Stars</strong> — внутренняя валюта Telegram, которая используется для доступа к премиум-контенту каналов, оплаты услуг ботов и поддержки авторов контента. Через StarsJoy можно купить Stars начиная от 50 штук в любом количестве. Чем больше Stars вы покупаете, тем дешевле обходится каждая звезда.</p>
+        <p><strong>Telegram Stars</strong>: внутренняя валюта Telegram, которая используется для доступа к премиум-контенту каналов, оплаты услуг ботов и поддержки авторов контента. Через StarsJoy можно купить Stars начиная от 50 штук в любом количестве. Чем больше Stars вы покупаете, тем дешевле обходится каждая звезда.</p>
         <p><strong>Telegram Premium</strong> открывает безграничные возможности: загрузка файлов до 4 ГБ, ускоренная загрузка, отсутствие рекламы в каналах, эксклюзивные стикеры и реакции, значок Premium, анимированный аватар и перевод в реальном времени. Через StarsJoy можно оформить подписку на 1, 3, 6 месяцев или 1 год.</p>
-        <p><strong>Telegram Gifts</strong> — возможность подарить Telegram Premium друзьям или близким. Получатель начинает пользоваться Premium без какой-либо оплаты. К подарку можно добавить поздравительное сообщение. Доступны сроки: 1, 3, 6 месяцев и 1 год.</p>
+        <p><strong>Telegram Gifts</strong>: подарки Telegram (мишка, сердце, цветы и другие). Подарок отправляется в профиль друга, к нему можно добавить подпись или отправить анонимно, нужен только username. Получатель хранит подарок в профиле или конвертирует его в Stars. <a href="/ru/gifts">Цены подарков</a>. Premium тоже можно подарить другому человеку: в заказе укажите его username.</p>
+        <p><strong>Донат в игры</strong>, пополнение игровой валюты в сумах: <a href="/ru/donat/pubg-mobile">UC PUBG Mobile</a>, <a href="/ru/donat/free-fire">алмазы Free Fire</a>, <a href="/ru/donat/mobile-legends">алмазы Mobile Legends</a>, <a href="/ru/donat/roblox">Robux Roblox</a> (код), а также Delta Force, Blood Strike, Honor of Kings и Arena Breakout. Покупка на сайте <strong>donat.starsjoy.uz</strong>: выбираете игру и пакет, вводите только игровой ID, пароль не нужен. Оплата с карты Uzcard или Humo, подтверждение автоматическое. Все игры: <a href="/ru/donat">донат в игры</a>.</p>
       </div>
     </div>
   </section>
@@ -87,9 +100,10 @@ const description = "StarsJoy — платформа для покупки Teleg
       <div class="info-content">
         <h2>Как это работает?</h2>
         <p><strong>1.</strong> Откройте <strong>@starsjoybot</strong> в Telegram и нажмите /start.</p>
-        <p><strong>2.</strong> Выберите нужную услугу — Stars, Premium или Gifts.</p>
+        <p><strong>2.</strong> Выберите нужную услугу: Stars, Premium или Gifts.</p>
         <p><strong>3.</strong> Оплатите через Click или банковскую карту.</p>
-        <p><strong>4.</strong> В течение 10 секунд после оплаты услуга будет доставлена.</p>
+        <p><strong>4.</strong> После подтверждения оплаты услуга обычно доставляется за несколько секунд.</p>
+        <p>Для доната в игры не бот, а сайт <strong>donat.starsjoy.uz</strong>: выбираете игру, пакет и игровой ID, переводите указанную точную сумму на карту, и донат отправляется автоматически.</p>
       </div>
     </div>
   </section>
@@ -99,8 +113,8 @@ const description = "StarsJoy — платформа для покупки Teleg
       <div class="info-content">
         <h2>Гарантии</h2>
         <p><strong>8 000+ заказов.</strong> Тысячи клиентов успешно воспользовались услугами StarsJoy.</p>
-        <p><strong>Доставка за 10 секунд.</strong> Мы гарантируем доставку услуги в течение 10 секунд после оплаты.</p>
-        <p><strong>Полный возврат средств.</strong> Если услуга не была доставлена или возникла проблема, 100% оплаченной суммы возвращается.</p>
+        <p><strong>Быстрая доставка.</strong> После подтверждения оплаты Stars и Premium обычно приходят за несколько секунд, донат в игры обычно за несколько минут.</p>
+        <p><strong>Возврат средств.</strong> Если оплата прошла, но заказ не выполнен из-за технического сбоя, деньги возвращаются полностью. Для этого в течение 24 часов отправьте чек в @StarsjoySupport. Если был указан неверный username, деньги не возвращаются. Подробнее: <a href="/ru/oferta">оферта</a>.</p>
       </div>
     </div>
   </section>
@@ -131,9 +145,10 @@ const description = "StarsJoy — платформа для покупки Teleg
       <div class="info-content">
         <h2>Контакты</h2>
         <p>Вы можете связаться с нами через следующие каналы:</p>
-        <p><strong>@starsjoybot</strong> — Покупка и использование услуг</p>
-        <p><strong>@starsjoy</strong> — Официальный Telegram-канал — новости и объявления</p>
-        <p><strong>@StarsjoySupport</strong> — Служба поддержки — помощь и вопросы</p>
+        <p><strong>@starsjoybot</strong>: Покупка и использование услуг</p>
+        <p><strong>@starsjoy</strong>: Официальный Telegram-канал, новости и объявления</p>
+        <p><strong>@StarsjoySupport</strong>: Служба поддержки, помощь и вопросы</p>
+        <p><strong>donat.starsjoy.uz</strong>: донат в игры (UC PUBG, Free Fire, MLBB, Roblox и другие)</p>
       </div>
     </div>
   </section>
@@ -142,7 +157,7 @@ const description = "StarsJoy — платформа для покупки Teleg
     <div class="container">
       <div class="info-content">
         <h2>Веб-сайт</h2>
-        <p><strong>starsjoy.uz</strong> — официальный сайт StarsJoy. На сайте представлена подробная информация обо всех услугах, отзывы пользователей, часто задаваемые вопросы и ссылки на бот. Сайт работает на узбекском и русском языках и полностью оптимизирован для мобильных устройств.</p>
+        <p><strong>starsjoy.uz</strong>: официальный сайт StarsJoy. На сайте представлена подробная информация обо всех услугах, отзывы пользователей, часто задаваемые вопросы и ссылки на бот. Сайт работает на узбекском и русском языках и полностью оптимизирован для мобильных устройств.</p>
       </div>
     </div>
   </section>

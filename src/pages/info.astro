@@ -4,15 +4,15 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { hreflangsFor } from '../lib/i18n';
 
-const title = "StarsJoy Haqida — Rasmiy Ma'lumot | Telegram Stars, Premium, Gifts";
-const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts xizmatlarini taqdim etuvchi platforma. Xizmatlar, kafolatlar, to'lov usullari va aloqa haqida to'liq rasmiy ma'lumot.";
+const title = "StarsJoy haqida: Telegram Stars, Premium va o'yinlarga donat | Rasmiy ma'lumot";
+const description = "StarsJoy, O'zbekistonda Telegram Stars, Premium, Gifts va o'yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox) xizmati. Uzcard va Humo bilan so'mda. Xizmatlar, to'lov usullari va aloqa.";
 ---
 
 <Layout
   title={title}
   description={description}
   canonical="https://starsjoy.uz/info"
-  keywords="StarsJoy haqida, StarsJoy nima, StarsJoy rasmiy, Telegram Stars xizmati, StarsJoy aloqa, StarsJoy kafolatlar"
+  keywords="StarsJoy haqida, StarsJoy nima, StarsJoy rasmiy, Telegram Stars xizmati, StarsJoy donat, pubg uc uzcard, StarsJoy aloqa"
   hreflangs={hreflangsFor('/info')}
 >
   <Navbar />
@@ -32,6 +32,18 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
         "availableLanguage": "Uzbek"
       }
     ],
+    "areaServed": { "@type": "Country", "name": "Uzbekistan" },
+    "knowsAbout": ["Telegram Stars", "Telegram Premium", "Telegram Gifts", "PUBG Mobile UC", "Free Fire", "Mobile Legends", "Roblox", "Delta Force", "Blood Strike", "Honor of Kings", "Arena Breakout"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "StarsJoy xizmatlari",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Stars" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Premium" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Gifts" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "O'yinlarga donat: PUBG Mobile UC, Free Fire almaz, Mobile Legends olmos, Roblox Robux" } }
+      ]
+    },
     "sameAs": [
       "https://telegram.me/starsjoy",
       "https://telegram.me/starsjoybot"
@@ -64,8 +76,8 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
   <section class="info-section">
     <div class="container">
       <div class="info-content">
-        <p><strong>StarsJoy</strong> — O'zbekistondagi Telegram foydalanuvchilari uchun mo'ljallangan xizmat platformasi. Biz Telegram Stars, Telegram Premium obuna va Telegram Gifts xizmatlarini tez, ishonchli va arzon narxlarda taqdim etamiz.</p>
-        <p>Platformamiz <strong>@starsjoybot</strong> Telegram boti orqali ishlaydi. Foydalanuvchilar bot orqali xizmatni tanlaydi, to'lovni amalga oshiradi va 10 soniya ichida xizmatni qabul qiladi. StarsJoy jamoasi har bir buyurtma uchun to'liq javobgarlikni o'z zimmamizga olamiz.</p>
+        <p><strong>StarsJoy</strong>: O'zbekistondagi Telegram foydalanuvchilari uchun mo'ljallangan xizmat platformasi. Biz Telegram Stars, Telegram Premium obuna va Telegram Gifts xizmatlarini tez, ishonchli va arzon narxlarda taqdim etamiz. 2026 yildan o'yinlarga donat ham bor: PUBG Mobile UC, Free Fire va Mobile Legends almaz, Roblox Robux va boshqa o'yinlar.</p>
+        <p>Platformamiz <strong>@starsjoybot</strong> Telegram boti orqali ishlaydi. Foydalanuvchilar bot orqali xizmatni tanlaydi, to'lovni amalga oshiradi va xizmatni odatda bir necha soniyada qabul qiladi. StarsJoy jamoasi har bir buyurtma uchun to'liq javobgarlikni o'z zimmamizga olamiz.</p>
       </div>
     </div>
   </section>
@@ -74,9 +86,10 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
     <div class="container">
       <div class="info-content">
         <h2>Xizmatlar</h2>
-        <p><strong>Telegram Stars</strong> — Telegramning ichki valyutasi bo'lib, kanallardagi premium kontentga kirish, botlardagi pullik xizmatlardan foydalanish va kontentmeykerlarni qo'llab-quvvatlash uchun ishlatiladi. StarsJoy orqali Stars xarid qilish juda oson — 50 Stars dan boshlab istalgan miqdorda sotib olish mumkin. Ko'proq Stars xarid qilsangiz, har bir yulduz narxi arzonroq bo'ladi.</p>
+        <p><strong>Telegram Stars</strong>: Telegramning ichki valyutasi bo'lib, kanallardagi premium kontentga kirish, botlardagi pullik xizmatlardan foydalanish va kontentmeykerlarni qo'llab-quvvatlash uchun ishlatiladi. StarsJoy orqali Stars xarid qilish juda oson: 50 Stars dan boshlab istalgan miqdorda sotib olish mumkin. Ko'proq Stars xarid qilsangiz, har bir yulduz narxi arzonroq bo'ladi.</p>
         <p><strong>Telegram Premium</strong> obunasi foydalanuvchiga cheksiz imkoniyatlar ochib beradi: 4 GB gacha fayllarni yuklash, tezkor yuklab olish, kanallardagi reklamalardan xalos bo'lish, eksklyuziv stikerlar va reaktsiyalar, premium profil belgisi, animatsiyali avatar va real-time tarjima. StarsJoy orqali 3 oylik, 6 oylik va 1 yillik muddatlarda obuna sotib olish mumkin.</p>
-        <p><strong>Telegram Gifts</strong> — do'stlarga yoki yaqinlarga Telegram Premium ni sovg'a sifatida yuborish imkoniyati. Qabul qiluvchi hech qanday to'lovsiz Premium obunadan foydalana boshlaydi. Gift bilan birga maxsus tabrik xabari ham qo'shish mumkin. 3 oylik, 6 oylik va 1 yillik muddatlarda sovg'a qilish mumkin.</p>
+        <p><strong>Telegram Gifts</strong>: Telegram'ning sovg'alari (ayiqcha, yurak, gul va boshqalar). Sovg'a do'stingizning profiliga yuboriladi, unga izoh qo'shish yoki anonim yuborish mumkin, faqat username kerak. Qabul qiluvchi sovg'ani profilida saqlaydi yoki Stars'ga aylantiradi. <a href="/gifts">Sovg'alar narxi</a>. Premium'ni ham boshqa odamga sovg'a qilish mumkin: buyurtmada uning username'ini yozasiz.</p>
+        <p><strong>O'yinlarga donat</strong>, o'yin valyutasini so'mda to'ldirish: <a href="/donat/pubg-mobile">PUBG Mobile UC</a>, <a href="/donat/free-fire">Free Fire almaz</a>, <a href="/donat/mobile-legends">Mobile Legends olmos</a>, <a href="/donat/roblox">Roblox Robux</a> (kod), shuningdek Delta Force, Blood Strike, Honor of Kings va Arena Breakout. Xarid <strong>donat.starsjoy.uz</strong> saytida: o'yin va paketni tanlaysiz, faqat o'yindagi ID kiritiladi, parol so'ralmaydi. To'lov Uzcard yoki Humo kartadan, tasdiqlash avtomatik. Barcha o'yinlar: <a href="/donat">o'yinlarga donat</a>.</p>
       </div>
     </div>
   </section>
@@ -86,9 +99,10 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
       <div class="info-content">
         <h2>Qanday ishlaydi?</h2>
         <p><strong>1.</strong> Telegramda <strong>@starsjoybot</strong> ni oching va /start bosing.</p>
-        <p><strong>2.</strong> Stars, Premium yoki Gifts — o'zingizga kerakli xizmatni tanlang.</p>
+        <p><strong>2.</strong> Stars, Premium yoki Gifts: o'zingizga kerakli xizmatni tanlang.</p>
         <p><strong>3.</strong> Click yoki kartaga o'tkazish orqali qulay to'lov usulini tanlang.</p>
-        <p><strong>4.</strong> To'lovdan so'ng 10 soniya ichida xizmat yetkaziladi.</p>
+        <p><strong>4.</strong> To'lov tasdiqlangach xizmat odatda bir necha soniyada yetkaziladi.</p>
+        <p>O'yin donati uchun bot emas, <strong>donat.starsjoy.uz</strong> sayti: o'yin, paket va o'yin ID'sini tanlaysiz, ko'rsatilgan aniq summani kartaga o'tkazasiz va donat avtomatik yuboriladi.</p>
       </div>
     </div>
   </section>
@@ -98,8 +112,8 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
       <div class="info-content">
         <h2>Kafolatlar</h2>
         <p><strong>8,000+ buyurtma.</strong> Minglab mijoz StarsJoy orqali xizmatdan muvaffaqiyatli foydalangan.</p>
-        <p><strong>10 soniyalik yetkazish.</strong> To'lovdan so'ng 10 soniya ichida xizmat yetkazilishini kafolatlaymiz.</p>
-        <p><strong>To'liq pul qaytarish.</strong> Xizmat yetkazilmasa yoki muammo bo'lsa, to'langan summa 100% qaytariladi.</p>
+        <p><strong>Tez yetkazish.</strong> To'lov tasdiqlangach Stars va Premium odatda bir necha soniyada yetkaziladi, o'yin donati odatda bir necha daqiqada.</p>
+        <p><strong>Pul qaytarish.</strong> To'lov o'tib, buyurtma texnik nosozlik sababli bajarilmasa, pul to'liq qaytariladi. Buning uchun 24 soat ichida to'lov chekini @StarsjoySupport ga yuborasiz. Noto'g'ri username kiritilgan bo'lsa, pul qaytarilmaydi. Batafsil: <a href="/oferta">oferta</a>.</p>
       </div>
     </div>
   </section>
@@ -108,7 +122,7 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
     <div class="container">
       <div class="info-content">
         <h2>To'lov usullari</h2>
-        <p>StarsJoy platformasida to'lov <strong>Click</strong> yoki <strong>kartaga o'tkazish</strong> orqali amalga oshiriladi. Bot foydalanuvchiga qulay to'lov usulini tanlash imkonini beradi. To'lov jarayoni xavfsiz va tez — bir necha daqiqa ichida yakunlanadi.</p>
+        <p>StarsJoy platformasida to'lov <strong>Click</strong> yoki <strong>kartaga o'tkazish</strong> orqali amalga oshiriladi. Bot foydalanuvchiga qulay to'lov usulini tanlash imkonini beradi. To'lov jarayoni xavfsiz va tez, bir necha daqiqa ichida yakunlanadi.</p>
       </div>
     </div>
   </section>
@@ -130,9 +144,10 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
       <div class="info-content">
         <h2>Aloqa</h2>
         <p>Bizga quyidagi kanallar orqali murojaat qilishingiz mumkin:</p>
-        <p><strong>@starsjoybot</strong> — Xarid qilish va xizmatlardan foydalanish</p>
-        <p><strong>@starsjoy</strong> — Rasmiy Telegram kanal — yangiliklar va e'lonlar</p>
-        <p><strong>@StarsjoySupport</strong> — Qo'llab-quvvatlash xizmati — yordam va savollar</p>
+        <p><strong>@starsjoybot</strong>: Xarid qilish va xizmatlardan foydalanish</p>
+        <p><strong>@starsjoy</strong>: Rasmiy Telegram kanal, yangiliklar va e'lonlar</p>
+        <p><strong>@StarsjoySupport</strong>: Qo'llab-quvvatlash xizmati, yordam va savollar</p>
+        <p><strong>donat.starsjoy.uz</strong>: o'yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox va boshqalar)</p>
       </div>
     </div>
   </section>
@@ -141,7 +156,7 @@ const description = "StarsJoy — O'zbekistonda Telegram Stars, Premium va Gifts
     <div class="container">
       <div class="info-content">
         <h2>Veb-sayt</h2>
-        <p><strong>starsjoy.uz</strong> — StarsJoy ning rasmiy veb-sayti. Saytda barcha xizmatlar haqida batafsil ma'lumot, foydalanuvchi fikrlari, ko'p beriladigan savollar va botga yo'naltiruvchi havolalar mavjud. Sayt o'zbek tilida ishlaydi va mobil qurilmalar uchun to'liq optimallashtirilgan.</p>
+        <p><strong>starsjoy.uz</strong>: StarsJoy ning rasmiy veb-sayti. Saytda barcha xizmatlar haqida batafsil ma'lumot, foydalanuvchi fikrlari, ko'p beriladigan savollar va botga yo'naltiruvchi havolalar mavjud. Sayt o'zbek tilida ishlaydi va mobil qurilmalar uchun to'liq optimallashtirilgan.</p>
       </div>
     </div>
   </section>
