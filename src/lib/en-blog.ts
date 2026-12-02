@@ -25,6 +25,14 @@ export interface EnPost {
 // Eng yangisi birinchi
 export const EN_POSTS: EnPost[] = [
   {
+    slug: 'pubg-uc-click-payme',
+    title: 'Buy PUBG UC with Click or Payme: Uzcard and Humo',
+    excerpt:
+      'You can buy UC without an international card, with an ordinary card transfer in Click or Payme. The steps, how the fee affects the amount and when a payment does not go through automatically.',
+    date: '2026-12-02',
+    tag: 'Top-up',
+  },
+  {
     slug: 'cheapest-pubg-uc-uzbekistan',
     title: 'Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo',
     excerpt:

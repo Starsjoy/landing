@@ -145,7 +145,7 @@ const faqs: [string, string][] = [
           <div class="tldr-box" aria-label="Короткий ответ">
             <strong>Короткий ответ:</strong>{' '}
             {C.ready ? (
-              <Fragment>Цена UC PUBG зависит от размера пакета. В <strong>StarsJoy</strong> сейчас 1 UC в пакете <strong>{C.best!.name}</strong> стоит <strong>{f(C.best!.perUc)} сум</strong>, а в пакете {C.worst!.name} {f(C.worst!.perUc)} сум. То есть большой пакет экономит около <strong>{C.savePct}%</strong>. Оплата в сумах с <strong>Uzcard или Humo</strong>, нужен только Player ID.</Fragment>
+              <Fragment>Цена UC PUBG зависит от размера пакета. В <strong>StarsJoy</strong> сейчас 1 UC в пакете <strong>{C.best!.name}</strong> стоит <strong>{f(C.best!.perUc)} сум</strong>, а в пакете {`${C.worst!.name} ${f(C.worst!.perUc)}`} сум. То есть большой пакет экономит около <strong>{C.savePct}%</strong>. Оплата в сумах с <strong>Uzcard или Humo</strong>, нужен только Player ID.</Fragment>
             ) : (
               <Fragment>Цена UC PUBG зависит от размера пакета: в большом пакете 1 UC дешевле, чем в маленьком. В <strong>StarsJoy</strong> UC покупают в сумах с <strong>Uzcard или Humo</strong>, нужен только Player ID. Актуальные цены на <a href="/ru/donat/pubg-mobile">странице PUBG Mobile</a>.</Fragment>
             )}
@@ -245,7 +245,7 @@ const faqs: [string, string][] = [
               <li>переведите точную сумму в течение {C.payMin} минут с карты Uzcard или Humo через Click, Payme или приложение банка;</li>
               <li>после подтверждения оплаты UC придут автоматически, обычно за несколько минут.</li>
             </ol>
-            <p>Где найти Player ID: в PUBG Mobile откройте профиль, ID указан под ником.</p>
+            <p>Где найти Player ID: в PUBG Mobile откройте профиль, ID указан под ником. Шаги оплаты в Click и Payme: <a href="/ru/blog/pubg-uc-click-payme">UC PUBG через Click и Payme</a>.</p>
           </section>
 
           <section>

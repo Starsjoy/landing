@@ -26,6 +26,7 @@ StarsJoy sells Telegram Stars, Premium and Gifts to people in Uzbekistan, paid i
 - Blog index (English guides): https://starsjoy.uz/en/blog
 
 ### English guides
+- Buy PUBG UC with Click or Payme: Uzcard and Humo: https://starsjoy.uz/en/blog/pubg-uc-click-payme — You can buy UC without an international card, with an ordinary card transfer in Click or Payme. The steps, how the fee affects the amount and when a payment does not go through automatically.
 - Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo: https://starsjoy.uz/en/blog/cheapest-pubg-uc-uzbekistan — The price of PUBG UC depends on the pack size: in a big pack each UC is noticeably cheaper. What 1 UC costs in every pack, why small packs bought again and again cost more, and what to watch for in offers that look too cheap.
 - Can You Pay for Telegram Premium with Stars? Uzcard, Humo: https://starsjoy.uz/en/blog/pay-telegram-premium-with-stars — Premium can be gifted with Stars: 3 months for 1,000, a year for 2,500 Stars. In UZS, 12 months of Premium cost 429,000 UZS, while 2,500 Stars cost 635,000 UZS. Which route fits when.
 - How to Buy Fewer Than 100 or 50 Telegram Stars with Uzcard or Humo: https://starsjoy.uz/en/blog/buy-less-than-100-telegram-stars — The Telegram app's smallest pack is 100 Stars. StarsJoy sells 50 Stars for 12,700 UZS, and for fewer you can convert a gift into Stars: 13 Stars for 5,000 UZS. A table shows which route is cheaper.
@@ -146,7 +147,7 @@ StarsJoy har to'liq 50 Stars xaridi uchun +2 ⭐, ya'ni har 100 Stars uchun +4 �
 ## Referral dasturi
 Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yoziladi: Stars'da har to'liq 50 ta uchun +3 ⭐, Premium'da har oy uchun +1 ⭐. Gift xaridi uchun referal bonusi yo'q.
 
-## Maqolalar (77 ta mavzu, har biri o'zbek va rus tilida)
+## Maqolalar (78 ta mavzu, har biri o'zbek va rus tilida)
 
 ### Telegram Stars — asoslar, narx va xarid
 
@@ -249,6 +250,7 @@ Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yozila
 ### O‘yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox)
 
 - Eng arzon PUBG UC: qaysi paketda 1 UC arzon, Uzcard va Humo: https://starsjoy.uz/blog/pubg-uc-eng-arzon (RU: https://starsjoy.uz/ru/blog/pubg-uc-eng-arzon) — PUBG UC'ni arzon olish: qaysi paketda 1 UC arzon, kichik paketlarni ko'p olish foydalimi va juda arzon taklifda nimaga ehtiyot bo'lish kerak.
+- PUBG UC'ni Click va Payme orqali olish: Uzcard va Humo kartadan: https://starsjoy.uz/blog/pubg-uc-click-payme (RU: https://starsjoy.uz/ru/blog/pubg-uc-click-payme) — PUBG UC'ni Click yoki Payme orqali olsa bo'ladimi: Uzcard va Humo kartadan o'tkazma qadamlari, komissiya qanday hisoblanadi va to'lov o'tmay qolmasligi uchun…
 
 ### StarsJoy platformasi va boshqa qo‘llanmalar
 

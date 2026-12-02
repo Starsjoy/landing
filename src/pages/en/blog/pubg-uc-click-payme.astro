@@ -1,0 +1,173 @@
+---
+import BlogPostEn from '../../../layouts/BlogPostEn.astro';
+import { pubgUcCalc, todayTashkent } from '../../../lib/pubg-uc-blog';
+
+// Prices come from the live top-up catalog on every request. If it does not answer, the text has no numbers.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+const min = C.ready ? C.rows[0] : null;
+
+const faqs = [
+  {
+    q: 'Can I buy PUBG UC with Click?',
+    a: `Yes. Place an order on donat.starsjoy.uz, then in Click use a card transfer to send the exact amount to the card shown within ${C.payMin} minutes. UC is sent to your Player ID automatically.`,
+  },
+  {
+    q: 'What about Payme?',
+    a: 'Same thing: make a card transfer in Payme. The card number and the amount must match the order exactly.',
+  },
+  {
+    q: 'Will the Click or Payme fee change the amount?',
+    a: 'Apps usually charge the fee to the sender separately, and the card receives exactly the amount you typed. So do not add the fee to the amount, type the number from the order.',
+  },
+  {
+    q: 'Can I pay with a Humo card?',
+    a: 'Yes, both Uzcard and Humo work. When transferring from Humo, the exact amount still has to arrive, so check the final figure the app shows.',
+  },
+  {
+    q: 'Can I send to a card number saved in my app?',
+    a: 'No. Copy the card number from the page again for every order. The receiving card can change, and a payment to an old number is not recognised automatically.',
+  },
+  {
+    q: 'What if I round the amount?',
+    a: 'The system recognises the payment by its amount. A rounded or different amount does not go through automatically and waits for a manual check.',
+  },
+  {
+    q: 'What if the time runs out?',
+    a: `You need to pay within ${C.payMin} minutes. If you miss it, place a new order and do not pay for the old one. If you already paid, send the receipt to @StarsjoySupport.`,
+  },
+  {
+    q: 'Will I be asked for a password or SMS code?',
+    a: 'No. Only your Player ID is needed. The SMS code in your app is for your bank only, never share it.',
+  },
+];
+---
+
+<BlogPostEn
+  slug="pubg-uc-click-payme"
+  title="Buy PUBG UC with Click or Payme: Uzcard and Humo"
+  heading="Can you buy PUBG UC with Click or Payme? Steps from an Uzcard or Humo card"
+  crumb="PUBG UC with Click and Payme"
+  tag="Top-up"
+  description={min
+    ? `Buy PUBG UC with Click or Payme from an Uzcard or Humo card: ${min.name} from ${f(min.price)} UZS, only your Player ID needed. Steps, fees and common mistakes.`
+    : 'Can you buy PUBG UC with Click or Payme: transfer steps from an Uzcard or Humo card, how the fee works and what to check so the payment does not get stuck.'}
+  keywords="pubg uc click, pubg uc payme, buy uc with click, buy uc with payme, uc uzcard, uc humo, pubg uc uzbekistan card"
+  publishDate="2026-12-02"
+  modifiedDate="2026-12-02"
+  uzHref="https://starsjoy.uz/blog/pubg-uc-click-payme"
+  ruHref="https://starsjoy.uz/ru/blog/pubg-uc-click-payme"
+  faqs={faqs}
+  cta={{ title: 'Get PUBG UC with Click or Payme', sub: 'Pay from an Uzcard or Humo card. Only your Player ID is needed, no password.', button: 'Get UC', href: SHOP }}
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to buy PUBG UC with Click or Payme",
+    "step": [
+      { "@type": "HowToStep", "name": "Order", "text": "On donat.starsjoy.uz choose PUBG Mobile, a UC pack and enter your Player ID." },
+      { "@type": "HowToStep", "name": "Card and amount", "text": "Copy the card number and the exact amount from the page." },
+      { "@type": "HowToStep", "name": "Transfer", "text": "In Click or Payme make a card transfer of exactly that amount to that card." },
+      { "@type": "HowToStep", "name": "UC", "text": "Once the payment is confirmed, UC is sent to your Player ID automatically." }
+    ]
+  })} />
+
+  <section>
+    <p class="post-lead"><strong>Short answer:</strong> yes. At <strong>StarsJoy</strong> (<a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>) you place a UC order and pay the exact amount from an <strong>Uzcard or Humo</strong> card with a card transfer in <strong>Click or Payme</strong> within {C.payMin} minutes. UC is sent to your Player ID automatically{min && <Fragment>, with prices from {f(min.price)} UZS for {min.name}</Fragment>}. No password or login needed.</p>
+    <p><small>Prices from the StarsJoy top-up catalog as of {date}. The exact amount is shown when you place the order.</small></p>
+  </section>
+
+  <section>
+    <p>Many people look for a way to buy UC without an international card, and all they have is Click or Payme. That is enough: you can pay for UC with an ordinary card transfer.</p>
+    <p>Below are the payment steps in Click and Payme, how the fee affects the amount, and the cases where a payment does not go through automatically.</p>
+  </section>
+
+  <section>
+    <h2>How does paying for UC through Click and Payme work?</h2>
+    <p>You order UC from StarsJoy, not from the game store. When you place the order, the page gives you a <strong>card number and an exact amount</strong>. You transfer that amount to that card from any app: Click, Payme or your bank's app.</p>
+    <p>The system recognises the incoming payment by its amount and sends UC to the Player ID you entered. That is why you need no international card, Visa or in-game payment.</p>
+    <p>Place an order on <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. Packs and prices: <a href="/en/donat/pubg-mobile">PUBG Mobile UC</a>.</p>
+  </section>
+
+  <section>
+    <h2>How to place the order</h2>
+    <ol>
+      <li>on <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> choose PUBG Mobile;</li>
+      <li>pick a UC pack. Which one is the best value is worked out in <a href="/en/blog/cheapest-pubg-uc-uzbekistan">cheapest PUBG UC</a>;</li>
+      <li>enter your Player ID. The site shows your nickname, check it is the right account;</li>
+      <li>the page shows the card number and the exact amount. Go on to payment from there.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How to pay with Click</h2>
+    <ol>
+      <li>open Click and go to card transfer;</li>
+      <li>paste the card number from the page. The recipient's name appears, check it;</li>
+      <li>type the amount from the order <strong>exactly</strong>, do not round it;</li>
+      <li>choose your Uzcard or Humo card and confirm with the SMS code from your bank.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How to pay with Payme</h2>
+    <ol>
+      <li>in Payme open transfers and choose a card transfer;</li>
+      <li>paste the card number and check the recipient's name;</li>
+      <li>type the amount from the order without changing it;</li>
+      <li>choose your card and confirm the transfer.</li>
+    </ol>
+    <p>Banking apps (Uzum, Anorbank, SQB and others) work the same way: card transfer, exact amount.</p>
+  </section>
+
+  <section>
+    <h2>Will the fee change the amount?</h2>
+    <p>Usually not. Click, Payme and banking apps charge the card-to-card fee <strong>to the sender separately</strong>. The receipt shows "amount" and "amount to pay" separately: for example, on a 12,500 UZS transfer with a 62.5 UZS fee, 12,562.5 is taken from you and exactly 12,500 arrives on the card.</p>
+    <p>So type <strong>the number from the order</strong> in the amount field and do not add the fee. Paying cash at a kiosk or ATM is different: there the fee can be taken out of the amount that arrives.</p>
+  </section>
+
+  <section>
+    <h2>When does the payment not go through automatically?</h2>
+    <ul>
+      <li><strong>A different amount:</strong> rounded or with the fee added. The system recognises the payment by its amount;</li>
+      <li><strong>Time ran out:</strong> paid after {C.payMin} minutes. If you miss it, place a new order;</li>
+      <li><strong>An old card number:</strong> sent to a number saved in the app. The receiving card can change, copy it from the page every time;</li>
+      <li><strong>Double payment:</strong> two transfers for one order. Do not make a second one, check the status first.</li>
+    </ul>
+    <p>If this happens, send the receipt to <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a> and we will check the payment manually.</p>
+  </section>
+
+  <section>
+    <h2>Is there a difference between Uzcard and Humo?</h2>
+    <p>Both work for buying UC. When transferring from Humo to an Uzcard card, the amount you typed still has to arrive. When the app shows the final figure, check that the transfer amount matches the order.</p>
+  </section>
+
+  <section>
+    <h2>Safety</h2>
+    <p>UC is sent by <strong>Player ID</strong> only. No password, login or account access is needed. The SMS code from your bank only confirms your own transfer, never share it. Anyone promising "free UC" and asking for a code is a scammer.</p>
+  </section>
+
+  <section>
+    <h2>Bottom line</h2>
+    <p>You can buy PUBG UC with Click or Payme: place an order, copy the card number and the exact amount, and transfer from Uzcard or Humo. Three things to get right: the amount matches exactly, the card number is copied fresh every time, and you pay within {C.payMin} minutes.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://click.uz" target="_blank" rel="noopener">Click official website</a></li>
+      <li><a href="https://payme.uz" target="_blank" rel="noopener">Payme official website</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/en/blog/cheapest-pubg-uc-uzbekistan">Cheapest PUBG UC: which pack gives the lowest price</a></li>
+      <li><a href="/en/donat/pubg-mobile">PUBG Mobile UC packs and prices</a></li>
+      <li><a href="/en/donat">All games</a></li>
+    </ul>
+  </section>
+</BlogPostEn>

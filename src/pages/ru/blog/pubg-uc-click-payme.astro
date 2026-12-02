@@ -1,0 +1,510 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import NavbarRu from '../../../components/NavbarRu.astro';
+import FooterRu from '../../../components/FooterRu.astro';
+import { pubgUcCalc, todayTashkent } from '../../../lib/pubg-uc-blog';
+
+// Цены при каждом запросе из живого каталога донатов. Если каталог не ответил, текст без цифр.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+const min = C.ready ? C.rows[0] : null;
+
+const title = "UC PUBG через Click и Payme: с карты Uzcard и Humo | StarsJoy";
+const description = "Можно ли купить UC PUBG через Click или Payme: шаги перевода с карты Uzcard и Humo, как считается комиссия и на что смотреть, чтобы платёж не завис.";
+const metaDesc = min
+  ? `UC PUBG через Click и Payme с карты Uzcard или Humo: ${min.name} от ${f(min.price)} сум, нужен только Player ID. Шаги, комиссия и частые ошибки.`
+  : description;
+const publishDate = "2026-12-02";
+const modifiedDate = "2026-12-02";
+const wordCount = 1150;
+const canonical = "https://starsjoy.uz/ru/blog/pubg-uc-click-payme";
+const ogImage = "https://starsjoy.uz/og-image.png";
+
+const faqs: [string, string][] = [
+  ["Можно ли купить UC PUBG через Click?",
+    `Да. Создайте заказ на donat.starsjoy.uz, затем в Click через перевод на карту отправьте точную сумму на указанную карту в течение ${C.payMin} минут. UC автоматически придут на ваш Player ID.`],
+  ["А через Payme?",
+    "Так же: в Payme сделайте перевод на карту. Главное, чтобы номер карты и сумма точно совпадали с заказом."],
+  ["Не испортит ли сумму комиссия Click или Payme?",
+    "Приложения обычно берут комиссию с отправителя отдельно, а на карту приходит ровно та сумма, которую вы указали. Поэтому не добавляйте комиссию к сумме, вводите число из заказа."],
+  ["Можно платить с карты Humo?",
+    "Да, подходят и Uzcard, и Humo. При переводе с Humo на карту тоже должна прийти точная сумма, проверьте итог, который показывает приложение."],
+  ["Можно отправить на номер карты, сохранённый в приложении?",
+    "Нет, в каждом заказе копируйте номер карты со страницы заново. Карта получателя может меняться, платёж на старый номер автоматически не распознается."],
+  ["Что будет, если округлить сумму?",
+    "Система узнаёт платёж по сумме. Округлённая или другая сумма не пройдёт автоматически и будет ждать ручной проверки."],
+  ["А если время вышло?",
+    `Оплатить нужно в течение ${C.payMin} минут. Если не успели, создайте новый заказ и не платите за старый. Если уже оплатили, отправьте чек в @StarsjoySupport.`],
+  ["Спросят ли пароль или SMS-код?",
+    "Нет. Нужен только Player ID. SMS-код в приложении только для вашего банка, никому его не сообщайте."],
+];
+---
+
+<Layout
+  title={title}
+  description={metaDesc}
+  canonical={canonical}
+  keywords="uc pubg click, uc pubg payme, купить uc через click, купить uc через payme, uc uzcard, uc humo, uc pubg картой узбекистан"
+  ogType="article"
+  ogImage={ogImage}
+  lang="ru"
+  hreflangs={[
+    { lang: "uz", href: "https://starsjoy.uz/blog/pubg-uc-click-payme" },
+    { lang: "ru", href: canonical },
+    { lang: "en", href: "https://starsjoy.uz/en/blog/pubg-uc-click-payme" }
+  ]}
+>
+  <NavbarRu />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Можно ли купить UC PUBG через Click и Payme? Шаги с карты Uzcard и Humo",
+    "description": metaDesc,
+    "datePublished": publishDate,
+    "dateModified": modifiedDate,
+    "inLanguage": "ru-RU",
+    "wordCount": wordCount,
+    "articleSection": "Донат",
+    "keywords": "uc pubg click, uc pubg payme, uc uzcard, uc humo, StarsJoy",
+    "author": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "sameAs": ["https://telegram.me/starsjoy", "https://telegram.me/starsjoybot"] },
+    "publisher": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "logo": { "@type": "ImageObject", "url": "https://starsjoy.uz/logo.png" } },
+    "mainEntityOfPage": canonical,
+    "citation": ["https://click.uz", "https://payme.uz"],
+    "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://starsjoy.uz/ru" },
+      { "@type": "ListItem", "position": 2, "name": "Блог", "item": "https://starsjoy.uz/ru/blog" },
+      { "@type": "ListItem", "position": 3, "name": "UC PUBG через Click и Payme", "item": canonical }
+    ]
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Как купить UC PUBG через Click или Payme",
+    "step": [
+      { "@type": "HowToStep", "name": "Заказ", "text": "На donat.starsjoy.uz выберите PUBG Mobile, пакет UC и введите Player ID." },
+      { "@type": "HowToStep", "name": "Карта и сумма", "text": "Скопируйте со страницы номер карты и точную сумму." },
+      { "@type": "HowToStep", "name": "Перевод", "text": "В Click или Payme через перевод на карту отправьте ровно эту сумму на эту карту." },
+      { "@type": "HowToStep", "name": "UC", "text": "После подтверждения оплаты UC автоматически придут на Player ID." }
+    ]
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": canonical,
+    "name": title,
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".tldr-box", ".post-faq"] }
+  })} />
+
+  <article class="blog-post">
+    <header class="post-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/ru">Главная</a>
+          <span>/</span>
+          <a href="/ru/blog">Блог</a>
+          <span>/</span>
+          <span>UC PUBG через Click и Payme</span>
+        </nav>
+        <div class="post-tag">Донат</div>
+        <h1 class="post-title">Можно ли купить UC PUBG через Click и Payme? Шаги с карты Uzcard и Humo</h1>
+        <div class="post-meta">
+          <span class="post-date">Обновлено: {modifiedDate}</span>
+          <span class="post-author">StarsJoy Blog</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-body">
+      <div class="container">
+        <div class="post-content">
+
+          <div class="tldr-box" aria-label="Короткий ответ">
+            <strong>Короткий ответ:</strong> да. В <strong>StarsJoy</strong> (<a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>) вы создаёте заказ UC и в <strong>Click или Payme</strong> переводом на карту оплачиваете точную сумму с <strong>Uzcard или Humo</strong> в течение {C.payMin} минут. UC автоматически приходят на Player ID{min && <Fragment>, цены от {f(min.price)} сум за {min.name}</Fragment>}. Пароль и логин не нужны.
+          </div>
+
+          {C.ready && (
+            <div class="price-facts" aria-label="Цифры">
+              <div><span>Самый маленький пакет</span><strong>{min!.name}, {f(min!.price)} сум</strong></div>
+              <div><span>1 UC дешевле всего</span><strong>{f(C.best!.perUc)} сум ({C.best!.name})</strong></div>
+              <div><span>Время на оплату</span><strong>{C.payMin} минут</strong></div>
+              <div><span>Нужно</span><strong>Player ID</strong></div>
+            </div>
+          )}
+          <p class="price-note">Цены из каталога донатов StarsJoy на {date}. Точная сумма видна при создании заказа.</p>
+
+          <section>
+            <p>Многие ищут, как купить UC без международной карты, а под рукой только Click или Payme. Этого достаточно: UC можно оплатить обычным переводом на карту.</p>
+            <p>Ниже шаги оплаты в Click и Payme, как комиссия влияет на сумму и в каких случаях платёж не проходит автоматически.</p>
+          </section>
+
+          <section>
+            <h2>Как работает оплата UC через Click и Payme?</h2>
+            <p>Вы заказываете UC не в магазине игры, а в StarsJoy. При создании заказа страница даёт вам <strong>номер карты и точную сумму</strong>. Эту сумму вы переводите на эту карту из любого приложения: Click, Payme или приложения вашего банка.</p>
+            <p>Система узнаёт поступление по сумме и отправляет UC на введённый Player ID. Поэтому международная карта, Visa или оплата внутри игры не нужны.</p>
+            <p class="natural-cta">Создать заказ: <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. Пакеты и цены: <a href="/ru/donat/pubg-mobile">UC PUBG Mobile</a>.</p>
+          </section>
+
+          <section>
+            <h2>Как создать заказ?</h2>
+            <ol>
+              <li>на <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> выберите PUBG Mobile;</li>
+              <li>выберите пакет UC. Какой выгоднее, мы посчитали в статье <a href="/ru/blog/pubg-uc-eng-arzon">самые дешёвые UC PUBG</a>;</li>
+              <li>введите Player ID. Сайт покажет ваш ник, проверьте, что аккаунт правильный;</li>
+              <li>на странице появятся номер карты и точная сумма. Отсюда переходите к оплате.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Как оплатить через Click?</h2>
+            <ol>
+              <li>откройте Click и зайдите в перевод на карту;</li>
+              <li>вставьте номер карты со страницы. Появится имя получателя, сверьте его;</li>
+              <li>введите сумму из заказа <strong>точно</strong>, не округляйте;</li>
+              <li>выберите свою карту Uzcard или Humo и подтвердите SMS-кодом от банка.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Как оплатить через Payme?</h2>
+            <ol>
+              <li>в Payme откройте переводы и выберите перевод на карту;</li>
+              <li>вставьте номер карты и сверьте имя получателя;</li>
+              <li>введите сумму из заказа без изменений;</li>
+              <li>выберите свою карту и подтвердите перевод.</li>
+            </ol>
+            <p>Через приложения банков (Uzum, Anorbank, SQB и другие) так же: перевод на карту, точная сумма.</p>
+          </section>
+
+          <section>
+            <h2>Не испортит ли сумму комиссия?</h2>
+            <p>Обычно нет. Click, Payme и банковские приложения берут комиссию за перевод с карты на карту <strong>с отправителя отдельно</strong>. В чеке "сумма" и "сумма к оплате" указаны раздельно: например, при переводе 12,500 сум с комиссией 62.5 сум с вас спишут 12,562.5, а на карту придут ровно 12,500.</p>
+            <p>Поэтому в поле суммы вводите <strong>число из заказа</strong>, комиссию не добавляйте. При оплате наличными через кассу или банкомат иначе: там комиссия может удерживаться из зачисляемой суммы.</p>
+          </section>
+
+          <section>
+            <h2>Когда платёж не проходит автоматически?</h2>
+            <ul>
+              <li><strong>Другая сумма:</strong> округлённая или с добавленной комиссией. Система узнаёт платёж по сумме;</li>
+              <li><strong>Время вышло:</strong> оплата позже {C.payMin} минут. Если не успели, создайте новый заказ;</li>
+              <li><strong>Старый номер карты:</strong> перевод на номер, сохранённый в приложении. Карта получателя может меняться, каждый раз копируйте её со страницы;</li>
+              <li><strong>Двойная оплата:</strong> два перевода за один заказ. Не делайте второй, сначала проверьте статус.</li>
+            </ul>
+            <p>В таком случае отправьте чек в <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a>, мы проверим платёж вручную.</p>
+          </section>
+
+          <section>
+            <h2>Есть ли разница между Uzcard и Humo?</h2>
+            <p>Для покупки UC подходят обе. При переводе с Humo на карту Uzcard на карту тоже должна прийти указанная сумма. Когда приложение покажет итог, проверьте, что сумма перевода совпадает с заказом.</p>
+          </section>
+
+          <section>
+            <h2>Безопасность</h2>
+            <p>UC отправляются только по <strong>Player ID</strong>. Пароль, логин или доступ к аккаунту не нужны. SMS-код от банка только для подтверждения вашего перевода, никому его не сообщайте. Те, кто обещает "бесплатные UC" и просит код, мошенники.</p>
+          </section>
+
+          <div class="cta-box">
+            <h2>Купите UC через Click или Payme</h2>
+            <p>{min ? `${min.name} от ${f(min.price)} сум. ` : ''}Uzcard или Humo, нужен только Player ID.</p>
+            <a class="cta-btn" href={SHOP} target="_blank" rel="noopener">Купить UC</a>
+            <p class="cta-sub"><a href="/ru/donat/pubg-mobile">Все пакеты UC</a> · <a href="/ru/blog/pubg-uc-eng-arzon">Какой пакет дешевле</a></p>
+          </div>
+
+          <section>
+            <h2>Итог</h2>
+            <p>UC PUBG можно купить через Click или Payme: создаёте заказ, копируете номер карты и точную сумму, переводите с Uzcard или Humo. Три вещи: сумма точно совпадает, номер карты каждый раз заново, оплата в течение {C.payMin} минут.</p>
+            <p class="end-cta">За UC → <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a></p>
+          </section>
+
+          <section>
+            <h2>Частые вопросы</h2>
+            <div class="post-faq">
+              {faqs.map(([q, a]) => (
+                <div class="post-faq-item"><h3>{q}</h3><p>{a}</p></div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2>Источники</h2>
+            <ul>
+              <li><a href="https://click.uz" target="_blank" rel="noopener">Официальный сайт Click</a></li>
+              <li><a href="https://payme.uz" target="_blank" rel="noopener">Официальный сайт Payme</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FooterRu />
+</Layout>
+
+<style>
+  .post-hero {
+    padding: 120px 24px 48px;
+    background: #F8F6FF;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .post-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 50px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .post-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    max-width: 760px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .post-body {
+    padding: 60px 24px;
+  }
+
+  .post-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .post-content section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .tldr-box {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 8px 0 28px;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .tldr-box a { color: var(--primary); text-decoration: none; }
+  .tldr-box a:hover { text-decoration: underline; }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 28px 0 12px;
+    line-height: 1.3;
+  }
+
+  .post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 8px;
+  }
+
+  .post-content p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .post-content a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .post-content a:hover { text-decoration: underline; }
+
+  .post-content ul,
+  .post-content ol {
+    padding-left: 24px;
+    margin-bottom: 14px;
+  }
+
+  .post-content li {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+
+  .price-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .price-facts div {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .price-facts span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .price-facts strong { display: block; font-size: 1.02rem; color: var(--primary); margin-top: 2px; }
+  .post-content .price-note { font-size: 0.85rem; margin-bottom: 28px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin: 36px 0;
+    text-align: center;
+  }
+  .post-content .cta-box h2 { color: #fff; margin: 0 0 8px; }
+  .post-content .cta-box p { color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; }
+  .post-content .cta-box .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #5B21B6;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+  .post-content .cta-box .cta-btn:hover { text-decoration: none; opacity: 0.92; }
+  .post-content .cta-box .cta-sub { margin: 16px 0 0; font-size: 0.9rem; }
+  .post-content .cta-box .cta-sub a { color: #fff; text-decoration: underline; }
+
+  .natural-cta {
+    background: rgba(124, 58, 237, 0.04);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+
+  .end-cta {
+    text-align: center;
+    padding: 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 20px 0;
+  }
+
+  .post-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+  }
+
+  .post-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .post-table th {
+    background: rgba(124, 58, 237, 0.06);
+    color: var(--text);
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  }
+
+  .post-table td {
+    padding: 12px 18px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+  }
+
+  .post-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .post-table th, .post-table td { white-space: nowrap; }
+  .post-table .highlight-row {
+    background: rgba(124, 58, 237, 0.04);
+  }
+
+  .post-table td.good { color: var(--primary); font-weight: 700; }
+
+  .post-table .highlight-row td {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .post-faq {
+    margin: 24px 0;
+  }
+
+  .post-faq-item {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .post-faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .post-faq-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .post-hero { padding: 100px 16px 36px; }
+    .post-title { font-size: 1.6rem; }
+    .post-body { padding: 40px 16px; }
+    .post-content h2 { font-size: 1.25rem; margin-top: 36px; }
+    .post-content h3 { font-size: 1.05rem; }
+    .post-content p { font-size: 0.95rem; }
+    .post-content li { font-size: 0.95rem; }
+    .post-faq-item { padding: 20px; }
+    .breadcrumb { font-size: 0.8rem; }
+    .post-table th { padding: 10px 12px; font-size: 0.85rem; }
+    .post-table td { padding: 10px 12px; font-size: 0.85rem; }
+    .tldr-box { padding: 14px 16px; font-size: 0.9rem; }
+    .price-facts { grid-template-columns: repeat(2, 1fr); }
+    .cta-box { padding: 24px 18px; }
+  }
+</style>

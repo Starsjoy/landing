@@ -1,0 +1,509 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { pubgUcCalc, todayTashkent } from '../../lib/pubg-uc-blog';
+
+// Narxlar har so'rovda jonli donat katalogidan. Katalog javob bermasa, raqamsiz matn chiqadi.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+const min = C.ready ? C.rows[0] : null;
+
+const title = "PUBG UC'ni Click va Payme orqali olish: Uzcard va Humo kartadan | StarsJoy Blog";
+const description = "PUBG UC'ni Click yoki Payme orqali olsa bo'ladimi: Uzcard va Humo kartadan o'tkazma qadamlari, komissiya qanday hisoblanadi va to'lov o'tmay qolmasligi uchun nimalarga e'tibor berish kerak.";
+const metaDesc = min
+  ? `PUBG UC'ni Click va Payme orqali Uzcard yoki Humo kartadan olasiz: ${min.name} ${f(min.price)} so'mdan, faqat Player ID kerak. Qadamlar, komissiya va keng tarqalgan xatolar.`
+  : description;
+const publishDate = "2026-12-02";
+const modifiedDate = "2026-12-02";
+const wordCount = 1150;
+const canonical = "https://starsjoy.uz/blog/pubg-uc-click-payme";
+const ogImage = "https://starsjoy.uz/og-image.png";
+
+const faqs: [string, string][] = [
+  ["PUBG UC'ni Click orqali olsa bo'ladimi?",
+    `Ha. donat.starsjoy.uz da buyurtma ochasiz, Click ilovasida kartaga o'tkazma bo'limidan ko'rsatilgan kartaga aniq summani ${C.payMin} daqiqa ichida o'tkazasiz. UC Player ID'ga avtomatik yuboriladi.`],
+  ["Payme orqali-chi?",
+    "Xuddi shunday: Payme'da kartaga o'tkazma qilasiz. Muhimi karta raqami va summa buyurtmadagi bilan aynan bir xil bo'lishi."],
+  ["Click yoki Payme komissiyasi summani buzmaydimi?",
+    "Ilovalar komissiyani odatda o'tkazuvchidan alohida oladi, kartaga esa yozgan summangiz to'liq tushadi. Shuning uchun summaga komissiyani qo'shmang, buyurtmadagi raqamni o'zini yozing."],
+  ["Humo kartadan to'lasa bo'ladimi?",
+    "Ha, Uzcard ham, Humo ham bo'ladi. Humo'dan o'tkazmada ham kartaga aniq summa tushishi kerak, ilova ko'rsatgan yakuniy summani tekshiring."],
+  ["Ilovada saqlangan karta raqamiga yuborsam bo'ladimi?",
+    "Yo'q, har buyurtmada karta raqamini sahifadan qayta ko'chiring. Qabul qiluvchi karta o'zgarishi mumkin, eski raqamga ketgan to'lov avtomatik tanilmaydi."],
+  ["Summani yaxlitlab to'lasam nima bo'ladi?",
+    "Tizim to'lovni summa bo'yicha taniydi. Yaxlitlangan yoki boshqa summa avtomatik o'tmaydi va qo'lda tekshirishni kutadi."],
+  ["Vaqt tugab qolsa-chi?",
+    `To'lov ${C.payMin} daqiqa ichida bo'lishi kerak. Kech qolsangiz, yangi buyurtma oching va avvalgisiga to'lamang. To'lab bo'lgan bo'lsangiz, chekni @StarsjoySupport ga yuboring.`],
+  ["Parol yoki SMS kod so'raladimi?",
+    "Yo'q. Faqat Player ID kerak. Ilovadagi SMS kod faqat sizning bankingiz uchun, uni hech kimga aytmang."],
+];
+---
+
+<Layout
+  title={title}
+  description={metaDesc}
+  canonical={canonical}
+  keywords="pubg uc click, pubg uc payme, click orqali uc, payme orqali uc, uc uzcard, uc humo, pubg uc sotib olish click, uc karta orqali"
+  ogType="article"
+  ogImage={ogImage}
+  hreflangs={[
+    { lang: "uz", href: canonical },
+    { lang: "ru", href: "https://starsjoy.uz/ru/blog/pubg-uc-click-payme" },
+    { lang: "en", href: "https://starsjoy.uz/en/blog/pubg-uc-click-payme" }
+  ]}
+>
+  <Navbar />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PUBG UC'ni Click va Payme orqali olsa bo'ladimi? Uzcard va Humo kartadan qadamlar",
+    "description": metaDesc,
+    "datePublished": publishDate,
+    "dateModified": modifiedDate,
+    "inLanguage": "uz-UZ",
+    "wordCount": wordCount,
+    "articleSection": "Donat",
+    "keywords": "pubg uc click, pubg uc payme, uc uzcard, uc humo, StarsJoy",
+    "author": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "sameAs": ["https://telegram.me/starsjoy", "https://telegram.me/starsjoybot"] },
+    "publisher": { "@type": "Organization", "name": "StarsJoy", "url": "https://starsjoy.uz", "logo": { "@type": "ImageObject", "url": "https://starsjoy.uz/logo.png" } },
+    "mainEntityOfPage": canonical,
+    "citation": ["https://click.uz", "https://payme.uz"],
+    "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "https://starsjoy.uz" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://starsjoy.uz/blog" },
+      { "@type": "ListItem", "position": 3, "name": "PUBG UC Click va Payme", "item": canonical }
+    ]
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "PUBG UC'ni Click yoki Payme orqali olish",
+    "step": [
+      { "@type": "HowToStep", "name": "Buyurtma", "text": "donat.starsjoy.uz da PUBG Mobile, UC paketi va Player ID'ni tanlang." },
+      { "@type": "HowToStep", "name": "Karta va summa", "text": "Sahifadagi karta raqami va aniq summani ko'chirib oling." },
+      { "@type": "HowToStep", "name": "O'tkazma", "text": "Click yoki Payme'da kartaga o'tkazma bo'limidan shu kartaga aynan shu summani o'tkazing." },
+      { "@type": "HowToStep", "name": "UC", "text": "To'lov tasdiqlangach UC Player ID'ga avtomatik yuboriladi." }
+    ]
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": canonical,
+    "name": title,
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".tldr-box", ".post-faq"] }
+  })} />
+
+  <article class="blog-post">
+    <header class="post-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">Bosh sahifa</a>
+          <span>/</span>
+          <a href="/blog">Blog</a>
+          <span>/</span>
+          <span>PUBG UC Click va Payme</span>
+        </nav>
+        <div class="post-tag">Donat</div>
+        <h1 class="post-title">PUBG UC'ni Click va Payme orqali olsa bo'ladimi? Uzcard va Humo kartadan qadamlar</h1>
+        <div class="post-meta">
+          <span class="post-date">Yangilangan: {modifiedDate}</span>
+          <span class="post-author">StarsJoy Blog</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-body">
+      <div class="container">
+        <div class="post-content">
+
+          <div class="tldr-box" aria-label="Qisqacha javob">
+            <strong>Qisqacha javob:</strong> ha. <strong>StarsJoy</strong>'da (<a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>) UC buyurtmasini ochasiz va <strong>Click yoki Payme</strong>'da kartaga o'tkazma orqali <strong>Uzcard yoki Humo</strong> kartadan aniq summani {C.payMin} daqiqa ichida to'laysiz. UC Player ID'ga avtomatik yuboriladi{min && `, narxlar ${min.name} ${f(min.price)} so'mdan`}. Parol yoki login kerak emas.
+          </div>
+
+          {C.ready && (
+            <div class="price-facts" aria-label="Narx faktlari">
+              <div><span>Eng kichik paket</span><strong>{min!.name}, {f(min!.price)} so'm</strong></div>
+              <div><span>1 UC eng arzon</span><strong>{f(C.best!.perUc)} so'm ({C.best!.name})</strong></div>
+              <div><span>To'lov vaqti</span><strong>{C.payMin} daqiqa</strong></div>
+              <div><span>Kerak</span><strong>Player ID</strong></div>
+            </div>
+          )}
+          <p class="price-note">Narxlar StarsJoy donat katalogidan, {date} holatiga. Aniq summa buyurtma ochilganda ko'rinadi.</p>
+
+          <section>
+            <p>Ko'pchilik UC'ni xalqaro kartasiz qanday olishni qidiradi va qo'lida faqat Click yoki Payme bo'ladi. Bu yetarli: UC'ni oddiy kartaga o'tkazma orqali to'lab olsa bo'ladi.</p>
+            <p>Quyida Click va Payme'da to'lov qadamlarini, komissiya summaga qanday ta'sir qilishini va to'lov avtomatik o'tmay qoladigan holatlarni yozdik.</p>
+          </section>
+
+          <section>
+            <h2>Click va Payme orqali UC qanday ishlaydi?</h2>
+            <p>Siz o'yin do'konidan emas, StarsJoy'dan UC buyurtma qilasiz. Buyurtma ochilganda sahifa sizga <strong>karta raqami va aniq summa</strong> beradi. Shu summani istalgan ilovadan, Click, Payme yoki bankingiz ilovasidan, o'sha kartaga o'tkazasiz.</p>
+            <p>Tizim tushgan pulni summa bo'yicha taniydi va UC'ni siz kiritgan Player ID'ga yuboradi. Shuning uchun xalqaro karta, Visa yoki o'yin ichidagi to'lov kerak emas.</p>
+            <p class="natural-cta">Buyurtma ochish: <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. Paketlar va narxlar: <a href="/donat/pubg-mobile">PUBG Mobile UC</a>.</p>
+          </section>
+
+          <section>
+            <h2>Buyurtma qanday ochiladi?</h2>
+            <ol>
+              <li><a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> da PUBG Mobile'ni tanlang;</li>
+              <li>UC paketini belgilang. Qaysi paket foydali ekanini <a href="/blog/pubg-uc-eng-arzon">eng arzon PUBG UC</a> maqolasida hisoblaganmiz;</li>
+              <li>Player ID'ni kiriting. Sayt nikingizni ko'rsatadi, to'g'ri akkaunt ekanini tekshiring;</li>
+              <li>sahifada karta raqami va aniq summa chiqadi. Shu yerdan to'lovga o'tasiz.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Click orqali qanday to'lanadi?</h2>
+            <ol>
+              <li>Click ilovasini oching va kartaga o'tkazma bo'limiga kiring;</li>
+              <li>sahifadagi karta raqamini ko'chirib qo'ying. Qabul qiluvchi ismi chiqadi, tekshirib oling;</li>
+              <li>buyurtmadagi summani <strong>aynan</strong> yozing, yaxlitlamang;</li>
+              <li>Uzcard yoki Humo kartangizni tanlab, bank yuborgan SMS kod bilan tasdiqlang.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Payme orqali qanday to'lanadi?</h2>
+            <ol>
+              <li>Payme'da o'tkazmalar bo'limini oching va kartaga o'tkazmani tanlang;</li>
+              <li>karta raqamini qo'ying va qabul qiluvchi ismini tekshiring;</li>
+              <li>buyurtmadagi summani o'zgartirmasdan yozing;</li>
+              <li>kartangizni tanlab, o'tkazmani tasdiqlang.</li>
+            </ol>
+            <p>Bank ilovalari (Uzum, Anorbank, SQB va boshqalar) orqali ham xuddi shunday: kartaga o'tkazma, aniq summa.</p>
+          </section>
+
+          <section>
+            <h2>Komissiya summani buzmaydimi?</h2>
+            <p>Odatda yo'q. Click, Payme va bank ilovalari kartadan kartaga o'tkazma komissiyasini <strong>o'tkazuvchidan alohida</strong> oladi. Chekda "summa" va "to'lanadigan summa" alohida turadi: masalan, 12,500 so'mlik o'tkazmada komissiya 62.5 so'm bo'lsa, sizdan 12,562.5 yechiladi, kartaga esa 12,500 to'liq tushadi.</p>
+            <p>Demak summa maydoniga <strong>buyurtmadagi raqamni o'zini</strong> yozasiz, komissiyani qo'shmaysiz. Kassa yoki bankomat orqali naqd to'lovda boshqacha: u yerda komissiya tushadigan summadan ushlanishi mumkin.</p>
+          </section>
+
+          <section>
+            <h2>To'lov qachon avtomatik o'tmaydi?</h2>
+            <ul>
+              <li><strong>Summa boshqacha:</strong> yaxlitlangan yoki komissiya qo'shilgan summa. Tizim to'lovni summa bo'yicha taniydi;</li>
+              <li><strong>Vaqt o'tib ketgan:</strong> to'lov {C.payMin} daqiqadan keyin qilingan. Kech qolsangiz yangi buyurtma oching;</li>
+              <li><strong>Eski karta raqami:</strong> ilovada saqlab qo'yilgan raqamga yuborilgan. Qabul qiluvchi karta almashishi mumkin, har safar sahifadan qayta ko'chiring;</li>
+              <li><strong>Ikki marta to'lov:</strong> bitta buyurtmaga ikki o'tkazma. Ikkinchisini qilmang, avval holatni tekshiring.</li>
+            </ul>
+            <p>Shunday bo'lsa, chekni <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a> ga yuboring, to'lovni qo'lda tekshirib beramiz.</p>
+          </section>
+
+          <section>
+            <h2>Uzcard va Humo farqi bormi?</h2>
+            <p>UC olish uchun ikkalasi ham bo'ladi. Humo'dan Uzcard kartaga o'tkazmada ham kartaga yozgan summangiz tushishi kerak. Ilova yakuniy summani ko'rsatganda, "o'tkaziladigan" summa buyurtmadagi bilan bir xilligini tekshiring.</p>
+          </section>
+
+          <section>
+            <h2>Xavfsizlik</h2>
+            <p>UC faqat <strong>Player ID</strong> orqali yuboriladi. Parol, login yoki akkauntga kirish so'ralmaydi. Bank yuborgan SMS kod faqat sizning o'tkazmangizni tasdiqlash uchun, uni hech kimga aytmang. "Tekin UC" va'da qilib kod so'raganlar firibgar.</p>
+          </section>
+
+          <div class="cta-box">
+            <h2>UC'ni Click yoki Payme bilan oling</h2>
+            <p>{min ? `${min.name} ${f(min.price)} so'mdan. ` : ''}Uzcard yoki Humo, faqat Player ID.</p>
+            <a class="cta-btn" href={SHOP} target="_blank" rel="noopener">UC olish</a>
+            <p class="cta-sub"><a href="/donat/pubg-mobile">Barcha UC paketlari</a> · <a href="/blog/pubg-uc-eng-arzon">Qaysi paket arzon</a></p>
+          </div>
+
+          <section>
+            <h2>Xulosa</h2>
+            <p>PUBG UC'ni Click yoki Payme orqali olsa bo'ladi: buyurtma ochasiz, karta raqami va aniq summani ko'chirasiz, Uzcard yoki Humo kartadan o'tkazasiz. Uchta narsaga e'tibor bering: summa aynan bir xil, karta raqami har safar yangidan, to'lov {C.payMin} daqiqa ichida.</p>
+            <p class="end-cta">UC uchun → <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a></p>
+          </section>
+
+          <section>
+            <h2>Ko'p beriladigan savollar</h2>
+            <div class="post-faq">
+              {faqs.map(([q, a]) => (
+                <div class="post-faq-item"><h3>{q}</h3><p>{a}</p></div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2>Manbalar</h2>
+            <ul>
+              <li><a href="https://click.uz" target="_blank" rel="noopener">Click rasmiy sayti</a></li>
+              <li><a href="https://payme.uz" target="_blank" rel="noopener">Payme rasmiy sayti</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <Footer />
+</Layout>
+
+<style>
+  .post-hero {
+    padding: 120px 24px 48px;
+    background: #F8F6FF;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .post-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 50px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .post-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    max-width: 760px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .post-body {
+    padding: 60px 24px;
+  }
+
+  .post-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .post-content section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .tldr-box {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 8px 0 28px;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .tldr-box a { color: var(--primary); text-decoration: none; }
+  .tldr-box a:hover { text-decoration: underline; }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 28px 0 12px;
+    line-height: 1.3;
+  }
+
+  .post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 8px;
+  }
+
+  .post-content p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .post-content a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .post-content a:hover { text-decoration: underline; }
+
+  .post-content ul,
+  .post-content ol {
+    padding-left: 24px;
+    margin-bottom: 14px;
+  }
+
+  .post-content li {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+
+  .price-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .price-facts div {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .price-facts span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .price-facts strong { display: block; font-size: 1.02rem; color: var(--primary); margin-top: 2px; }
+  .post-content .price-note { font-size: 0.85rem; margin-bottom: 28px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin: 36px 0;
+    text-align: center;
+  }
+  .post-content .cta-box h2 { color: #fff; margin: 0 0 8px; }
+  .post-content .cta-box p { color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; }
+  .post-content .cta-box .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #5B21B6;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+  .post-content .cta-box .cta-btn:hover { text-decoration: none; opacity: 0.92; }
+  .post-content .cta-box .cta-sub { margin: 16px 0 0; font-size: 0.9rem; }
+  .post-content .cta-box .cta-sub a { color: #fff; text-decoration: underline; }
+
+  .natural-cta {
+    background: rgba(124, 58, 237, 0.04);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+
+  .end-cta {
+    text-align: center;
+    padding: 14px;
+    background: rgba(124, 58, 237, 0.06);
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 20px 0;
+  }
+
+  .post-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+  }
+
+  .post-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .post-table th {
+    background: rgba(124, 58, 237, 0.06);
+    color: var(--text);
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  }
+
+  .post-table td {
+    padding: 12px 18px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+  }
+
+  .post-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .post-table th, .post-table td { white-space: nowrap; }
+  .post-table .highlight-row {
+    background: rgba(124, 58, 237, 0.04);
+  }
+
+  .post-table td.good { color: var(--primary); font-weight: 700; }
+
+  .post-table .highlight-row td {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .post-faq {
+    margin: 24px 0;
+  }
+
+  .post-faq-item {
+    background: #F8F6FF;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .post-faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .post-faq-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .post-hero { padding: 100px 16px 36px; }
+    .post-title { font-size: 1.6rem; }
+    .post-body { padding: 40px 16px; }
+    .post-content h2 { font-size: 1.25rem; margin-top: 36px; }
+    .post-content h3 { font-size: 1.05rem; }
+    .post-content p { font-size: 0.95rem; }
+    .post-content li { font-size: 0.95rem; }
+    .post-faq-item { padding: 20px; }
+    .breadcrumb { font-size: 0.8rem; }
+    .post-table th { padding: 10px 12px; font-size: 0.85rem; }
+    .post-table td { padding: 10px 12px; font-size: 0.85rem; }
+    .tldr-box { padding: 14px 16px; font-size: 0.9rem; }
+    .price-facts { grid-template-columns: repeat(2, 1fr); }
+    .cta-box { padding: 24px 18px; }
+  }
+</style>
