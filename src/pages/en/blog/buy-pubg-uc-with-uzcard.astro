@@ -1,0 +1,172 @@
+---
+import BlogPostEn from '../../../layouts/BlogPostEn.astro';
+import { pubgUcCalc, todayTashkent } from '../../../lib/pubg-uc-blog';
+
+// Prices come from the live top-up catalog on every request. If it does not answer, the text has no numbers.
+const C = await pubgUcCalc();
+const f = C.fmt;
+const date = todayTashkent();
+const SHOP = 'https://donat.starsjoy.uz/?game=pubg-mobile';
+const min = C.ready ? C.rows[0] : null;
+const max = C.ready ? C.rows[C.rows.length - 1] : null;
+
+const faqs = [
+  {
+    q: 'Can I buy PUBG UC with an Uzcard card?',
+    a: `Yes. Place an order on donat.starsjoy.uz and transfer the exact amount from your Uzcard to the card shown within ${C.payMin} minutes. UC is sent to your Player ID automatically.`,
+  },
+  {
+    q: "Which bank's Uzcard works?",
+    a: "Any Uzcard card that can make card-to-card transfers, whether it is a salary card or a personal one. You make the transfer from your bank's app, Click, Payme or Uzum.",
+  },
+  {
+    q: "Why doesn't Uzcard work on Midasbuy?",
+    a: 'International stores usually require an international card such as Visa or Mastercard. Uzcard is a local payment system, so paying with it there is usually not possible.',
+  },
+  {
+    q: 'Is there a fee?',
+    a: 'Not from us. If your app or bank charges a transfer fee, it is usually taken from you separately and the card receives exactly the amount you typed.',
+  },
+  {
+    q: 'What if the payment for a big pack does not go through?',
+    a: 'Your bank may have a per-transfer or daily limit. Check it in your banking app. If it is not enough, choose a smaller pack.',
+  },
+  {
+    q: 'Where do I get the payment receipt?',
+    a: 'In the transfer history of your banking app, Click or Payme. It shows the amount, time and receiving card; send it to us if anything goes wrong.',
+  },
+  {
+    q: 'Does Humo work too?',
+    a: 'Yes, you can pay from a Humo card as well, the process is the same.',
+  },
+  {
+    q: 'Will I be asked for a password or SMS code?',
+    a: 'No, only your Player ID. The SMS code from your bank only confirms your own transfer, never share it.',
+  },
+];
+---
+
+<BlogPostEn
+  slug="buy-pubg-uc-with-uzcard"
+  title="Buy PUBG UC with Uzcard: in Uzbek Som, No Visa Needed"
+  heading="Buying PUBG UC with Uzcard: pay in Uzbek som, no Visa needed"
+  crumb="PUBG UC with Uzcard"
+  tag="Top-up"
+  description={min
+    ? `Buy PUBG UC with an Uzcard card in UZS: ${min.name} from ${f(min.price)} UZS, no Visa, only your Player ID. Which cards work and what to watch for.`
+    : 'How to buy PUBG UC with an Uzcard card: which Uzcard cards work, why Midasbuy declines it, bank limits on big packs and where to get the payment receipt.'}
+  keywords="pubg uc uzcard, buy uc with uzcard, uzcard pubg uc, uc without visa, pubg uc in uzbek som"
+  publishDate="2026-12-03"
+  modifiedDate="2026-12-03"
+  uzHref="https://starsjoy.uz/blog/pubg-uc-uzcard"
+  ruHref="https://starsjoy.uz/ru/blog/pubg-uc-uzcard"
+  faqs={faqs}
+  cta={{ title: 'Get PUBG UC with Uzcard', sub: 'No Visa needed. Only your Player ID, no password.', button: 'Get UC', href: SHOP }}
+>
+  {C.ready && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "PUBG Mobile UC",
+      "description": "PUBG Mobile UC by Player ID, paid in UZS with an Uzcard card.",
+      "brand": { "@type": "Brand", "name": "StarsJoy" },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://starsjoy.uz/en/donat/pubg-mobile",
+        "lowPrice": `${min!.price}`,
+        "highPrice": `${max!.price}`,
+        "offerCount": `${C.rows.length}`,
+        "priceCurrency": "UZS",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "StarsJoy" }
+      }
+    })} />
+  )}
+
+  <section>
+    <p class="post-lead"><strong>Short answer:</strong> you can buy PUBG UC with an ordinary <strong>Uzcard</strong> card in Uzbek som, no Visa or Mastercard needed. At <strong>StarsJoy</strong> (<a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>) you place an order and transfer the exact amount from your Uzcard to the card shown{min && `, with ${min.name} from ${f(min.price)} UZS`}. UC arrives on your Player ID automatically, no password needed.</p>
+    <p><small>Prices from the StarsJoy top-up catalog as of {date}. The exact amount is shown when you place the order.</small></p>
+  </section>
+
+  <section>
+    <p>Almost everyone in Uzbekistan has an Uzcard, but not everyone has an international card. Anyone who has tried to buy UC usually hits the same wall: the official store does not accept Uzcard.</p>
+    <p>Here is the way that works with Uzcard, which cards are suitable, and the card-side details that keep a payment from getting stuck.</p>
+  </section>
+
+  <section>
+    <h2>Why doesn't Uzcard work on Midasbuy or in the game?</h2>
+    <p>PUBG Mobile's official stores work with international payment systems: Visa, Mastercard or an App Store or Google Play account. <strong>Uzcard is a local system</strong>, and paying with it in an international store is usually not possible. So people without an international card buy UC another way.</p>
+    <p>At StarsJoy the route is different: you do not pay the game store, you make an ordinary card-to-card transfer in som. UC is then sent to your Player ID.</p>
+  </section>
+
+  <section>
+    <h2>Which Uzcard cards work?</h2>
+    <p><strong>Any Uzcard card from any bank</strong> that can make card-to-card transfers:</p>
+    <ul>
+      <li>a salary or student card;</li>
+      <li>a personal debit card from any bank;</li>
+      <li>a parent's card works too, as long as the amount is exact.</li>
+    </ul>
+    <p>The cardholder's name and the bank do not matter. The system recognises the payment by its amount and time.</p>
+    <p>Pick a pack and pay on <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a>. All UC packs: <a href="/en/donat/pubg-mobile">PUBG Mobile UC</a>.</p>
+  </section>
+
+  <section>
+    <h2>How to buy UC with Uzcard</h2>
+    <ol>
+      <li>on <a href={SHOP} target="_blank" rel="noopener">donat.starsjoy.uz</a> choose PUBG Mobile and a UC pack;</li>
+      <li>enter your Player ID and check that the nickname is yours;</li>
+      <li>copy the card number and the exact amount from the page;</li>
+      <li>in your banking app, Click, Payme or Uzum make a card transfer: choose your Uzcard, type the amount unchanged and confirm with the SMS code;</li>
+      <li>if you pay within {C.payMin} minutes, UC is sent automatically.</li>
+    </ol>
+    <p>Detailed steps in the Click and Payme apps: <a href="/en/blog/pubg-uc-click-payme">buy PUBG UC with Click or Payme</a>.</p>
+  </section>
+
+  <section>
+    <h2>Buying a big pack? Check your bank's limit</h2>
+    {max ? (
+      <p>The biggest pack, {max.name}, costs <strong>{f(max.price)} UZS</strong>. Some banks have a per-transfer or daily limit on card-to-card transfers, and a large amount may not go through. Check your limit in the banking app before paying.</p>
+    ) : (
+      <p>Big packs cost a lot. Some banks have a per-transfer or daily limit on card-to-card transfers, so check it in your banking app before paying.</p>
+    )}
+    <p>If the limit is too low, do not split the amount into two transfers for one order: the system will not recognise that payment automatically. Choose a smaller pack instead. Which pack is the best value is worked out in <a href="/en/blog/cheapest-pubg-uc-uzbekistan">cheapest PUBG UC</a>.</p>
+  </section>
+
+  <section>
+    <h2>Fees and the exact amount</h2>
+    <p>StarsJoy adds no extra charge. If your app or bank charges a transfer fee, it is usually taken <strong>from you separately</strong>, and the receiving card gets exactly the amount you typed. So type the number from the order, do not add the fee and do not round it.</p>
+  </section>
+
+  <section>
+    <h2>Where do I get the payment receipt?</h2>
+    <p>In the history of the app you paid from: "history" or "transactions" in your banking app, the transfer list in Click and Payme. It shows the amount, time and receiving card. If UC does not arrive, send the receipt to <a href="https://telegram.me/StarsjoySupport" target="_blank" rel="noopener">@StarsjoySupport</a> and we will check.</p>
+  </section>
+
+  <section>
+    <h2>Safety</h2>
+    <p>UC needs only your <strong>Player ID</strong>. You never hand over your card details: you make the transfer yourself, from your own app. A "seller" who asks for your card number, expiry date or SMS code is a scammer.</p>
+  </section>
+
+  <section>
+    <h2>Bottom line</h2>
+    <p>You do not need an international card for PUBG UC: an ordinary Uzcard in som is enough. Place an order, transfer the exact amount card to card, and UC arrives on your Player ID. For a big pack, check your bank's limit first.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://uzcard.uz" target="_blank" rel="noopener">Uzcard official website</a></li>
+      <li><a href="https://cdn.midasbuy.com/oversea_web/faq/faq.html" target="_blank" rel="noopener">Midasbuy: payment FAQ</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/en/blog/pubg-uc-click-payme">Buy PUBG UC with Click or Payme</a></li>
+      <li><a href="/en/blog/cheapest-pubg-uc-uzbekistan">Cheapest PUBG UC: which pack gives the lowest price</a></li>
+      <li><a href="/en/donat/pubg-mobile">PUBG Mobile UC packs and prices</a></li>
+    </ul>
+  </section>
+</BlogPostEn>

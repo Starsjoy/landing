@@ -25,6 +25,14 @@ export interface EnPost {
 // Eng yangisi birinchi
 export const EN_POSTS: EnPost[] = [
   {
+    slug: 'buy-pubg-uc-with-uzcard',
+    title: 'Buy PUBG UC with Uzcard: in Uzbek Som, No Visa Needed',
+    excerpt:
+      'You do not need an international card for UC: an ordinary Uzcard in som is enough. Which cards work, why Midasbuy declines Uzcard, bank limits on big packs and where to get the receipt.',
+    date: '2026-12-03',
+    tag: 'Top-up',
+  },
+  {
     slug: 'pubg-uc-click-payme',
     title: 'Buy PUBG UC with Click or Payme: Uzcard and Humo',
     excerpt:

@@ -171,7 +171,7 @@ const GROUPS = [
   },
   {
     title: 'O‘yinlarga donat (PUBG UC, Free Fire, MLBB, Roblox)',
-    slugs: ['pubg-uc-eng-arzon', 'pubg-uc-click-payme'],
+    slugs: ['pubg-uc-eng-arzon', 'pubg-uc-click-payme', 'pubg-uc-uzcard'],
   },
   {
     title: 'StarsJoy platformasi va boshqa qo‘llanmalar',

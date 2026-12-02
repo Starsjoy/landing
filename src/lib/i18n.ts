@@ -73,6 +73,7 @@ export const EN_TO_UZ: Record<string, string> = {
   '/en/blog/pay-telegram-premium-with-stars': '/blog/telegram-premium-stars-bilan',
   '/en/blog/cheapest-pubg-uc-uzbekistan': '/blog/pubg-uc-eng-arzon',
   '/en/blog/pubg-uc-click-payme': '/blog/pubg-uc-click-payme',
+  '/en/blog/buy-pubg-uc-with-uzcard': '/blog/pubg-uc-uzcard',
 };
 
 /** O'zbekcha sahifa → uning inglizcha ekvivalenti (yuqoridagining teskarisi) */
