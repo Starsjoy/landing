@@ -240,21 +240,103 @@ if (authenticated && !dbReady) {
           </div>
         </div>
 
-        <div class="sb-label">Sahifalar</div>
+        <div class="sb-label">Asosiy</div>
         <nav id="sidebar-nav">
-          <a data-section="overview" class="active" onclick="showSection('overview')">
+          <div class="sb-dropdown">
+            <a class="sb-dropdown-toggle" data-section="profit" onclick="toggleDropdown('profit')">
+              <span class="sb-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <span>Foyda</span>
+              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="sb-dropdown-menu" id="dd-profit">
+              <a data-section="profit" data-source="all" onclick="showSection('profit','all')"><span class="dd-label">Umumiy</span></a>
+              <a data-section="profit" data-source="starsjoy" onclick="showSection('profit','starsjoy')"><span class="dd-label">starsjoy</span></a>
+              <a data-section="profit" data-source="premium_send" onclick="showSection('profit','premium_send')"><span class="dd-label">Premium Send</span></a>
+              <a data-section="profit" data-source="uzgets" onclick="showSection('profit','uzgets')"><span class="dd-label">Uzgets</span></a>
+              <a data-section="profit" data-source="premium24" onclick="showSection('profit','premium24')"><span class="dd-label">Premium24</span></a>
+              <a data-section="profit" data-source="udonat" onclick="showSection('profit','udonat')"><span class="dd-label">UDONAT</span></a>
+            </div>
+          </div>
+          <a data-section="growth" onclick="showSection('growth')">
+            <span class="sb-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="10" rx="0.5"/><rect x="16" y="3" width="3" height="14" rx="0.5"/></svg>
+            </span>
+            <span>Analitika</span>
+          </a>
+          <div class="sb-dropdown">
+            <a class="sb-dropdown-toggle" data-section="sales" onclick="toggleDropdown('sales')">
+              <span class="sb-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <span>Sotuvlar</span>
+              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="sb-dropdown-menu" id="dd-sales">
+              <a data-section="sales" data-source="all" onclick="showSection('sales','all')"><span class="dd-label">Umumiy</span></a>
+              <a data-section="sales" data-source="starsjoy" onclick="showSection('sales','starsjoy')"><span class="dd-label">starsjoy</span></a>
+              <a data-section="sales" data-source="premium_send" onclick="showSection('sales','premium_send')"><span class="dd-label">Premium Send</span></a>
+              <a data-section="sales" data-source="uzgets" onclick="showSection('sales','uzgets')"><span class="dd-label">Uzgets</span></a>
+              <a data-section="sales" data-source="premium24" onclick="showSection('sales','premium24')"><span class="dd-label">Premium24</span></a>
+            </div>
+          </div>
+          <a data-section="reviews" onclick="showSection('reviews')">
+            <span class="sb-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span>Sharhlar</span>
+            <span class="sb-badge" id="sbRvBadge" hidden title="Kutilayotgan sharhlar"></span>
+          </a>
+          <div class="sb-label sb-label-sec">Boshqa</div>
+          <div class="sb-dropdown sb-sec">
+            <a class="sb-dropdown-toggle" data-section="buyers" onclick="toggleDropdown('buyers')">
+              <span class="sb-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span>Xaridorlar</span>
+              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="sb-dropdown-menu" id="dd-buyers">
+              <a data-section="buyers" data-source="all" onclick="showSection('buyers','all')"><span class="dd-label">Umumiy</span></a>
+              <a data-section="buyers" data-source="starsjoy" onclick="showSection('buyers','starsjoy')"><span class="dd-label">starsjoy</span></a>
+              <a data-section="buyers" data-source="premium_send" onclick="showSection('buyers','premium_send')"><span class="dd-label">Premium Send</span></a>
+              <a data-section="buyers" data-source="uzgets" onclick="showSection('buyers','uzgets')"><span class="dd-label">Uzgets</span></a>
+              <a data-section="buyers" data-source="premium24" onclick="showSection('buyers','premium24')"><span class="dd-label">Premium24</span></a>
+            </div>
+          </div>
+          <a class="sb-sec" data-section="blogplan" onclick="showSection('blogplan')">
+            <span class="sb-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9z"/><path d="M9 4v5H4"/><line x1="9" y1="13" x2="16" y2="13"/><line x1="9" y1="17" x2="14" y2="17"/></svg>
+            </span>
+            <span>Reja</span>
+          </a>
+          <a class="sb-sec" data-section="bonuses" onclick="showSection('bonuses')">
+            <span class="sb-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            </span>
+            <span>Bonuslar</span>
+          </a>
+          <a class="sb-sec" data-section="settings" onclick="showSection('settings')">
+            <span class="sb-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span>Sozlamalar</span>
+          </a>
+          <div class="sb-label sb-label-sec" id="sbArchLabel" hidden>Arxivdan</div>
+          <a class="sb-sec sb-arch" data-arch="overview" data-section="overview" onclick="showSection('overview')">
             <span class="sb-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             </span>
             <span>Umumiy</span>
           </a>
-          <a data-section="ai" onclick="showSection('ai')">
+          <a class="sb-sec sb-arch" data-arch="ai" data-section="ai" onclick="showSection('ai')">
             <span class="sb-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
             </span>
             <span>AI trafik</span>
           </a>
-          <div class="sb-dropdown">
+          <div class="sb-dropdown sb-sec sb-arch" data-arch="trafik">
             <a class="sb-dropdown-toggle" data-section="trafik" onclick="toggleDropdown('trafik')">
               <span class="sb-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
@@ -268,96 +350,22 @@ if (authenticated && !dbReady) {
               <a data-section="pages" onclick="showSection('pages')"><span class="dd-label">Sahifalar</span></a>
             </div>
           </div>
-          <div class="sb-dropdown">
-            <a class="sb-dropdown-toggle" data-section="sales" onclick="toggleDropdown('sales')">
-              <span class="sb-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </span>
-              <span>Sotuvlar</span>
-              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <div class="sb-dropdown-menu" id="dd-sales">
-              <a data-section="sales" data-source="starsjoy" onclick="showSection('sales','starsjoy')"><span class="dd-label">starsjoy</span></a>
-              <a data-section="sales" data-source="premium_send" onclick="showSection('sales','premium_send')"><span class="dd-label">Premium Send</span></a>
-              <a data-section="sales" data-source="uzgets" onclick="showSection('sales','uzgets')"><span class="dd-label">Uzgets</span></a>
-              <a data-section="sales" data-source="premium24" onclick="showSection('sales','premium24')"><span class="dd-label">Premium24</span></a>
-              <a data-section="sales" data-source="all" onclick="showSection('sales','all')"><span class="dd-label">Umumiy</span></a>
-            </div>
-          </div>
-          <div class="sb-dropdown">
-            <a class="sb-dropdown-toggle" data-section="profit" onclick="toggleDropdown('profit')">
-              <span class="sb-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              </span>
-              <span>Foyda</span>
-              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <div class="sb-dropdown-menu" id="dd-profit">
-              <a data-section="profit" data-source="starsjoy" onclick="showSection('profit','starsjoy')"><span class="dd-label">starsjoy</span></a>
-              <a data-section="profit" data-source="premium_send" onclick="showSection('profit','premium_send')"><span class="dd-label">Premium Send</span></a>
-              <a data-section="profit" data-source="uzgets" onclick="showSection('profit','uzgets')"><span class="dd-label">Uzgets</span></a>
-              <a data-section="profit" data-source="premium24" onclick="showSection('profit','premium24')"><span class="dd-label">Premium24</span></a>
-              <a data-section="profit" data-source="udonat" onclick="showSection('profit','udonat')"><span class="dd-label">UDONAT</span></a>
-              <a data-section="profit" data-source="all" onclick="showSection('profit','all')"><span class="dd-label">Umumiy</span></a>
-            </div>
-          </div>
-          <a data-section="bonuses" onclick="showSection('bonuses')">
-            <span class="sb-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
-            </span>
-            <span>Bonuslar</span>
-          </a>
-          <a data-section="reviews" onclick="showSection('reviews')">
-            <span class="sb-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            <span>Sharhlar</span>
-            <span class="sb-badge" id="sbRvBadge" hidden title="Kutilayotgan sharhlar"></span>
-          </a>
-          <a data-section="blogplan" onclick="showSection('blogplan')">
-            <span class="sb-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9z"/><path d="M9 4v5H4"/><line x1="9" y1="13" x2="16" y2="13"/><line x1="9" y1="17" x2="14" y2="17"/></svg>
-            </span>
-            <span>Reja</span>
-          </a>
-          <div class="sb-dropdown">
-            <a class="sb-dropdown-toggle" data-section="buyers" onclick="toggleDropdown('buyers')">
-              <span class="sb-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <span>Xaridorlar</span>
-              <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <div class="sb-dropdown-menu" id="dd-buyers">
-              <a data-section="buyers" data-source="starsjoy" onclick="showSection('buyers','starsjoy')"><span class="dd-label">starsjoy</span></a>
-              <a data-section="buyers" data-source="premium_send" onclick="showSection('buyers','premium_send')"><span class="dd-label">Premium Send</span></a>
-              <a data-section="buyers" data-source="uzgets" onclick="showSection('buyers','uzgets')"><span class="dd-label">Uzgets</span></a>
-              <a data-section="buyers" data-source="premium24" onclick="showSection('buyers','premium24')"><span class="dd-label">Premium24</span></a>
-              <a data-section="buyers" data-source="all" onclick="showSection('buyers','all')"><span class="dd-label">Umumiy</span></a>
-            </div>
-          </div>
-          <div class="sb-dropdown">
+          <div class="sb-dropdown sb-sec sb-arch" data-arch="analytics">
             <a class="sb-dropdown-toggle" data-section="analytics" onclick="toggleDropdown('analytics')">
               <span class="sb-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </span>
-              <span>Analitika</span>
+              <span>Eski analitika</span>
               <svg class="sb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </a>
             <div class="sb-dropdown-menu" id="dd-analytics">
+              <a data-section="analytics" data-source="all" onclick="showSection('analytics','all')"><span class="dd-label">Umumiy</span></a>
               <a data-section="analytics" data-source="starsjoy" onclick="showSection('analytics','starsjoy')"><span class="dd-label">starsjoy</span></a>
               <a data-section="analytics" data-source="premium_send" onclick="showSection('analytics','premium_send')"><span class="dd-label">Premium Send</span></a>
               <a data-section="analytics" data-source="uzgets" onclick="showSection('analytics','uzgets')"><span class="dd-label">Uzgets</span></a>
               <a data-section="analytics" data-source="premium24" onclick="showSection('analytics','premium24')"><span class="dd-label">Premium24</span></a>
-              <a data-section="analytics" data-source="all" onclick="showSection('analytics','all')"><span class="dd-label">Umumiy</span></a>
             </div>
           </div>
-          <a data-section="settings" onclick="showSection('settings')">
-            <span class="sb-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </span>
-            <span>Sozlamalar</span>
-          </a>
         </nav>
 
         <div class="sb-bottom">
@@ -776,6 +784,53 @@ if (authenticated && !dbReady) {
             </div>
           </div>
 
+          <!-- Analitika: loyihalar o'sishi -->
+          <div id="section-growth" class="section-content" hidden>
+            <div class="gr-page">
+              <div class="gr-top">
+                <div>
+                  <h1 class="rv-h1">Analitika</h1>
+                  <p class="rv-sub" id="grSub">Loyihalar o'sishi</p>
+                </div>
+              </div>
+              <div class="gr-controls">
+                <div class="gr-seg gr-proj" id="grProj">
+                  <button data-v="jami" class="active" onclick="grSet('proj','jami')">Hammasi</button>
+                  <button data-v="sj" onclick="grSet('proj','sj')"><i style="background:#10b981"></i>Starsjoy</button>
+                  <button data-v="uz" onclick="grSet('proj','uz')"><i style="background:#22d3ee"></i>Uzgets</button>
+                  <button data-v="ps" onclick="grSet('proj','ps')"><i style="background:#60a5fa"></i>Premium Send</button>
+                  <button data-v="p24" onclick="grSet('proj','p24')"><i style="background:#f59e0b"></i>Premium24</button>
+                  <button data-v="ud" onclick="grSet('proj','ud')"><i style="background:#c084fc"></i>UDONAT</button>
+                </div>
+                <div class="gr-right">
+                  <div class="gr-seg" id="grMetric">
+                    <button data-v="p" class="active" onclick="grSet('metric','p')">Foyda</button>
+                    <button data-v="r" onclick="grSet('metric','r')">Daromad</button>
+                    <button data-v="n" onclick="grSet('metric','n')">Buyurtmalar</button>
+                  </div>
+                  <div class="gr-seg" id="grGran">
+                    <button data-v="month" class="active" onclick="grSet('gran','month')">Oylik</button>
+                    <button data-v="week" onclick="grSet('gran','week')">Haftalik</button>
+                    <button data-v="day" onclick="grSet('gran','day')">Kunlik</button>
+                  </div>
+                </div>
+              </div>
+              <div class="gr-kpis" id="grKpis"></div>
+              <div class="gr-card">
+                <div class="gr-card-head">
+                  <b id="grChartTitle">O'sish</b>
+                  <div class="gr-legend" id="grLegend"></div>
+                </div>
+                <div class="gr-chart" id="grChart"></div>
+                <div class="gr-tip" id="grTip" hidden></div>
+              </div>
+              <div class="gr-card gr-table-wrap">
+                <div class="gr-card-head"><b>Davrlar bo'yicha</b></div>
+                <div class="gr-table-scroll"><table class="gr-table" id="grTable"></table></div>
+              </div>
+            </div>
+          </div>
+
           <!-- Analytics -->
           <div id="section-analytics" class="section-content" hidden>
             <!-- Chart selector tabs -->
@@ -834,6 +889,26 @@ if (authenticated && !dbReady) {
 
           <!-- Settings -->
           <div id="section-settings" class="section-content" hidden>
+            <div class="bgs-card">
+              <div class="arch-head">
+                <h2>Fon animatsiyasi</h2>
+                <p>Foyda sahifasidagi kartalar foni. Tanlov shu brauzerda saqlanadi.</p>
+              </div>
+              <div class="bgs-grid" id="bgsGrid"></div>
+              <div class="bgs-hue">
+                <div class="arch-info"><b>Ranglar o'zgarib tursin</b><span>Nurlar sekin yashil, ko'k, sariq va boshqa ranglarga o'tib turadi</span></div>
+                <label class="arch-pin"><input type="checkbox" id="bgsHue" onchange="pfHueSet(this.checked)"><span class="arch-sw"></span></label>
+              </div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-head">
+                <div>
+                  <h2>Arxiv bo'limlari</h2>
+                  <p>Kam ishlatiladigan bo'limlar. Ochib ko'rish yoki menyuga qaytarish mumkin.</p>
+                </div>
+              </div>
+              <div class="arch-list" id="archList"></div>
+            </div>
             <div class="settings-grid">
               <div class="panel">
                 <div class="panel-header"><h2>Parolni o'zgartirish</h2></div>
@@ -955,6 +1030,37 @@ if (authenticated && !dbReady) {
     .sb-label { padding: 0 22px; margin-bottom: 6px; font-size: 0.65rem; font-weight: 600; color: var(--text-4); text-transform: uppercase; letter-spacing: 1.2px; }
 
     #sidebar-nav { flex: 1; padding: 0 10px; }
+    /* ── Sidebar: asosiy / boshqa / arxiv ── */
+    #sidebar-nav .sb-label { margin: 18px 0 8px; }
+    .sb-label-sec { opacity: 0.8; }
+    #sidebar-nav a.sb-sec, .sb-dropdown.sb-sec > .sb-dropdown-toggle { padding-top: 8px; padding-bottom: 8px; font-size: 0.8rem; color: var(--text-3); }
+    #sidebar-nav a.sb-sec .sb-icon, .sb-dropdown.sb-sec > .sb-dropdown-toggle .sb-icon { opacity: 0.7; transform: scale(0.9); }
+    #sidebar-nav a.sb-sec:hover, .sb-dropdown.sb-sec > .sb-dropdown-toggle:hover { color: var(--text-1); }
+    #sidebar-nav a.sb-sec.active { color: var(--text-0); }
+    .sb-arch { display: none !important; }
+    .sb-arch.is-pinned { display: flex !important; }
+    .sb-dropdown.sb-arch.is-pinned { display: block !important; }
+
+    /* ── Sozlamalar: arxiv kartasi ── */
+    .arch-card { max-width: 720px; margin-bottom: 20px; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-2); }
+    .arch-head h2 { font-size: 0.95rem; font-weight: 700; color: var(--text-0); }
+    .arch-head p { margin-top: 4px; font-size: 0.78rem; color: var(--text-3); }
+    .arch-list { margin-top: 14px; display: flex; flex-direction: column; }
+    .arch-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .arch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .arch-info b { font-size: 0.86rem; color: var(--text-0); font-weight: 700; }
+    .arch-info span { font-size: 0.74rem; color: var(--text-3); }
+    .arch-pin { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
+    .arch-pin input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .arch-sw { width: 34px; height: 20px; border-radius: 100px; background: var(--bg-4); border: 1px solid var(--border-light); position: relative; transition: background 0.2s; }
+    .arch-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-3); transition: transform 0.2s, background 0.2s; }
+    .arch-pin input:checked + .arch-sw { background: var(--green); border-color: var(--green); }
+    .arch-pin input:checked + .arch-sw::after { transform: translateX(14px); background: #fff; }
+    .arch-pin em { font-style: normal; font-size: 0.74rem; color: var(--text-3); }
+    .arch-open { height: 32px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border); background: transparent; color: var(--text-1); font-size: 0.76rem; font-weight: 600; font-family: inherit; cursor: pointer; flex-shrink: 0; }
+    .arch-open:hover { border-color: var(--border-light); background: var(--bg-3); }
+    @media (max-width: 640px) { .arch-pin em { display: none; } .arch-row { gap: 10px; } }
+
     .sb-badge {
       margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 100px;
       display: inline-flex; align-items: center; justify-content: center;
@@ -1015,7 +1121,7 @@ if (authenticated && !dbReady) {
       max-height: 0; overflow: hidden; transition: max-height 0.25s ease;
       padding-left: 46px;
     }
-    .sb-dropdown.open .sb-dropdown-menu { max-height: 200px; }
+    .sb-dropdown.open .sb-dropdown-menu { max-height: 360px; }
     .sb-dropdown-menu a {
       display: block; padding: 8px 14px; margin-bottom: 1px;
       border-radius: 6px; color: var(--text-3); font-size: 0.78rem; font-weight: 500;
@@ -1650,34 +1756,183 @@ if (authenticated && !dbReady) {
       --acc: #10b981;
       position: relative; overflow: hidden; isolation: isolate;
       padding: 30px 32px 26px; margin-bottom: 16px;
-      border-radius: 20px; border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--border));
-      background:
-        linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, transparent), transparent 70%),
-        var(--bg-2);
+      border-radius: 20px;
+      border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--border));
+      background: color-mix(in srgb, var(--acc) 4%, var(--bg-2));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.3);
     }
-    .pf-hero-glow {
-      position: absolute; z-index: -1; inset: -40% -10% auto auto; width: 70%; aspect-ratio: 1;
-      background: radial-gradient(circle, color-mix(in srgb, var(--acc) 24%, transparent), transparent 62%);
-      filter: blur(10px); pointer-events: none;
-      animation: pfGlow 7s ease-in-out infinite alternate;
+    /* ── Fon animatsiyalari (Sozlamalar → Fon animatsiyasi) ── */
+    .pf-hero > *, .pf-proj > * { position: relative; z-index: 1; }
+    .pf-hero { --g1: var(--acc); --g2: #22d3ee; }
+    .pf-proj { --g1: var(--c); --g2: var(--c); }
+    .pf-hero > .pf-bg, .pf-proj > .pf-bg, .pf-bg {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
     }
-    .pf-hero::after {
-      content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-      background-image: radial-gradient(color-mix(in srgb, var(--text-0) 7%, transparent) 1px, transparent 1px);
-      background-size: 18px 18px;
-      mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+    .pf-bg i, .pf-bg b { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
+    .pf-bg b { display: none; }
+    .pf-bg.v-off { display: none; }
+
+    /* 1 — Nurlar */
+    .pf-bg.v-glow i { border-radius: 50%; }
+    .pf-bg.v-glow i:nth-child(1) {
+      width: 120%; aspect-ratio: 1; top: calc(-80% + var(--py, 0%)); right: calc(-35% + var(--px, 0%));
+      background: radial-gradient(circle, color-mix(in srgb, var(--g1) 24%, transparent) 0%, transparent 62%);
+      animation: var(--a1, pfDriftA) var(--t1, 24s) ease-in-out var(--d1, 0s) infinite var(--dir, normal), pfBreathe var(--b1, 9s) ease-in-out var(--d2, 0s) infinite;
     }
+    .pf-bg.v-glow i:nth-child(2) {
+      width: 100%; aspect-ratio: 1; bottom: calc(-75% - var(--py, 0%)); left: calc(-20% - var(--px, 0%));
+      background: radial-gradient(circle, color-mix(in srgb, var(--g2) 15%, transparent) 0%, transparent 62%);
+      animation: var(--a2, pfDriftB) var(--t2, 31s) ease-in-out var(--d3, 0s) infinite, pfBreathe var(--b2, 12s) ease-in-out var(--d1, 0s) infinite;
+    }
+    .pf-bg.v-glow i:nth-child(3) { display: none; }
+    .pf-hero .pf-bg.v-glow i:nth-child(1) { width: 60%; top: -70%; right: -10%; }
+    .pf-hero .pf-bg.v-glow i:nth-child(2) { width: 46%; bottom: -80%; left: 10%; }
+
+    /* 2 — Mayda nurlar */
+    .pf-bg.v-dots i { display: none; }
+    .pf-bg.v-dots b {
+      display: block; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--g1) 85%, #fff) 0%, color-mix(in srgb, var(--g1) 45%, transparent) 35%, transparent 70%);
+      opacity: 0; animation: pfFloat var(--dur) ease-in-out var(--del) infinite;
+    }
+    .pf-bg.v-dots b:nth-child(3n) { background: radial-gradient(circle, color-mix(in srgb, var(--g2) 85%, #fff) 0%, color-mix(in srgb, var(--g2) 40%, transparent) 35%, transparent 70%); }
+
+    /* 3 — Shimol yog'dusi */
+    .pf-bg.v-aurora i { width: 180%; height: 70%; left: -40%; border-radius: 50%; filter: blur(2px); }
+    .pf-bg.v-aurora i:nth-child(1) {
+      top: -30%;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 22%, transparent) 0%, transparent 60%);
+      animation: pfAurora var(--t1, 18s) ease-in-out var(--d1, 0s) infinite var(--dir, normal);
+    }
+    .pf-bg.v-aurora i:nth-child(2) {
+      top: 10%;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g2) 14%, transparent) 0%, transparent 60%);
+      animation: pfAurora var(--t2, 24s) ease-in-out var(--d2, -8s) infinite reverse;
+    }
+    .pf-bg.v-aurora i:nth-child(3) {
+      top: 55%;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 10%, transparent) 0%, transparent 60%);
+      animation: pfAurora var(--t3, 30s) ease-in-out var(--d3, -14s) infinite;
+    }
+
+    /* 4 — Aylanma */
+    .pf-bg.v-spin i:nth-child(1) {
+      width: 220%; aspect-ratio: 1; left: 50%; top: 50%; margin: -110% 0 0 -110%; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--g1) 16%, transparent) 60deg, transparent 140deg, color-mix(in srgb, var(--g2) 10%, transparent) 220deg, transparent 300deg);
+      animation: pfSpin var(--sp, 28s) linear var(--d1, 0s) infinite var(--dir, normal);
+      -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 62%); mask-image: radial-gradient(circle, #000 20%, transparent 62%);
+    }
+    .pf-hero .pf-bg.v-spin i:nth-child(1) { width: 110%; margin: -55% 0 0 -55%; left: 80%; top: 30%; }
+    .pf-bg.v-spin i:nth-child(n+2) { display: none; }
+
+    /* 5 — Puls */
+    .pf-bg.v-pulse i {
+      width: 70%; aspect-ratio: 1; right: -20%; top: -35%; border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--g1) 45%, transparent);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--g1) 18%, transparent), inset 0 0 24px color-mix(in srgb, var(--g1) 12%, transparent);
+      opacity: 0; animation: pfPulse var(--pt, 9s) ease-out calc(var(--pt, 9s) * -0.1) infinite;
+      transform-origin: center;
+      margin-top: var(--py, 0%); margin-right: var(--px, 0%);
+    }
+    .pf-bg.v-pulse i:nth-child(2) { animation-delay: calc(var(--pt, 9s) * -0.43); }
+    .pf-bg.v-pulse i:nth-child(3) { animation-delay: calc(var(--pt, 9s) * -0.76); border-color: color-mix(in srgb, var(--g2) 40%, transparent); }
+    .pf-hero .pf-bg.v-pulse i { width: 34%; right: -4%; top: -40%; }
+
+    /* Kichik kartalarda: kichikroq va xiraroq */
+    .pf-proj .pf-bg { opacity: 0.6; }
+    .pf-proj .pf-bg.v-glow i:nth-child(1) { width: 80%; top: calc(-50% + var(--py, 0%)); right: calc(-25% + var(--px, 0%)); }
+    .pf-proj .pf-bg.v-glow i:nth-child(2) { width: 65%; bottom: calc(-45% - var(--py, 0%)); left: calc(-15% - var(--px, 0%)); }
+    .pf-proj .pf-bg.v-dots b { width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); }
+    .pf-proj .pf-bg.v-aurora i { height: 50%; }
+    .pf-proj .pf-bg.v-spin i:nth-child(1) { width: 150%; margin: -75% 0 0 -75%; }
+    .pf-proj .pf-bg.v-pulse i { width: 45%; right: -12%; top: -22%; }
+
+    /* Ranglar o'zgarib tursin */
+    .pf-bg.is-hue { animation: pfHue 40s linear var(--hd, 0s) infinite; }
+
+
+    @keyframes pfDriftA {
+      0%   { transform: translate(0, 0) scale(1); }
+      25%  { transform: translate(-28%, 18%) scale(1.12); }
+      50%  { transform: translate(-10%, 38%) scale(0.92); }
+      75%  { transform: translate(14%, 14%) scale(1.06); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes pfDriftB {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(34%, -22%) scale(1.15); }
+      66%  { transform: translate(-16%, -34%) scale(0.9); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes pfDriftC {
+      0%   { transform: translate(0, 0) scale(1); }
+      20%  { transform: translate(18%, 26%) scale(0.9); }
+      45%  { transform: translate(-22%, 30%) scale(1.14); }
+      70%  { transform: translate(-30%, -6%) scale(1); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes pfDriftD {
+      0%   { transform: translate(0, 0) scale(1.05); }
+      30%  { transform: translate(-14%, -20%) scale(0.88); }
+      55%  { transform: translate(24%, -8%) scale(1.18); }
+      80%  { transform: translate(8%, 22%) scale(0.95); }
+      100% { transform: translate(0, 0) scale(1.05); }
+    }
+    @keyframes pfBreathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @keyframes pfFloat {
+      0%   { opacity: 0; transform: translate(0, 10px) scale(0.6); }
+      20%  { opacity: 0.9; }
+      50%  { opacity: 0.35; transform: translate(var(--dx), -14px) scale(1); }
+      80%  { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(calc(var(--dx) * -0.5), -34px) scale(0.7); }
+    }
+    @keyframes pfAurora {
+      0%, 100% { transform: translateX(-12%) skewX(-8deg) scaleY(1); opacity: 0.7; }
+      50%      { transform: translateX(14%) skewX(8deg) scaleY(1.25); opacity: 1; }
+    }
+    @keyframes pfSpin { to { transform: rotate(360deg); } }
+    @keyframes pfPulse {
+      0%   { transform: scale(0.25); opacity: 0; }
+      15%  { opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes pfHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+    /* ── Sozlamalar: fon tanlovi ── */
+    .bgs-card { max-width: 720px; margin-bottom: 20px; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-2); }
+    .bgs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .bgs-opt {
+      position: relative; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-1); cursor: pointer; text-align: left; font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .bgs-opt:hover { border-color: var(--border-light); }
+    .bgs-opt.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .bgs-prev {
+      --g1: #10b981; --g2: #22d3ee;
+      position: relative; height: 74px; border-radius: 8px; overflow: hidden;
+      background: color-mix(in srgb, #10b981 4%, var(--bg-2)); border: 1px solid var(--border);
+    }
+    .bgs-prev .pf-bg.v-off + .bgs-off { display: grid; }
+    .bgs-off { display: none; position: absolute; inset: 0; place-items: center; font-size: 0.7rem; color: var(--text-4); }
+    .bgs-name { font-size: 0.8rem; font-weight: 700; color: var(--text-0); padding: 0 2px; }
+    .bgs-desc { font-size: 0.7rem; color: var(--text-3); padding: 0 2px 2px; }
+    .bgs-hue { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .bgs-hue .arch-info { flex: 1; }
+    @media (max-width: 640px) { .bgs-grid { grid-template-columns: 1fr 1fr; } }
     .pf-hero-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .pf-hero-label {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 0.74rem; font-weight: 700; color: var(--text-2);
       text-transform: uppercase; letter-spacing: 1px;
     }
-    .pf-hero-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--acc);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent);
+    .pf-hero-ico, .pf-proj-ico, .rv-stat-ico {
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      border-radius: 8px; font-style: normal;
+      color: var(--ic); background: color-mix(in srgb, var(--ic) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ic) 26%, transparent);
     }
+    .pf-hero-ico { --ic: var(--acc); width: 28px; height: 28px; }
     .pf-hero-period {
       font-size: 0.74rem; font-weight: 600; color: var(--text-1);
       padding: 5px 12px; border-radius: 100px;
@@ -1688,12 +1943,7 @@ if (authenticated && !dbReady) {
       font-size: clamp(2.8rem, 6.2vw, 4.8rem); font-weight: 900; line-height: 1;
       letter-spacing: -0.045em; color: var(--text-0);
     }
-    .pf-hero-value .pf-num {
-      background: linear-gradient(180deg, var(--text-0) 30%, color-mix(in srgb, var(--acc) 70%, var(--text-0)));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      /* manfiy letter-spacing oxirgi raqamni kesmasligi uchun */
-      display: inline-block; padding: 0.04em 0.12em 0.06em 0; margin-right: -0.12em;
-    }
+    .pf-hero-value .pf-num { color: var(--text-0); }
     .pf-hero-cur { font-size: 0.3em; font-weight: 700; letter-spacing: 0; color: var(--acc); }
     .pf-hero-sub { margin-top: 10px; font-size: 0.8rem; color: var(--text-3); font-weight: 500; }
     .pf-hero.pf-done .pf-hero-value .pf-num { animation: pfPop 0.6s cubic-bezier(.34,1.56,.64,1); }
@@ -1723,17 +1973,16 @@ if (authenticated && !dbReady) {
     .pf-proj {
       position: relative; overflow: hidden;
       padding: 16px 16px 14px; border-radius: 14px;
-      background: var(--bg-2); border: 1px solid var(--border);
-      transition: border-color 0.2s, transform 0.2s;
+      background: color-mix(in srgb, var(--c) 3%, var(--bg-2));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .pf-proj::before {
-      content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
-      background: linear-gradient(90deg, var(--c), transparent);
-    }
-    .pf-proj:hover { border-color: color-mix(in srgb, var(--c) 40%, var(--border)); transform: translateY(-2px); }
+    .pf-proj:hover { border-color: color-mix(in srgb, var(--c) 38%, var(--border)); background: color-mix(in srgb, var(--c) 6%, var(--bg-2)); }
     .pf-proj-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .pf-proj-name { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700; color: var(--text-1); white-space: nowrap; }
-    .pf-proj-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+    .pf-proj-ico { --ic: var(--c); width: 26px; height: 26px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.2px; }
+    .pf-proj-name { gap: 9px; }
     .pf-proj-share { font-size: 0.7rem; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
     .pf-proj-val { display: flex; align-items: baseline; gap: 5px; font-size: 1.45rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; line-height: 1; }
     .pf-proj-val small { font-size: 0.5em; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
@@ -1788,7 +2037,7 @@ if (authenticated && !dbReady) {
       .pf-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .pf-hero, .pf-proj, .pf-share span, .pf-proj-bar span, .pf-hero-glow, .pf-ld-bar span::after, .sk,
+      .pf-hero, .pf-proj, .pf-share span, .pf-proj-bar span, .pf-bg, .pf-bg i, .pf-bg b, .pf-ld-bar span::after, .sk,
       .pf-hero-value .pf-num, .profit-breakdown.pf-in { animation: none !important; }
     }
 
@@ -2848,6 +3097,100 @@ if (authenticated && !dbReady) {
     .pb-grp-body .pb-row { padding: 9px 0; font-size: 0.8rem; }
     .pb-grp-body .pb-name { width: 140px; }
 
+
+    /* Davr filtrlari faqat kerakli bo'limlarda */
+    body[data-section="growth"] .tb-filters, body[data-section="growth"] .tb-months,
+    body[data-section="reviews"] .tb-filters, body[data-section="reviews"] .tb-months,
+    body[data-section="settings"] .tb-filters, body[data-section="settings"] .tb-months,
+    body[data-section="blogplan"] .tb-filters, body[data-section="blogplan"] .tb-months { display: none; }
+
+    /* ───── ANALITIKA (o'sish) ───── */
+    .gr-page { max-width: 1240px; }
+    .gr-top { margin-bottom: 16px; }
+    .gr-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .gr-right { display: flex; gap: 10px; flex-wrap: wrap; }
+    .gr-seg { display: flex; gap: 2px; height: 40px; padding: 4px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+    .gr-seg::-webkit-scrollbar { display: none; }
+    .gr-seg button {
+      display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; flex-shrink: 0; white-space: nowrap;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-3);
+      font-size: 0.78rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: color 0.15s, background 0.15s;
+    }
+    .gr-seg button i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .gr-seg button:hover:not(.active) { color: var(--text-0); background: color-mix(in srgb, var(--text-0) 5%, transparent); }
+    .gr-seg button.active { background: var(--accent); color: var(--bg-0); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+
+    .gr-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .gr-kpi { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2); min-width: 0; }
+    .gr-kpi > span { font-size: 0.68rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; }
+    .gr-kpi b { font-size: 1.45rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gr-kpi b small { font-size: 0.55em; color: var(--text-3); font-weight: 600; letter-spacing: 0; }
+    .gr-kpi em { font-style: normal; font-size: 0.74rem; color: var(--text-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .gr-kpi em.is-pos { color: #34d399; } .gr-kpi em.is-neg { color: #f87171; }
+    .gr-kpi i.pf-d, .gr-table i.pf-d, .gr-tip i.pf-d { font-style: normal; height: 20px; font-size: 0.68rem; }
+
+    .gr-card { position: relative; padding: 18px 20px; margin-bottom: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-2); }
+    .gr-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .gr-card-head b { font-size: 0.9rem; font-weight: 700; color: var(--text-0); }
+    .gr-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .gr-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-2); }
+    .gr-legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .gr-leg-cur i { background: transparent !important; border: 1.5px dashed var(--text-3); }
+    .gr-chart { min-height: 240px; }
+    .gr-svg { display: block; overflow: visible; }
+    .gr-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+    .gr-grid.is-base { stroke: var(--border-light); stroke-dasharray: none; }
+    .gr-ytick { fill: var(--text-4); font-size: 10.5px; text-anchor: end; font-family: inherit; font-variant-numeric: tabular-nums; }
+    .gr-xtick { fill: var(--text-4); font-size: 10.5px; text-anchor: middle; font-family: inherit; }
+    .gr-xtick.is-cur { fill: var(--text-2); font-weight: 700; }
+    .gr-vlabel { fill: var(--text-2); font-size: 10.5px; font-weight: 700; text-anchor: middle; font-family: inherit; }
+    .gr-hit { fill: transparent; }
+    .gr-bar { cursor: pointer; }
+    .gr-bar rect:not(.gr-hit):not(.gr-proj) { transition: opacity 0.15s; }
+    .gr-bar.is-cur rect:not(.gr-hit):not(.gr-proj) { opacity: 0.55; }
+    .gr-bar.is-hover .gr-hit { fill: color-mix(in srgb, var(--text-0) 4%, transparent); }
+    .gr-proj { fill: transparent; stroke: var(--text-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .gr-sk-bars { display: flex; align-items: flex-end; gap: 10px; height: 260px; padding: 0 10px; }
+    .gr-sk-bars .sk { flex: 1; border-radius: 6px 6px 2px 2px; }
+
+    .gr-tip {
+      position: absolute; z-index: 20; min-width: 200px; padding: 10px 12px; pointer-events: none;
+      border-radius: 12px; border: 1px solid var(--border-light); background: color-mix(in srgb, var(--bg-1) 94%, transparent);
+      backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-size: 0.76rem; color: var(--text-2);
+    }
+    .gr-tip[hidden] { display: none; }
+    .gr-tip-head { font-weight: 700; color: var(--text-0); margin-bottom: 6px; }
+    .gr-tip-head span { font-weight: 500; color: var(--text-4); font-size: 0.7rem; }
+    .gr-tip-row, .gr-tip-total { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+    .gr-tip-row i { width: 7px; height: 7px; border-radius: 2px; }
+    .gr-tip-row b, .gr-tip-total b { margin-left: auto; color: var(--text-0); font-variant-numeric: tabular-nums; }
+    .gr-tip-total { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); font-weight: 700; color: var(--text-1); }
+    .gr-tip-cmp { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--text-3); }
+
+    .gr-table-scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+    .gr-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .gr-table th { position: sticky; top: 0; background: var(--bg-2); text-align: left; font-size: 0.68rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.6px; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .gr-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text-1); white-space: nowrap; }
+    .gr-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .gr-table td.muted { color: var(--text-3); }
+    .gr-table td b { color: var(--text-0); }
+    .gr-th-p i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 5px; }
+    .gr-table tr.is-cur td { background: color-mix(in srgb, var(--text-0) 2.5%, transparent); }
+    .gr-cur-tag { font-size: 0.64rem; color: var(--text-4); margin-left: 4px; }
+    .gr-table tbody tr:hover td { background: color-mix(in srgb, var(--text-0) 3%, transparent); }
+
+    @media (max-width: 900px) { .gr-kpis { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) {
+      .gr-controls { flex-direction: column; align-items: stretch; }
+      .gr-right { flex-direction: column; }
+      .gr-right .gr-seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .gr-right .gr-seg button { justify-content: center; padding: 0 4px; }
+      .gr-kpi { padding: 13px 14px; }
+      .gr-kpi b { font-size: 1.15rem; }
+      .gr-card { padding: 14px 12px; border-radius: 14px; }
+      .gr-tip { min-width: 180px; }
+    }
+
     /* ───── SHARHLAR ───── */
     .rv-page { max-width: 1080px; }
     .rv-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
@@ -2867,7 +3210,8 @@ if (authenticated && !dbReady) {
       position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
       padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2);
     }
-    .rv-stat::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--c, var(--text-4)), transparent); }
+    .rv-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rv-stat-ico { --ic: var(--c, var(--text-3)); width: 28px; height: 28px; }
     .rv-stat span { font-size: 0.68rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; }
     .rv-stat b { font-size: 1.6rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
     .rv-stat b i { font-style: normal; font-size: 0.7em; color: #f5b83d; }
@@ -3056,6 +3400,335 @@ if (authenticated && !dbReady) {
         }
       }
 
+
+      // ───── ANALITIKA: loyihalar o'sishi ─────
+      var GR = { proj: 'jami', metric: 'p', gran: 'month', cache: {}, busy: null };
+      var GR_P = [
+        { k: 'sj', name: 'Starsjoy', c: '#10b981' }, { k: 'uz', name: 'Uzgets', c: '#22d3ee' },
+        { k: 'ps', name: 'Premium Send', c: '#60a5fa' }, { k: 'p24', name: 'Premium24', c: '#f59e0b' },
+        { k: 'ud', name: 'UDONAT', c: '#c084fc' },
+      ];
+      var GR_METRIC = { p: 'Sof foyda', r: 'Daromad', n: 'Buyurtmalar' };
+      var GR_UNIT = { p: "so'm", r: "so'm", n: 'ta' };
+      var GR_GRAN = { month: { one: 'oy', cur: 'Shu oy', last: "O'tgan oy", sum: 'Boshidan beri' }, week: { one: 'hafta', cur: 'Shu hafta', last: "O'tgan hafta", sum: 'Oxirgi 26 hafta' }, day: { one: 'kun', cur: 'Bugun', last: 'Kecha', sum: 'Oxirgi 60 kun' } };
+
+      function grSet(key, v) {
+        GR[key] = v;
+        var box = { proj: 'grProj', metric: 'grMetric', gran: 'grGran' }[key];
+        document.querySelectorAll('#' + box + ' button').forEach(function(b) { b.classList.toggle('active', b.dataset.v === v); });
+        if (key === 'gran') grLoad(); else grRender();
+      }
+
+      async function grLoad(force) {
+        var g = GR.gran;
+        var c = GR.cache[g];
+        if (!force && c && Date.now() - c.at < 5 * 60 * 1000) { grRender(); return; }
+        if (!c) grSkeleton();
+        if (GR.busy === g) return;
+        GR.busy = g;
+        try {
+          var r = await fetch('/api/growth?gran=' + g);
+          if (r.status === 401) { location.reload(); return; }
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          GR.cache[g] = { at: Date.now(), data: await r.json() };
+          if (GR.gran === g) grRender();
+        } catch (e) {
+          var ch = document.getElementById('grChart');
+          if (ch && !GR.cache[g]) ch.innerHTML = '<div class="rv-empty is-err">Yuklab bo\'lmadi. Qayta urinib ko\'ring.</div>';
+        } finally { if (GR.busy === g) GR.busy = null; }
+      }
+
+      function grSkeleton() {
+        var k = document.getElementById('grKpis');
+        if (k) k.innerHTML = [0, 1, 2, 3].map(function() { return '<div class="gr-kpi"><span class="sk" style="width:80px;height:9px"></span><span class="sk" style="width:130px;height:24px;margin-top:12px"></span><span class="sk" style="width:90px;height:9px;margin-top:10px"></span></div>'; }).join('');
+        var ch = document.getElementById('grChart');
+        if (ch) ch.innerHTML = '<div class="gr-sk-bars">' + Array.from({ length: 12 }, function(_, i) { return '<span class="sk" style="height:' + (25 + ((i * 37) % 60)) + '%"></span>'; }).join('') + '</div>';
+        var t = document.getElementById('grTable');
+        if (t) t.innerHTML = '';
+      }
+
+      function grShort(n) {
+        var a = Math.abs(n);
+        if (a >= 1e9) return (n / 1e9).toFixed(a >= 1e10 ? 0 : 1).replace('.0', '') + ' mlrd';
+        if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace('.0', '') + ' mln';
+        if (a >= 1e3) return Math.round(n / 1e3) + ' ming';
+        return String(Math.round(n));
+      }
+      function grLabel(d, g, long) {
+        var y = d.slice(0, 4), m = +d.slice(5, 7) - 1, dd = d.slice(8, 10);
+        if (g === 'month') return long ? monthNamesFull[m] + ' ' + y : monthNames[m] + (m === 0 || long === 0 ? " '" + y.slice(2) : '');
+        if (g === 'week') {
+          if (!long) return dd + '.' + d.slice(5, 7);
+          var e = new Date(Date.UTC(+y, m, +dd + 6));
+          return dd + '.' + d.slice(5, 7) + ' – ' + String(e.getUTCDate()).padStart(2, '0') + '.' + String(e.getUTCMonth() + 1).padStart(2, '0') + '.' + e.getUTCFullYear();
+        }
+        return long ? dd + '.' + d.slice(5, 7) + '.' + y : dd + '.' + d.slice(5, 7);
+      }
+      function grPct(cur, prev) {
+        if (!prev) return cur ? { t: 'yangi', c: 'is-up' } : { t: '—', c: 'is-flat' };
+        var p = (cur - prev) / Math.abs(prev) * 100;
+        var a = Math.abs(p);
+        return { t: (p >= 0.5 ? '↑ ' : p <= -0.5 ? '↓ ' : '→ ') + (a >= 1000 ? '999+' : a.toFixed(a < 10 ? 1 : 0)) + '%', c: p >= 0.5 ? 'is-up' : p <= -0.5 ? 'is-down' : 'is-flat', v: p };
+      }
+
+      function grRender() {
+        var c = GR.cache[GR.gran];
+        if (!c) return;
+        var d = c.data, g = GR.gran, m = GR.metric, pj = GR.proj;
+        var B = d.buckets || [];
+        if (!B.length) return;
+        var val = function(b) { return +(b[m] || {})[pj] || 0; };
+        var gg = GR_GRAN[g], unit = GR_UNIT[m];
+        var projName = pj === 'jami' ? 'Barcha loyihalar' : GR_P.filter(function(x) { return x.k === pj; })[0].name;
+        var color = pj === 'jami' ? '#10b981' : GR_P.filter(function(x) { return x.k === pj; })[0].c;
+        var sub = document.getElementById('grSub');
+        if (sub) sub.textContent = projName + ' · ' + GR_METRIC[m].toLowerCase() + (d.first && g === 'month' ? ' · ' + grLabel(d.first.slice(0, 8) + '01', 'month', true) + ' dan beri' : '');
+
+        // Joriy (to'liq emas) davr — oxirgi bucket
+        var cur = B[B.length - 1], last = B[B.length - 2], prev2 = B[B.length - 3];
+        var curV = val(cur), lastV = last ? val(last) : 0, prev2V = prev2 ? val(prev2) : 0;
+        // Prognoz: joriy davr oxirigacha shu sur'atda davom etsa
+        var proj = null;
+        var today = d.today;
+        if (g === 'month') {
+          var dim = new Date(Date.UTC(+cur.d.slice(0, 4), +cur.d.slice(5, 7), 0)).getUTCDate();
+          var el = +today.slice(8, 10) - 1 + (new Date().getUTCHours() + 5) % 24 / 24;
+          if (el > 0.5) proj = curV / el * dim;
+        } else if (g === 'week') {
+          var dw = (Date.parse(today) - Date.parse(cur.d)) / 864e5 + ((new Date().getUTCHours() + 5) % 24) / 24;
+          if (dw > 0.5) proj = curV / dw * 7;
+        }
+        // O'sish: oylikda oxirgi 6 oyning o'rtacha oylik o'sishi;
+        // haftalik/kunlikda shovqin ko'p — oxirgi 4 hafta / 7 kun yig'indisi oldingi shuncha davr bilan solishtiriladi
+        var full = B.slice(0, -1).map(val);
+        var avg = null, growLbl, growNote;
+        if (g === 'month') {
+          var win = full.slice(-7);
+          while (win.length > 1 && !(win[0] > 0)) win.shift();
+          if (win.length > 1 && win[win.length - 1] > 0) avg = (Math.pow(win[win.length - 1] / win[0], 1 / (win.length - 1)) - 1) * 100;
+          growLbl = "O'rtacha o'sish";
+          growNote = 'har oyda, oxirgi ' + Math.max(0, (win.length || 1) - 1) + ' oy';
+        } else {
+          var k = g === 'week' ? 4 : 7;
+          var sum = function(a) { return a.reduce(function(x, y) { return x + y; }, 0); };
+          var a1 = sum(full.slice(-k)), a0 = sum(full.slice(-2 * k, -k));
+          if (a0 > 0) avg = (a1 - a0) / a0 * 100;
+          growLbl = g === 'week' ? "4 haftalik o'sish" : "7 kunlik o'sish";
+          growNote = 'oxirgi ' + k + ' ' + gg.one + ': ' + fmtMoney(Math.round(a1)) + ', oldingi ' + k + ': ' + fmtMoney(Math.round(a0));
+        }
+        var total = B.reduce(function(a, b) { return a + val(b); }, 0);
+        var best = B.slice(0, -1).reduce(function(a, b) { return val(b) > (a ? val(a) : -1) ? b : a; }, null);
+
+        var p1 = grPct(lastV, prev2V);
+        var cmpCur = proj != null ? grPct(proj, lastV) : null;
+        var kp = function(lbl, v, note, cls) {
+          return '<div class="gr-kpi"><span>' + lbl + '</span><b>' + (typeof v === 'number' ? fmtMoney(Math.round(v)) + ' <small>' + unit + '</small>' : v) + '</b><em class="' + (cls || '') + '">' + note + '</em></div>';
+        };
+        document.getElementById('grKpis').innerHTML =
+          kp(gg.cur + ' (hozircha)', curV, proj != null ? 'Prognoz: ' + fmtMoney(Math.round(proj)) + (cmpCur ? ' <i class="pf-d ' + cmpCur.c + '">' + cmpCur.t + '</i>' : '') : grLabel(cur.d, g, true))
+          + kp(gg.last, lastV, '<i class="pf-d ' + p1.c + '">' + p1.t + '</i> ' + (prev2 ? 'oldingisiga nisbatan' : ''))
+          + kp(growLbl, avg == null ? '—' : (avg >= 0 ? '+' : '') + avg.toFixed(1) + '%', growNote, avg == null ? '' : avg >= 0 ? 'is-pos' : 'is-neg')
+          + kp(gg.sum, total, best ? 'Eng yaxshi ' + gg.one + ': ' + grLabel(best.d, g, true) : '');
+
+        document.getElementById('grChartTitle').textContent = GR_METRIC[m] + ' · ' + { month: 'oyma-oy', week: 'haftama-hafta', day: 'kunma-kun' }[g];
+        document.getElementById('grLegend').innerHTML = pj === 'jami'
+          ? GR_P.map(function(x) { return '<span><i style="background:' + x.c + '"></i>' + x.name + '</span>'; }).join('') + '<span class="gr-leg-cur"><i></i>To\'liq emas</span>'
+          : '<span><i style="background:' + color + '"></i>' + projName + '</span><span class="gr-leg-cur"><i></i>To\'liq emas</span>';
+
+        grChart(B, val, proj, color);
+        grTable(B, val, proj);
+      }
+
+      function grChart(B, val, proj, color) {
+        var el = document.getElementById('grChart');
+        var W = Math.max(320, el.clientWidth || 800), H = W < 600 ? 240 : 320;
+        var padL = W < 600 ? 44 : 60, padR = 12, padT = 18, padB = 30;
+        var cw = W - padL - padR, ch = H - padT - padB;
+        var pj = GR.proj, m = GR.metric, g = GR.gran;
+        var vals = B.map(val);
+        var max = Math.max.apply(null, vals.concat(proj || 0, 1));
+        // "Chiroyli" shkala
+        var mag = Math.pow(10, Math.floor(Math.log10(max))), nice = [1, 2, 2.5, 5, 10].map(function(x) { return x * mag; }).filter(function(x) { return x * 4 >= max; })[0] || max;
+        var top = Math.ceil(max / nice) * nice, ticks = Math.round(top / nice);
+        var n = B.length, slot = cw / n, bw = Math.max(2, Math.min(56, slot * (n > 40 ? 0.7 : 0.62)));
+        var y = function(v) { return padT + ch - (v / top) * ch; };
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" class="gr-svg">';
+        for (var i = 0; i <= ticks; i++) {
+          var tv = nice * i, ty = y(tv);
+          svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + ty + '" y2="' + ty + '" class="gr-grid' + (i === 0 ? ' is-base' : '') + '"/>';
+          svg += '<text x="' + (padL - 8) + '" y="' + (ty + 4) + '" class="gr-ytick">' + (m === 'n' ? fmtMoney(tv) : grShort(tv)) + '</text>';
+        }
+        var every = Math.ceil(n / (W < 600 ? 6 : 12));
+        B.forEach(function(b, i) {
+          var x = padL + slot * i + (slot - bw) / 2;
+          var isCur = i === n - 1;
+          svg += '<g class="gr-bar' + (isCur ? ' is-cur' : '') + '" data-i="' + i + '">';
+          svg += '<rect class="gr-hit" x="' + (padL + slot * i) + '" y="' + padT + '" width="' + slot + '" height="' + ch + '"/>';
+          if (isCur && proj != null && proj > vals[i]) {
+            svg += '<rect class="gr-proj" x="' + x + '" y="' + y(proj) + '" width="' + bw + '" height="' + (y(vals[i]) - y(proj)) + '" rx="3"/>';
+          }
+          if (pj === 'jami') {
+            var acc = 0;
+            GR_P.forEach(function(p, j) {
+              var v = Math.max(0, +(b[m] || {})[p.k] || 0);
+              if (!v) return;
+              var y1 = y(acc + v), h = y(acc) - y1;
+              svg += '<rect x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + Math.max(0.5, h) + '" fill="' + p.c + '"' + (j === GR_P.length - 1 || true ? '' : '') + '/>';
+              acc += v;
+            });
+          } else {
+            var v = Math.max(0, vals[i]);
+            svg += '<rect x="' + x + '" y="' + y(v) + '" width="' + bw + '" height="' + Math.max(0.5, y(0) - y(v)) + '" rx="3" fill="' + color + '"/>';
+          }
+          if (n <= (W < 600 ? 6 : 14) && vals[i] > 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (y(vals[i]) - 6) + '" class="gr-vlabel">' + (m === 'n' ? fmtMoney(vals[i]) : grShort(vals[i])) + '</text>';
+          svg += '</g>';
+          if (i % every === 0 || isCur) svg += '<text x="' + (padL + slot * i + slot / 2) + '" y="' + (H - 9) + '" class="gr-xtick' + (isCur ? ' is-cur' : '') + '">' + grLabel(b.d, g) + '</text>';
+        });
+        svg += '</svg>';
+        el.innerHTML = svg;
+
+        // Tooltip
+        var tip = document.getElementById('grTip');
+        el.querySelectorAll('.gr-bar').forEach(function(gEl) {
+          gEl.addEventListener('mouseenter', function(ev) {
+            var i = +gEl.dataset.i, b = B[i], pv = i > 0 ? val(B[i - 1]) : 0;
+            var isCurB = i === B.length - 1;
+            var pc = grPct(isCurB && proj != null ? proj : val(b), pv);
+            var rows = pj === 'jami' ? GR_P.map(function(p) { var v = +(b[m] || {})[p.k] || 0; return v ? '<div class="gr-tip-row"><i style="background:' + p.c + '"></i>' + p.name + '<b>' + fmtMoney(v) + '</b></div>' : ''; }).join('') : '';
+            tip.innerHTML = '<div class="gr-tip-head">' + grLabel(b.d, g, true) + (i === B.length - 1 ? ' <span>to\'liq emas</span>' : '') + '</div>' + rows
+              + '<div class="gr-tip-total">Jami<b>' + fmtMoney(val(b)) + ' ' + GR_UNIT[m] + '</b></div>'
+              + (isCurB && proj != null ? '<div class="gr-tip-total" style="border:none;margin:0;padding:2px 0;font-weight:500">Prognoz<b>' + fmtMoney(Math.round(proj)) + '</b></div>' : '')
+              + (i > 0 && !(isCurB && proj == null) ? '<div class="gr-tip-cmp"><i class="pf-d ' + pc.c + '">' + pc.t + '</i> ' + (isCurB ? 'prognoz, ' : '') + 'oldingi ' + GR_GRAN[g].one + 'ga nisbatan</div>' : '');
+            tip.hidden = false;
+            gEl.classList.add('is-hover');
+          });
+          gEl.addEventListener('mousemove', function(ev) {
+            var r = el.parentNode.getBoundingClientRect();
+            var x = ev.clientX - r.left + 14, yv = ev.clientY - r.top + 14;
+            if (x + tip.offsetWidth > r.width - 8) x = ev.clientX - r.left - tip.offsetWidth - 14;
+            tip.style.left = x + 'px'; tip.style.top = yv + 'px';
+          });
+          gEl.addEventListener('mouseleave', function() { tip.hidden = true; gEl.classList.remove('is-hover'); });
+          gEl.addEventListener('click', function(ev) { gEl.dispatchEvent(new MouseEvent('mouseenter')); gEl.dispatchEvent(new MouseEvent('mousemove', { clientX: ev.clientX, clientY: ev.clientY })); });
+        });
+      }
+
+      function grTable(B, val, proj) {
+        var pj = GR.proj, m = GR.metric, g = GR.gran;
+        var showP = pj === 'jami';
+        var head = '<thead><tr><th>' + { month: 'Oy', week: 'Hafta', day: 'Kun' }[g] + '</th><th class="num">' + GR_METRIC[m] + '</th><th class="num">O\'zgarish</th>'
+          + (showP ? GR_P.map(function(p) { return '<th class="num gr-th-p"><i style="background:' + p.c + '"></i>' + p.name + '</th>'; }).join('') : '') + '</tr></thead>';
+        var rows = B.map(function(b, i) {
+          var v = val(b), isCur = i === B.length - 1;
+          // Joriy (to'liq emas) davr: prognozni oldingi to'liq davr bilan solishtiramiz
+          var pc = i > 0 ? (isCur ? (proj != null ? grPct(proj, val(B[i - 1])) : null) : grPct(v, val(B[i - 1]))) : null;
+          return '<tr' + (isCur ? ' class="is-cur"' : '') + '><td>' + grLabel(b.d, g, true) + (isCur ? ' <span class="gr-cur-tag">hozircha</span>' : '') + '</td>'
+            + '<td class="num"><b>' + fmtMoney(v) + '</b></td>'
+            + '<td class="num">' + (pc ? (isCur ? '<span class="gr-cur-tag">prognoz</span> ' : '') + '<i class="pf-d ' + pc.c + '">' + pc.t + '</i>' : '—') + '</td>'
+            + (showP ? GR_P.map(function(p) { return '<td class="num muted">' + fmtMoney(+(b[m] || {})[p.k] || 0) + '</td>'; }).join('') : '') + '</tr>';
+        }).reverse().join('');
+        document.getElementById('grTable').innerHTML = head + '<tbody>' + rows + '</tbody>';
+      }
+
+      window.addEventListener('resize', function() { if (currentSection === 'growth' && GR.cache[GR.gran]) grRender(); });
+
+      // ───── Fon animatsiyasi (Sozlamalar) ─────
+      var PF_BG_OPTS = [
+        { k: 'glow', name: 'Nurlar', desc: 'Katta yumshoq nurlar' },
+        { k: 'dots', name: 'Mayda nurlar', desc: 'Kichik miltillovchi yog\'dular' },
+        { k: 'aurora', name: "Shimol yog'dusi", desc: "Sekin siljuvchi to'lqinlar" },
+        { k: 'spin', name: 'Aylanma', desc: 'Xira aylanuvchi nur' },
+        { k: 'pulse', name: 'Puls', desc: 'Tarqaluvchi halqalar' },
+        { k: 'off', name: "O'chiq", desc: 'Animatsiyasiz' },
+      ];
+      var pfBg = 'glow', pfHue = false;
+      try {
+        pfBg = localStorage.getItem('pf_bg') || 'glow';
+        pfHue = localStorage.getItem('pf_hue') === '1';
+      } catch (e) {}
+      if (!PF_BG_OPTS.some(function(o) { return o.k === pfBg; })) pfBg = 'glow';
+
+      // Mayda nurlar uchun nuqtalar: joylashuvi har karta uchun barqaror (seed)
+      function pfBgHTML(seed, kind, hue, count) {
+        kind = kind || pfBg; hue = hue == null ? pfHue : hue;
+        // mulberry32: har seed uchun mustaqil, barqaror tasodifiy ketma-ketlik
+        var dots = '', r = (Math.imul(seed + 1, 2654435761) ^ 0x9e3779b9) >>> 0;
+        var rnd = function() {
+          r = (r + 0x6D2B79F5) >>> 0;
+          var t = Math.imul(r ^ (r >>> 15), 1 | r);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        for (var i = 0; i < (count || 12); i++) {
+          dots += '<b style="--x:' + (rnd() * 96).toFixed(1) + '%;--y:' + (15 + rnd() * 80).toFixed(1) + '%;--s:' + (6 + rnd() * 10).toFixed(1) + 'px;--dur:' + (6 + rnd() * 7).toFixed(1) + 's;--del:-' + (rnd() * 10).toFixed(1) + 's;--dx:' + (rnd() * 24 - 12).toFixed(0) + 'px"></b>';
+        }
+        // Har karta o'z yo'li, tezligi, joyi va yo'nalishi bilan harakatlanadi
+        var paths = ['pfDriftA', 'pfDriftB', 'pfDriftC', 'pfDriftD'];
+        var st = '--a1:' + paths[Math.floor(rnd() * 4)] + ';--a2:' + paths[Math.floor(rnd() * 4)]
+          + ';--t1:' + (18 + rnd() * 16).toFixed(1) + 's;--t2:' + (22 + rnd() * 18).toFixed(1) + 's;--t3:' + (24 + rnd() * 20).toFixed(1) + 's'
+          + ';--b1:' + (6 + rnd() * 7).toFixed(1) + 's;--b2:' + (8 + rnd() * 8).toFixed(1) + 's'
+          + ';--d1:-' + (rnd() * 30).toFixed(1) + 's;--d2:-' + (rnd() * 30).toFixed(1) + 's;--d3:-' + (rnd() * 30).toFixed(1) + 's'
+          + ';--px:' + (rnd() * 40 - 20).toFixed(0) + '%;--py:' + (rnd() * 30 - 15).toFixed(0) + '%'
+          + ';--dir:' + (rnd() > 0.5 ? 'normal' : 'reverse') + ';--hd:-' + (rnd() * 40).toFixed(1) + 's'
+          + ';--pt:' + (7 + rnd() * 6).toFixed(1) + 's;--sp:' + (22 + rnd() * 20).toFixed(1) + 's';
+        return '<div class="pf-bg v-' + kind + (hue ? ' is-hue' : '') + '" style="' + st + '" aria-hidden="true"><i></i><i></i><i></i>' + dots + '</div>';
+      }
+      function pfBgApply() {
+        document.querySelectorAll('.profit-cards .pf-bg').forEach(function(el) {
+          el.className = 'pf-bg v-' + pfBg + (pfHue ? ' is-hue' : '');
+        });
+        bgsRender();
+      }
+      function pfBgSet(k) { pfBg = k; try { localStorage.setItem('pf_bg', k); } catch (e) {} pfBgApply(); }
+      function pfHueSet(on) { pfHue = !!on; try { localStorage.setItem('pf_hue', on ? '1' : '0'); } catch (e) {} pfBgApply(); }
+      function bgsRender() {
+        var g = document.getElementById('bgsGrid');
+        if (!g) return;
+        g.innerHTML = PF_BG_OPTS.map(function(o, i) {
+          return '<button type="button" class="bgs-opt' + (o.k === pfBg ? ' active' : '') + '" onclick="pfBgSet(\'' + o.k + '\')">'
+            + '<div class="bgs-prev">' + pfBgHTML(i + 3, o.k, pfHue) + '<span class="bgs-off">Animatsiya yo\'q</span></div>'
+            + '<span class="bgs-name">' + o.name + '</span><span class="bgs-desc">' + o.desc + '</span></button>';
+        }).join('');
+        var h = document.getElementById('bgsHue');
+        if (h) h.checked = pfHue;
+      }
+
+      // ───── Arxiv bo'limlari (Sozlamalar ichida) ─────
+      var ARCH = [
+        { k: 'overview', name: 'Umumiy', desc: 'Sayt tashriflari soni', open: function() { showSection('overview'); } },
+        { k: 'ai', name: 'AI trafik', desc: 'AI botlar kirgan sahifalar', open: function() { showSection('ai'); } },
+        { k: 'trafik', name: 'Trafik', desc: 'Botlar, real userlar, sahifalar', open: function() { showSection('bots'); } },
+        { k: 'analytics', name: 'Eski analitika', desc: 'Avvalgi sotuv va tashrif grafiklari', open: function() { showSection('analytics', 'all'); } },
+      ];
+      function archPinned() {
+        try { return JSON.parse(localStorage.getItem('sb_pinned') || '[]'); } catch (e) { return []; }
+      }
+      function archApply() {
+        var pinned = archPinned();
+        document.querySelectorAll('.sb-arch').forEach(function(el) { el.classList.toggle('is-pinned', pinned.indexOf(el.dataset.arch) !== -1); });
+        var lbl = document.getElementById('sbArchLabel');
+        if (lbl) lbl.hidden = !pinned.length;
+        var list = document.getElementById('archList');
+        if (list) list.innerHTML = ARCH.map(function(a) {
+          var on = pinned.indexOf(a.k) !== -1;
+          return '<div class="arch-row">'
+            + '<div class="arch-info"><b>' + a.name + '</b><span>' + a.desc + '</span></div>'
+            + '<label class="arch-pin" title="Sidebar\'da ko\'rsatish"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="archToggle(\'' + a.k + '\', this.checked)"><span class="arch-sw"></span><em>Menyuda</em></label>'
+            + '<button type="button" class="arch-open" onclick="archOpen(\'' + a.k + '\')">Ochish</button>'
+            + '</div>';
+        }).join('');
+      }
+      function archToggle(k, on) {
+        var p = archPinned().filter(function(x) { return x !== k; });
+        if (on) p.push(k);
+        try { localStorage.setItem('sb_pinned', JSON.stringify(p)); } catch (e) {}
+        archApply();
+      }
+      function archOpen(k) {
+        var a = ARCH.filter(function(x) { return x.k === k; })[0];
+        if (a) a.open();
+      }
+
       // Sidebar: kutilayotgan sharhlar soni (har 5 daqiqada tekshiriladi)
       function sbRvBadge(n) {
         var b = document.getElementById('sbRvBadge');
@@ -3093,6 +3766,14 @@ if (authenticated && !dbReady) {
         });
       }
 
+      var RV_SVG = function(d) { return '<i class="rv-stat-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg></i>'; };
+      var RV_ICO = {
+        'is-pend': RV_SVG('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>'),
+        'is-ok': RV_SVG('<polyline points="20 6 9 17 4 12"/>'),
+        'is-no': RV_SVG('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+        'is-avg': RV_SVG('<polygon points="12 3 14.8 8.8 21 9.7 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.7 9.2 8.8 12 3"/>'),
+      };
+
       function rvRender() {
         var by = { pending: 0, approved: 0, rejected: 0 }, sum = 0;
         rvAllList.forEach(function(r) { by[r.status] = (by[r.status] || 0) + 1; if (r.status === 'approved') sum += +r.rating || 0; });
@@ -3100,8 +3781,8 @@ if (authenticated && !dbReady) {
         var st = document.getElementById('rvStats');
         if (st) st.innerHTML = [
           ['Kutilayotgan', by.pending, 'is-pend'], ['Tasdiqlangan', by.approved, 'is-ok'], ['Rad etilgan', by.rejected, 'is-no'],
-        ].map(function(x) { return '<div class="rv-stat ' + x[2] + '"><span>' + x[0] + '</span><b>' + fmtMoney(x[1]) + '</b></div>'; }).join('')
-          + '<div class="rv-stat is-avg"><span>O\'rtacha baho</span><b>' + avg.toFixed(2) + ' <i>★</i></b></div>';
+        ].map(function(x) { return '<div class="rv-stat ' + x[2] + '"><div class="rv-stat-top"><span>' + x[0] + '</span>' + RV_ICO[x[2]] + '</div><b>' + fmtMoney(x[1]) + '</b></div>'; }).join('')
+          + '<div class="rv-stat is-avg"><div class="rv-stat-top"><span>O\'rtacha baho</span>' + RV_ICO['is-avg'] + '</div><b>' + avg.toFixed(2) + ' <i>★</i></b></div>';
         document.querySelectorAll('#rvTabs button').forEach(function(b) { b.querySelector('b').textContent = by[b.dataset.tab] || 0; });
         sbRvBadge(by.pending);
 
@@ -3431,6 +4112,8 @@ if (authenticated && !dbReady) {
 
         closeSidebar();
         tbUpdateTitle(name);
+        document.body.dataset.section = name;
+        if (name === 'growth' && typeof grLoad === 'function') grLoad();
 
         // Fetch source-specific data for sales/profit/buyers/analytics sections
         if (['sales', 'profit', 'buyers', 'analytics'].includes(name) && source) {
@@ -4739,9 +5422,9 @@ if (authenticated && !dbReady) {
 
         var html = `
           <div class="pf-hero${reveal ? ' pf-in' : ''}" style="--acc:${accent}">
-            <div class="pf-hero-glow" aria-hidden="true"></div>
+            ${pfBgHTML(7, null, null, 34)}
             <div class="pf-hero-head">
-              <span class="pf-hero-label"><span class="pf-hero-dot"></span>${esc(heroLabel)}</span>
+              <span class="pf-hero-label"><span class="pf-hero-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>${esc(heroLabel)}</span>
               <span class="pf-hero-period">${esc(pfPeriodLabel())}</span>
             </div>
             <div class="pf-hero-row">
@@ -4779,8 +5462,9 @@ if (authenticated && !dbReady) {
             var w = shareOf(p.v);
             return `
             <div class="pf-proj${reveal ? ' pf-in' : ''}" style="--c:${PF_PROJECTS[p.k].c};--d:${0.25 + i * 0.07}s" title="${esc(p.sub)}">
+              ${pfBgHTML(i)}
               <div class="pf-proj-head">
-                <span class="pf-proj-name"><span class="pf-proj-dot"></span>${p.name}</span>
+                <span class="pf-proj-name"><span class="pf-proj-ico">${{ sj: 'SJ', uz: 'UZ', ps: 'PS', p24: '24', ud: 'UD' }[p.k]}</span>${p.name}</span>
                 <span class="pf-proj-share">${w.toFixed(w > 0 && w < 10 ? 1 : 0)}%</span>
               </div>
               <div class="pf-proj-val">${pfNum('p_' + p.k, p.v, reveal, 300 + i * 90)}<small>so'm</small></div>
@@ -6154,6 +6838,8 @@ if (authenticated && !dbReady) {
       showSection('profit');
       fetchStats();
       fetchMqsYesterday();
+      archApply();
+      bgsRender();
       setTimeout(sbRvCheck, 1500);
       setInterval(sbRvCheck, 5 * 60 * 1000);
       setInterval(fetchStats, 30000);

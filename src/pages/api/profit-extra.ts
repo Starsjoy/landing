@@ -53,14 +53,15 @@ export const GET: APIRoute = async ({ request, cookies }) => {
   ]);
 
   const zero = { sj: 0, uz: 0, ps: 0, p24: 0, ud: 0, jami: 0 };
-  const prev = prevRows[0] ? { ...prevRows[0], d: undefined } : zero;
+  const pick = (x: any) => ({ sj: x.sj, uz: x.uz, ps: x.ps, p24: x.p24, ud: x.ud, jami: x.jami, d: x.d });
+  const prev = prevRows[0] ? pick(prevRows[0]) : zero;
   // 7 kun to'liq bo'lsin (sotuv bo'lmagan kun ham 0 bilan)
   const byD = new Map(seriesRows.map((r) => [r.d, r]));
   const series = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(todayStart - i * DAY + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
     const r = byD.get(d);
-    series.push(r ? r : { d, ...zero });
+    series.push(r ? pick(r) : { d, ...zero });
   }
   return json({ ok: true, prev, prevLabel, series });
 };

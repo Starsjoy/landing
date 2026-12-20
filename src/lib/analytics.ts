@@ -1800,16 +1800,31 @@ const PF_TYPES = [
   'stars', 'gift', 'premium', 'donat',
   'premium_send', 'premium_send_stars',
   'uzgets_stars', 'uzgets_premium', 'uzgets_donat',
-  'premium24_stars', 'premium24_premium',
+  'premium24_stars', 'premium24_premium', 'premium24_gift',
   'udonat_donat', 'udonat_stars', 'udonat_premium',
 ];
+// Daromad va buyurtma soni uchun turlarning loyihaga tegishliligi (premium24_gift foydaga kirmaydi, daromadga kiradi)
+const PF_PROJECT_OF: Record<string, 'sj' | 'uz' | 'ps' | 'p24' | 'ud'> = {
+  stars: 'sj', gift: 'sj', premium: 'sj', donat: 'sj',
+  premium_send: 'ps', premium_send_stars: 'ps',
+  uzgets_stars: 'uz', uzgets_premium: 'uz', uzgets_donat: 'uz',
+  premium24_stars: 'p24', premium24_premium: 'p24', premium24_gift: 'p24',
+  udonat_donat: 'ud', udonat_stars: 'ud', udonat_premium: 'ud',
+};
 export interface ProjectProfit { sj: number; uz: number; ps: number; p24: number; ud: number; jami: number; }
+export type ProfitGran = false | true | 'day' | 'week' | 'month';
 
-export async function getProjectProfit(sinceISO: string, untilISO: string, byDay = false): Promise<Array<ProjectProfit & { d: string }>> {
+export async function getProjectProfit(sinceISO: string, untilISO: string, gran: ProfitGran = false): Promise<Array<ProjectProfit & { d: string; r: ProjectProfit; n: ProjectProfit }>> {
   const sql = getSQL();
+  const g = gran === true ? 'day' : gran;
+  const bucket = g === 'month' ? sql`TO_CHAR(DATE_TRUNC('month', timestamp AT TIME ZONE 'Asia/Tashkent'), 'YYYY-MM-DD')`
+    : g === 'week' ? sql`TO_CHAR(DATE_TRUNC('week', timestamp AT TIME ZONE 'Asia/Tashkent'), 'YYYY-MM-DD')`
+    : g === 'day' ? sql`DATE(timestamp AT TIME ZONE 'Asia/Tashkent')::text`
+    : sql`''`;
   const rows = await sql`
-    SELECT ${byDay ? sql`DATE(timestamp AT TIME ZONE 'Asia/Tashkent')::text` : sql`''`} AS d,
+    SELECT ${bucket} AS d,
       type,
+      COUNT(*)::int AS cnt,
       COALESCE(SUM(price), 0)::float8 AS rev,
       COALESCE(SUM(NULLIF(REGEXP_REPLACE(SPLIT_PART(amount, ' ', 1), '[^0-9]', '', 'g'), '')::INTEGER), 0)::float8 AS amt,
       COUNT(*) FILTER (WHERE amount = '3 oy')::int AS m3,
@@ -1825,10 +1840,18 @@ export async function getProjectProfit(sinceISO: string, untilISO: string, byDay
     if (!byD.has(r.d)) byD.set(r.d, {});
     byD.get(r.d)![r.type] = r;
   }
-  const z = { rev: 0, amt: 0, m3: 0, m6: 0, m12: 0, prof: 0 };
-  const out: Array<ProjectProfit & { d: string }> = [];
+  const z = { rev: 0, amt: 0, m3: 0, m6: 0, m12: 0, prof: 0, cnt: 0 };
+  const out: Array<ProjectProfit & { d: string; r: ProjectProfit; n: ProjectProfit }> = [];
   for (const [d, t] of byD) {
     const g = (k: string) => t[k] || z;
+    const r = { sj: 0, uz: 0, ps: 0, p24: 0, ud: 0, jami: 0 };
+    const n = { sj: 0, uz: 0, ps: 0, p24: 0, ud: 0, jami: 0 };
+    for (const [type, row] of Object.entries(t)) {
+      const pj = PF_PROJECT_OF[type];
+      if (!pj) continue;
+      r[pj] += Math.round(+row.rev); n[pj] += +row.cnt;
+      r.jami += Math.round(+row.rev); n.jami += +row.cnt;
+    }
     const sj = Math.round(g('stars').rev * 0.12) + Math.round(g('gift').rev * 0.12)
       + Math.round(g('premium').rev * 0.10) + Math.round(g('donat').rev * 0.12);
     const ps = Math.round(g('premium_send').rev * 0.10) + Math.round(g('premium_send_stars').rev / 6);
@@ -1841,9 +1864,17 @@ export async function getProjectProfit(sinceISO: string, untilISO: string, byDay
       + pp.m3 * P24_PREMIUM_PROFIT[3] + pp.m6 * P24_PREMIUM_PROFIT[6] + pp.m12 * P24_PREMIUM_PROFIT[12];
     const ud = g('udonat_donat').prof + Math.round(g('udonat_stars').rev * UD_STARS_RATE)
       + Math.round(g('udonat_premium').rev * UD_PREMIUM_RATE);
-    out.push({ d, sj, uz, ps, p24, ud, jami: sj + uz + ps + p24 + ud });
+    out.push({ d, sj, uz, ps, p24, ud, jami: sj + uz + ps + p24 + ud, r, n });
   }
+  out.sort((a, b) => a.d.localeCompare(b.d));
   return out;
+}
+
+// Loyiha boshlangan sana (birinchi buyurtma, Toshkent vaqti)
+export async function getFirstOrderDate(): Promise<string | null> {
+  const sql = getSQL();
+  const [row] = await sql`SELECT TO_CHAR(MIN(timestamp) AT TIME ZONE 'Asia/Tashkent', 'YYYY-MM-DD') AS d FROM orders WHERE type = ANY(${PF_TYPES})`;
+  return row?.d || null;
 }
 
 // Buyer insights: new vs returning customers
