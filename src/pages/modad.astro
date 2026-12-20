@@ -375,6 +375,7 @@ if (authenticated && !dbReady) {
           <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="15" y2="17"/></svg>
           </button>
+          <div class="tb-title" id="tbTitle">Foyda</div>
 
           <div class="tb-filters" id="filters">
             <button data-period="daybefore" id="dayBeforeBtn" onclick="setDaysAgo(2, 'daybefore')">Oldingi kun</button>
@@ -391,14 +392,14 @@ if (authenticated && !dbReady) {
           </div>
 
           <div class="tb-right">
-            <button class="tb-btn" onclick="exportCSV()" title="CSV yuklab olish">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Export</span>
-            </button>
             <div class="tb-live" id="refreshDot" title="Har 30s yangilanadi">
               <span class="live-dot"></span>
               <span class="live-text">Live</span>
             </div>
+            <button class="tb-btn" onclick="exportCSV()" title="CSV yuklab olish">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export</span>
+            </button>
           </div>
         </header>
 
@@ -1003,35 +1004,48 @@ if (authenticated && !dbReady) {
 
     /* ───── TOPBAR ───── */
     .topbar {
-      display: flex; align-items: center; gap: 16px; padding: 18px 28px;
-      border-bottom: 1px solid var(--border); background: rgba(6,6,14,0.85);
-      backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; gap: 10px; padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-0) 82%, transparent);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      position: sticky; top: 0; z-index: 50;
     }
     .menu-btn {
-      display: none; background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 8px 10px; color: var(--text-1); cursor: pointer;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 40px; height: 40px; padding: 0;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text-1); cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
-    .tb-filters { display: flex; gap: 2px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; }
-    .tb-filters button {
-      padding: 7px 18px; border: none; border-radius: 6px; background: transparent;
-      color: var(--text-3); font-size: 0.8rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s;
-    }
-    .tb-filters button.active { background: var(--accent); color: var(--bg-0); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    .tb-filters button:hover:not(.active) { color: var(--text-1); }
+    .menu-btn:hover { border-color: var(--border-light); background: var(--bg-3); }
+    .tb-title { display: none; }
 
-    /* ── Month filters ── */
-    .tb-months {
-      display: flex; gap: 2px; background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 3px; position: relative;
+    /* Davr va oy segmentlari — bir xil balandlik, bir xil uslub */
+    .tb-filters, .tb-months {
+      display: flex; align-items: center; gap: 2px; height: 40px; padding: 4px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 11px;
+      min-width: 0;
     }
+    .tb-filters { flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+    .tb-filters::-webkit-scrollbar { display: none; }
+    .tb-months { position: relative; flex-shrink: 0; }
     .tb-months:empty { display: none; }
-    .tb-months button {
-      padding: 7px 14px; border: none; border-radius: 6px; background: transparent;
-      color: var(--text-3); font-size: 0.78rem; font-weight: 600; font-family: inherit;
-      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    .tb-filters button, .tb-months > button, .tb-months .tb-pick {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 30px; padding: 0 14px; flex-shrink: 0; white-space: nowrap;
+      border: none; border-radius: 8px; background: transparent;
+      color: var(--text-3); font-size: 0.79rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .tb-months button.active { background: var(--accent); color: var(--bg-0); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    .tb-months button:hover:not(.active) { color: var(--text-1); }
+    .tb-filters button:hover:not(.active), .tb-months > button:hover:not(.active), .tb-months .tb-pick:hover:not(.active) {
+      color: var(--text-0); background: color-mix(in srgb, var(--text-0) 5%, transparent);
+    }
+    .tb-filters button.active, .tb-months > button.active, .tb-months .tb-pick.active {
+      background: var(--accent); color: var(--bg-0);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .tb-filters button#dayBeforeBtn { font-variant-numeric: tabular-nums; }
+    .tb-months .month-picker-wrap { display: flex; align-items: center; padding-left: 4px; margin-left: 2px; border-left: 1px solid var(--border); }
+    .tb-months .tb-pick svg { opacity: 0.75; flex-shrink: 0; }
     .month-picker-wrap { position: relative; }
     .month-picker-dropdown {
       display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
@@ -1058,17 +1072,33 @@ if (authenticated && !dbReady) {
     .mp-grid button.active { background: var(--accent); color: var(--bg-0); }
     .mp-grid button.disabled { color: var(--text-4); pointer-events: none; }
 
-    .tb-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+    .tb-right { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
     .tb-btn {
-      display: flex; align-items: center; gap: 7px; padding: 8px 16px; border: 1px solid var(--border);
-      border-radius: var(--radius-sm); background: var(--bg-2); color: var(--text-2); font-size: 0.8rem;
-      font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px;
+      border: 1px solid var(--border); border-radius: 11px; background: var(--bg-2);
+      color: var(--text-2); font-size: 0.79rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
-    .tb-btn:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-bg); }
+    .tb-btn:hover { border-color: var(--border-light); color: var(--text-0); background: var(--bg-3); }
 
-    .tb-live { display: flex; align-items: center; gap: 6px; }
+    .tb-live {
+      display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 13px;
+      border: 1px solid color-mix(in srgb, var(--green) 25%, var(--border)); border-radius: 11px;
+      background: color-mix(in srgb, var(--green) 7%, transparent);
+    }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(16,185,129,0.5); animation: pulse 2s ease-in-out infinite; }
-    .live-text { font-size: 0.72rem; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 0.5px; }
+    .live-text { font-size: 0.7rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.8px; }
+    @media (max-width: 1320px) and (min-width: 641px) {
+      .tb-btn span { display: none; }
+      .tb-btn { width: 40px; padding: 0; justify-content: center; }
+      .tb-filters button, .tb-months > button, .tb-months .tb-pick { padding: 0 11px; }
+    }
+    @media (max-width: 1100px) and (min-width: 641px) {
+      .topbar { flex-wrap: wrap; }
+      .tb-months { order: 5; flex: 1 1 100%; }
+      .tb-months > button, .tb-months .month-picker-wrap { flex: 1 1 0; }
+      .tb-months .tb-pick { width: 100%; }
+    }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     /* ───── CONTENT ───── */
@@ -1553,6 +1583,156 @@ if (authenticated && !dbReady) {
     }
     .pb-group-sum.is-uz { color: #22d3ee; }
     .pb-row.is-uz .pb-profit { color: #22d3ee; }
+
+    /* ───── FOYDA: hero + loyiha kartalari + loader ───── */
+    .profit-cards.pf-all { display: block; }
+    .pf-num { font-variant-numeric: tabular-nums; }
+
+    .pf-hero {
+      --acc: #10b981;
+      position: relative; overflow: hidden; isolation: isolate;
+      padding: 30px 32px 26px; margin-bottom: 16px;
+      border-radius: 20px; border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--border));
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, transparent), transparent 70%),
+        var(--bg-2);
+    }
+    .pf-hero-glow {
+      position: absolute; z-index: -1; inset: -40% -10% auto auto; width: 70%; aspect-ratio: 1;
+      background: radial-gradient(circle, color-mix(in srgb, var(--acc) 24%, transparent), transparent 62%);
+      filter: blur(10px); pointer-events: none;
+      animation: pfGlow 7s ease-in-out infinite alternate;
+    }
+    .pf-hero::after {
+      content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+      background-image: radial-gradient(color-mix(in srgb, var(--text-0) 7%, transparent) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+    }
+    .pf-hero-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .pf-hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.74rem; font-weight: 700; color: var(--text-2);
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .pf-hero-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--acc);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent);
+    }
+    .pf-hero-period {
+      font-size: 0.74rem; font-weight: 600; color: var(--text-1);
+      padding: 5px 12px; border-radius: 100px;
+      background: color-mix(in srgb, var(--text-0) 6%, transparent); border: 1px solid var(--border);
+    }
+    .pf-hero-value {
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      font-size: clamp(2.8rem, 6.2vw, 4.8rem); font-weight: 900; line-height: 1;
+      letter-spacing: -0.045em; color: var(--text-0);
+    }
+    .pf-hero-value .pf-num {
+      background: linear-gradient(180deg, var(--text-0) 30%, color-mix(in srgb, var(--acc) 70%, var(--text-0)));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      /* manfiy letter-spacing oxirgi raqamni kesmasligi uchun */
+      display: inline-block; padding: 0.04em 0.12em 0.06em 0; margin-right: -0.12em;
+    }
+    .pf-hero-cur { font-size: 0.3em; font-weight: 700; letter-spacing: 0; color: var(--acc); }
+    .pf-hero-sub { margin-top: 10px; font-size: 0.8rem; color: var(--text-3); font-weight: 500; }
+    .pf-hero.pf-done .pf-hero-value .pf-num { animation: pfPop 0.6s cubic-bezier(.34,1.56,.64,1); }
+
+    .pf-share {
+      display: flex; gap: 3px; height: 8px; margin-top: 22px; border-radius: 100px; overflow: hidden;
+      background: color-mix(in srgb, var(--text-0) 5%, transparent);
+    }
+    .pf-share span {
+      flex: 0 0 var(--w); background: var(--c); border-radius: 100px;
+      transform-origin: left; animation: pfGrow 0.9s cubic-bezier(.22,1,.36,1) var(--d) both;
+    }
+
+    .pf-meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .pf-meta-item { display: flex; flex-direction: column; gap: 6px; padding: 0 20px; border-left: 1px solid var(--border); }
+    .pf-meta-item:first-child { padding-left: 0; border-left: none; }
+    .pf-meta-label { font-size: 0.68rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; }
+    .pf-meta-val { font-size: 1.35rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.02em; line-height: 1.1; }
+    .pf-meta-val small { font-size: 0.62em; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+    .pf-meta-bonus .pf-meta-val { color: #fca5a5; }
+    .pf-meta-note { font-size: 0.72rem; color: var(--text-4); font-weight: 500; }
+
+    .pf-projects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .pf-proj {
+      position: relative; overflow: hidden;
+      padding: 16px 16px 14px; border-radius: 14px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pf-proj::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+      background: linear-gradient(90deg, var(--c), transparent);
+    }
+    .pf-proj:hover { border-color: color-mix(in srgb, var(--c) 40%, var(--border)); transform: translateY(-2px); }
+    .pf-proj-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .pf-proj-name { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700; color: var(--text-1); white-space: nowrap; }
+    .pf-proj-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+    .pf-proj-share { font-size: 0.7rem; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+    .pf-proj-val { display: flex; align-items: baseline; gap: 5px; font-size: 1.45rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; line-height: 1; }
+    .pf-proj-val small { font-size: 0.5em; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+    .pf-proj-bar { height: 3px; margin: 12px 0 10px; border-radius: 100px; background: color-mix(in srgb, var(--text-0) 6%, transparent); overflow: hidden; }
+    .pf-proj-bar span {
+      display: block; height: 100%; width: var(--w); background: var(--c); border-radius: inherit;
+      transform-origin: left; animation: pfGrow 1s cubic-bezier(.22,1,.36,1) calc(var(--d, 0s) + 0.3s) both;
+    }
+    .pf-proj-sub { font-size: 0.68rem; color: var(--text-4); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .pf-hero.pf-in { animation: pfRise 0.7s cubic-bezier(.22,1,.36,1) both; }
+    .pf-proj.pf-in { animation: pfRise 0.6s cubic-bezier(.22,1,.36,1) var(--d) both; }
+    .profit-breakdown.pf-in { animation: pfRise 0.6s cubic-bezier(.22,1,.36,1) 0.6s both; }
+
+    /* Loader — sahifa shaklini takrorlovchi sokin skeleton */
+    .pf-loader {
+      position: relative; overflow: hidden;
+      padding: 30px 32px 22px; margin-bottom: 16px;
+      border-radius: 20px; border: 1px solid var(--border); background: var(--bg-2);
+    }
+    .pf-ld-bar { position: absolute; inset: 0 0 auto 0; height: 2px; background: color-mix(in srgb, var(--text-0) 5%, transparent); }
+    .pf-ld-bar span {
+      position: relative; display: block; height: 100%; width: 12%; overflow: hidden;
+      background: var(--green); transition: width 0.6s cubic-bezier(.22,1,.36,1);
+    }
+    .pf-ld-bar span::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+      background-size: 200% 100%; animation: pfSheen 1.2s linear infinite;
+    }
+    .sk {
+      display: block; height: 10px; border-radius: 6px;
+      background: linear-gradient(100deg, var(--bg-3) 30%, color-mix(in srgb, var(--text-0) 8%, var(--bg-3)) 50%, var(--bg-3) 70%);
+      background-size: 300% 100%; animation: pfSkel 1.5s ease-in-out infinite;
+    }
+    .sk-pill { height: 24px; border-radius: 100px; }
+    .sk-num { width: min(360px, 70%); height: clamp(44px, 6vw, 70px); border-radius: 12px; margin-top: 18px; }
+    .sk-line { width: 100%; height: 8px; border-radius: 100px; margin-top: 24px; }
+    .pf-ld-head { display: flex; align-items: center; justify-content: space-between; }
+    .pf-ld-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .pf-skel { padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2); }
+
+    @keyframes pfSheen { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+    @keyframes pfSkel { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+    @keyframes pfChip { 0% { transform: scale(0.9); } 100% { transform: scale(1); } }
+    @keyframes pfPop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @keyframes pfRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes pfGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes pfGlow { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6%, 8%) scale(1.12); } }
+
+    @media (max-width: 1200px) {
+      .pf-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pf-hero, .pf-proj, .pf-share span, .pf-proj-bar span, .pf-hero-glow, .pf-ld-bar span::after, .sk,
+      .pf-hero-value .pf-num, .profit-breakdown.pf-in { animation: none !important; }
+    }
 
     /* ───── YORDAMCHI ADMIN (faqat Uzgets) ───── */
     .uz-wrap { min-height: 100vh; background: var(--bg-0); }
@@ -2226,26 +2406,38 @@ if (authenticated && !dbReady) {
     @media (max-width: 640px) {
       .content { padding: 14px; }
 
-      /* ── Topbar ── */
+      /* ── Topbar: 1) menyu + sarlavha + live  2) davrlar  3) oylar ── */
       .topbar {
-        padding: 12px 14px; gap: 8px;
-        flex-wrap: wrap;
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+        gap: 10px 10px; padding: 12px 14px 12px;
+        position: relative;
       }
-      .menu-btn { padding: 10px 12px; }
-
-      /* Filter buttons — horizontal scroll */
-      .tb-filters {
-        order: 3; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; gap: 1px; padding: 3px;
+      .menu-btn { grid-column: 1; grid-row: 1; }
+      .tb-title {
+        display: flex; flex-direction: column; justify-content: center; min-width: 0;
+        grid-column: 2; grid-row: 1;
+        font-size: 1.02rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.02em; line-height: 1.15;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      .tb-filters::-webkit-scrollbar { display: none; }
-      .tb-filters button {
-        padding: 8px 16px; font-size: 0.78rem; flex-shrink: 0; white-space: nowrap;
-      }
-      .tb-right { gap: 10px; }
+      .tb-title span { font-size: 0.72rem; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+      .tb-right { grid-column: 3; grid-row: 1; gap: 6px; }
       .tb-btn { display: none; }
-      .live-text { display: none; }
-      .tb-months { margin-left: auto; }
+      .tb-live { height: 32px; padding: 0 11px; border-radius: 100px; }
+
+      .tb-filters, .tb-months { grid-column: 1 / -1; height: 42px; border-radius: 12px; }
+      .tb-filters {
+        grid-row: 2; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+      }
+      .tb-filters button { height: 32px; padding: 0 15px; font-size: 0.8rem; scroll-snap-align: center; }
+      .tb-filters button:last-child { margin-right: 14px; }
+      .tb-months { grid-row: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tb-months > button, .tb-months .tb-pick { height: 32px; padding: 0 6px; font-size: 0.78rem; width: 100%; }
+      .tb-months .tb-pick.active svg { display: none; }
+      .tb-months .month-picker-wrap { padding-left: 3px; margin-left: 0; }
+      .tb-months .tb-pick span { overflow: hidden; text-overflow: ellipsis; }
+      .month-picker-dropdown { right: 0; min-width: 220px; }
 
       /* ── Stat cards — 2 col grid, 3rd full width ── */
       .stat-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
@@ -2326,6 +2518,22 @@ if (authenticated && !dbReady) {
       .profit-cards, .profit-cards.pc-grid-all { grid-template-columns: 1fr; gap: 10px; }
       .pc-grid-all .profit-bonus { grid-column: auto; }
       .pc-value { font-size: 2rem; }
+      .pf-hero { padding: 22px 18px 18px; border-radius: 16px; }
+      .pf-hero-value { font-size: clamp(2.3rem, 11vw, 3rem); }
+      .pf-meta { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+      .pf-meta-item { padding: 0 12px; }
+      .pf-meta-item:nth-child(odd) { padding-left: 0; border-left: none; }
+      .pf-meta-bonus { grid-column: 1 / -1; padding: 14px 0 0 !important; border-left: none !important; border-top: 1px solid var(--border); }
+      .pf-meta-val { font-size: 1.15rem; }
+      .pf-projects { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .pf-proj { padding: 14px 13px 12px; }
+      .pf-proj:first-child { grid-column: 1 / -1; }
+      .pf-skel { height: 104px; }
+      .pf-skel:first-child { grid-column: 1 / -1; }
+      .pf-proj-val { font-size: 1.25rem; }
+      .pf-loader { padding: 22px 18px 16px; border-radius: 16px; }
+      .pf-ld-meta { grid-template-columns: 1fr 1fr; }
+      .pf-ld-meta > div:last-child { grid-column: 1 / -1; }
       .profit-breakdown { max-width: 100%; }
       .pb-name { width: 92px; }
 
@@ -2428,7 +2636,8 @@ if (authenticated && !dbReady) {
       .stat-cards { grid-template-columns: 1fr; gap: 8px; }
       .stat-cards .stat-card:last-child { grid-column: auto; }
       .stat-card .sc-value { font-size: 1.4rem; }
-      .tb-filters button { padding: 7px 12px; font-size: 0.72rem; }
+      .tb-filters button { padding: 0 12px; font-size: 0.76rem; }
+      .tb-months > button, .tb-months .tb-pick { font-size: 0.72rem; }
 
       /* Mobile quick stats — tighter on small screens */
       .mqs { gap: 8px; margin-bottom: 14px; }
@@ -2764,6 +2973,23 @@ if (authenticated && !dbReady) {
         return false;
       }
 
+      // Mobil topbar sarlavhasi: "Foyda · Umumiy" kabi
+      function tbUpdateTitle(name) {
+        var t = document.getElementById('tbTitle');
+        if (!t) return;
+        var main = '', sub = '';
+        var tog = document.querySelector('.sb-dropdown-toggle[data-section="' + name + '"] > span:not(.sb-icon)');
+        if (tog) {
+          main = tog.textContent.trim();
+          var act = document.querySelector('.sb-dropdown-menu a.active .dd-label');
+          sub = act ? act.textContent.trim() : '';
+        } else {
+          var a = document.querySelector('#sidebar-nav > a[data-section="' + name + '"] > span:not(.sb-icon)');
+          main = a ? a.textContent.trim() : '';
+        }
+        t.innerHTML = esc(main) + (sub ? '<span>' + esc(sub) + '</span>' : '');
+      }
+
       function showSection(name, source) {
         currentSection = name;
         if (source) currentSource = source;
@@ -2797,6 +3023,7 @@ if (authenticated && !dbReady) {
         });
 
         closeSidebar();
+        tbUpdateTitle(name);
 
         // Fetch source-specific data for sales/profit/buyers/analytics sections
         if (['sales', 'profit', 'buyers', 'analytics'].includes(name) && source) {
@@ -2842,6 +3069,7 @@ if (authenticated && !dbReady) {
         });
         // Deactivate month buttons
         document.querySelectorAll('.tb-months button').forEach(b => b.classList.remove('active'));
+        tbResetPick();
         chartPeriod = p;
         fetchStats();
         fetchAnalytics();
@@ -2884,6 +3112,7 @@ if (authenticated && !dbReady) {
           b.classList.toggle('active', b.dataset.period === key);
         });
         document.querySelectorAll('.tb-months button').forEach(b => b.classList.remove('active'));
+        tbResetPick();
 
         chartPeriod = key;
         fetchStats();
@@ -2896,6 +3125,11 @@ if (authenticated && !dbReady) {
       var monthNamesFull = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
       var pickerYear = new Date().getFullYear();
 
+      var TB_PICK_HTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Tanlash</span>';
+      function tbResetPick() {
+        var b = document.getElementById('tbPickBtn');
+        if (b) b.innerHTML = TB_PICK_HTML;
+      }
       function initMonthFilters() {
         var now = new Date();
         var el = document.getElementById('monthFilters');
@@ -2909,7 +3143,7 @@ if (authenticated && !dbReady) {
         }
         // Tanlash dropdown
         html += '<div class="month-picker-wrap">';
-        html += '<button onclick="toggleMonthPicker(event)">Tanlash ▾</button>';
+        html += '<button class="tb-pick" id="tbPickBtn" onclick="toggleMonthPicker(event)">' + TB_PICK_HTML + '</button>';
         html += '<div class="month-picker-dropdown" id="monthPicker">';
         html += '<div class="mp-year"><button onclick="changePickerYear(-1)">‹</button><span id="pickerYearLabel">' + pickerYear + '</span><button onclick="changePickerYear(1)">›</button></div>';
         html += '<div class="mp-grid" id="pickerGrid"></div>';
@@ -2953,9 +3187,16 @@ if (authenticated && !dbReady) {
         // Month buttons highlight
         document.querySelectorAll('.tb-months > button').forEach(b => b.classList.remove('active'));
         var label = monthNamesFull[month];
+        var found = false;
         document.querySelectorAll('.tb-months > button').forEach(b => {
-          if (b.textContent === label) b.classList.add('active');
+          if (b.textContent === label) { b.classList.add('active'); found = true; }
         });
+        // Oxirgi 3 oydan tashqari oy tanlansa — "Tanlash" tugmasi o'sha oyni ko'rsatadi
+        var pb = document.getElementById('tbPickBtn');
+        if (pb) {
+          pb.classList.toggle('active', !found);
+          pb.innerHTML = found ? TB_PICK_HTML : TB_PICK_HTML.replace('<span>Tanlash</span>', '<span>' + monthNames[month] + ' ' + year + '</span>');
+        }
 
         // Picker grid highlight
         renderPickerGrid();
@@ -2979,6 +3220,14 @@ if (authenticated && !dbReady) {
         fetchStats();
         fetchAnalytics();
       }
+
+      (function() {
+        var f = document.getElementById('filters');
+        if (f) f.addEventListener('click', function(e) {
+          var b = e.target.closest('button');
+          if (b && f.scrollWidth > f.clientWidth) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+        });
+      })();
 
       // Close picker when clicking outside
       document.addEventListener('click', function(e) {
@@ -3045,6 +3294,8 @@ if (authenticated && !dbReady) {
         var txt = document.querySelector('.live-text');
         if (dot) { dot.style.background = 'var(--orange)'; dot.style.boxShadow = '0 0 8px rgba(245,158,11,0.5)'; }
         if (txt) txt.style.color = 'var(--orange)';
+        var reqKey = pfKey();
+        if (reqKey !== pfShownKey) renderProfitLoading(false, false);
         try {
           var statsUrl = '/api/stats?period=' + currentPeriod + '&ap=' + chartPeriod + '&source=' + currentSource;
           if (salesFrom) statsUrl += '&salesFrom=' + salesFrom;
@@ -3052,6 +3303,7 @@ if (authenticated && !dbReady) {
           const res = await fetch(statsUrl);
           if (res.status === 401) { location.reload(); return; }
           statsData = await res.json();
+          pfKeyStats = reqKey;
           sourceData[currentSource] = { orders: statsData.orders, analytics: statsData.analytics, buyerInsights: statsData.buyerInsights };
           renderAll();
           if (currentSource === 'all') fetchUzgetsProfit();
@@ -3066,6 +3318,8 @@ if (authenticated && !dbReady) {
       }
 
       async function fetchSourceData(source) {
+        var reqKey = pfKey(source);
+        if (reqKey !== pfShownKey) renderProfitLoading(false, false);
         try {
           var params = 'period=' + currentPeriod + '&source=' + source + '&ap=' + chartPeriod;
           if (salesFrom) params += '&salesFrom=' + salesFrom;
@@ -3073,6 +3327,7 @@ if (authenticated && !dbReady) {
           var res = await fetch('/api/stats?' + params);
           if (res.status === 401) { location.reload(); return; }
           var data = await res.json();
+          pfKeyStats = reqKey;
           sourceData[source] = { orders: data.orders, analytics: data.analytics, buyerInsights: data.buyerInsights };
           statsData.orders = data.orders;
           statsData.analytics = data.analytics;
@@ -3679,6 +3934,7 @@ if (authenticated && !dbReady) {
       var uzgetsOv = null;
 
       async function fetchUzgetsProfit() {
+        var reqKey = pfKey('all');
         try {
           var params = 'period=' + currentPeriod + '&ap=' + chartPeriod + '&source=uzgets';
           if (salesFrom) params += '&salesFrom=' + salesFrom;
@@ -3687,6 +3943,7 @@ if (authenticated && !dbReady) {
           if (res.status === 401) { location.reload(); return; }
           var data = await res.json();
           uzgetsOv = (data.orders && data.orders.overview) || null;
+          pfKeyUz = reqKey;
           if (statsData && statsData.orders) renderProfit(statsData.orders);
         } catch (e) { console.error('Uzgets profit fetch error:', e); }
       }
@@ -3706,6 +3963,105 @@ if (authenticated && !dbReady) {
           revenue: o.totalRevenue || 0,
           orders: o.totalOrders || 0,
         };
+      }
+
+      // ───── FOYDA: loader + counter animatsiya ─────
+      var PF_PROJECTS = {
+        sj:  { name: 'Starsjoy',     c: '#10b981' },
+        uz:  { name: 'Uzgets',       c: '#22d3ee' },
+        ps:  { name: 'Premium Send', c: '#60a5fa' },
+        p24: { name: 'Premium24',    c: '#f59e0b' },
+        ud:  { name: 'UDONAT',       c: '#c084fc' },
+      };
+      function pfSrcKey(src) {
+        return { starsjoy: 'sj', uzgets: 'uz', premium_send: 'ps', premium24: 'p24', udonat: 'ud' }[src] || null;
+      }
+      // Qaysi davr/manba uchun ma'lumot kelganini kuzatamiz: loader faqat davr yoki manba
+      // o'zgarganda chiqadi, 30 soniyalik avto-yangilanishda raqamlar eski qiymatdan sanaladi.
+      var pfKeyStats = null, pfKeyUz = null, pfShownKey = null;
+      var pfRevealArmed = null, pfRevealReady = null;
+      var pfLast = {};
+      var pfReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var pfScrambleTimer = null;
+
+      function pfKey(src) {
+        return (src || currentSource) + '|' + currentPeriod + '|' + (salesFrom || '') + '|' + (salesTo || '');
+      }
+
+      function pfPeriodLabel() {
+        if (salesFrom) {
+          var f = function(d) { var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
+          return salesTo && salesTo !== salesFrom ? f(salesFrom) + ' → ' + f(salesTo) : f(salesFrom);
+        }
+        return (typeof periodLabels !== 'undefined' && periodLabels[currentPeriod]) || currentPeriod;
+      }
+
+      function pfNum(k, v, reveal, delay) {
+        v = Math.round(v || 0);
+        var from = reveal ? 0 : (pfLast[k] != null ? pfLast[k] : v);
+        return '<span class="pf-num" data-k="' + k + '" data-from="' + from + '" data-to="' + v + '" data-delay="' + (delay || 0) + '">'
+          + fmtMoney(from) + '</span>';
+      }
+
+      function pfRunCounters(root, reveal) {
+        root.querySelectorAll('.pf-num').forEach(function(el) {
+          var from = +el.dataset.from, to = +el.dataset.to;
+          pfLast[el.dataset.k] = to;
+          var isHero = !!el.closest('.pf-hero-value');
+          var finish = function() {
+            el.textContent = fmtMoney(to);
+            if (isHero && reveal) { var hv = el.closest('.pf-hero'); if (hv) hv.classList.add('pf-done'); }
+          };
+          if (pfReduce || from === to) { finish(); return; }
+          var dur = reveal ? (isHero ? 1900 : 1400) : 800;
+          var delay = reveal ? (+el.dataset.delay || 0) : 0;
+          var t0 = null;
+          var step = function(ts) {
+            if (!el.isConnected) return;
+            if (t0 === null) t0 = ts + delay;
+            var p = Math.min(1, Math.max(0, (ts - t0) / dur));
+            var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p); // easeOutExpo
+            el.textContent = fmtMoney(Math.round(from + (to - from) * e));
+            if (p < 1) requestAnimationFrame(step); else finish();
+          };
+          requestAnimationFrame(step);
+        });
+      }
+
+      function renderProfitLoading(statsOk, uzOk) {
+        var cardsEl = document.querySelector('.profit-cards');
+        if (!cardsEl) return;
+        var bdEl = document.querySelector('.profit-breakdown');
+        if (bdEl) bdEl.hidden = true;
+        if (currentSection === 'profit') {
+          var gl = document.getElementById('loading');
+          if (gl) gl.style.display = 'none';
+        }
+        var isAll = currentSource === 'all';
+        var keys = isAll ? ['sj', 'uz', 'ps', 'p24', 'ud'] : [pfSrcKey(currentSource) || 'sj'];
+
+        var loader = cardsEl.querySelector('.pf-loader');
+        if (!loader || loader.dataset.src !== currentSource) {
+          cardsEl.className = 'profit-cards pf-all';
+          cardsEl.innerHTML = `
+            <div class="pf-loader" data-src="${esc(currentSource)}" aria-busy="true" aria-label="Yuklanmoqda">
+              <div class="pf-ld-bar"><span></span></div>
+              <div class="pf-ld-head"><span class="sk" style="width:132px"></span><span class="sk sk-pill" style="width:64px"></span></div>
+              <div class="sk sk-num"></div>
+              <div class="sk" style="width:120px;margin-top:14px"></div>
+              ${isAll ? '<div class="sk sk-line"></div>' : ''}
+              <div class="pf-ld-meta">
+                ${[0, 1, 2].map(function() { return '<div><span class="sk" style="width:86px;height:8px"></span><span class="sk" style="width:120px;height:20px;margin-top:10px"></span></div>'; }).join('')}
+              </div>
+            </div>
+            ${isAll ? `<div class="pf-projects pf-skel-row">${keys.map(function() { return '<div class="pf-skel"><span class="sk" style="width:70px;height:9px"></span><span class="sk" style="width:110px;height:20px;margin-top:16px"></span><span class="sk" style="width:100%;height:3px;margin-top:16px"></span></div>'; }).join('')}</div>` : ''}`;
+          loader = cardsEl.querySelector('.pf-loader');
+        }
+
+        var done = keys.filter(function(k) { return k === 'uz' && isAll ? uzOk : statsOk; }).length;
+        var bar = loader.querySelector('.pf-ld-bar span');
+        if (bar) bar.style.width = Math.max(12, done / keys.length * 100) + '%';
+        loader.classList.toggle('is-complete', !!(statsOk && uzOk));
       }
 
       async function fetchBonuses() {
@@ -3759,14 +4115,33 @@ if (authenticated && !dbReady) {
 
         var isAll = currentSource === 'all';
         var cardsEl = document.querySelector('.profit-cards');
+        var bdEl = document.querySelector('.profit-breakdown');
+
+        // Ma'lumot to'liq kelmaguncha (Umumiy'da: asosiy + Uzgets so'rovi) loader turadi
+        var pKey = pfKey();
+        var statsOk = pfKeyStats === pKey;
+        var uzOk = !isAll || pfKeyUz === pKey;
+        if (!statsOk || !uzOk) { renderProfitLoading(statsOk, uzOk); return; }
+        var reveal = pfShownKey !== pKey;
+        if (reveal && cardsEl.querySelector('.pf-loader') && pfRevealReady !== pKey) {
+          // Hamma chip "tayyor" bo'lib ko'rinsin, keyin kartalar ochiladi
+          renderProfitLoading(true, true);
+          if (pfRevealArmed !== pKey) {
+            pfRevealArmed = pKey;
+            setTimeout(function() {
+              pfRevealArmed = null;
+              pfRevealReady = pKey;
+              if (statsData && statsData.orders) renderProfit(statsData.orders);
+            }, 450);
+          }
+          return;
+        }
+        pfShownKey = pKey;
+        if (bdEl) { bdEl.hidden = false; bdEl.classList.toggle('pf-in', reveal); }
+
         var bonusBase = isAll ? jamiProfit : currentSource === 'premium24' ? p24Profit : currentSource === 'udonat' ? udProfit
           : currentSource === 'uzgets' ? uz.total : currentSource === 'premium_send' ? psProfitTotal : starsjoyProfit;
-        var bonusCardHTML = `
-            <div class="profit-card profit-bonus"${isAll ? ' style="grid-column:auto"' : ''}>
-              <div class="pc-label">Bonus ayrilganda</div>
-              <div class="pc-value">${fmtMoney(bonusBase - bonusCost)}</div>
-              <div class="pc-sub">so'm qoldi: ${fmtMoney(bonusBase)} - ${fmtMoney(bonusCost)} bonus (${fmtMoney(ov.bonusStars || 0)} ⭐, ${ov.bonusCount || 0} ta)</div>
-            </div>`;
+        var hasBonus = isAll || ['starsjoy', 'premium24', 'uzgets', 'premium_send'].includes(currentSource);
 
         // Umumiy daromad/buyurtmalar: source=all va source=uzgets so'rovlari cutoff'dan keyingi
         // Premium Send buyurtmalarini ikkalasida ham qaytaradi — grand totalda ikki marta
@@ -3774,77 +4149,93 @@ if (authenticated && !dbReady) {
         var uzExtraRevenue = uz.revenue - (uz.ov.psRevenue || 0);
         var uzExtraOrders = uz.orders - (uz.ov.psCount || 0);
 
+        var heroValue, heroLabel, heroSub, metaRevenue, metaOrders, projects = [];
         if (isAll) {
-          cardsEl.className = 'profit-cards pc-grid-all';
-          cardsEl.innerHTML = `
-            <div class="profit-card profit-main">
-              <div class="pc-label">Starsjoy</div>
-              <div class="pc-value">${fmtMoney(starsjoyProfit)}</div>
-              <div class="pc-sub">so'm sof foyda</div>
-            </div>
-            <div class="profit-card profit-uz">
-              <div class="pc-label">Uzgets</div>
-              <div class="pc-value">${fmtMoney(uz.total)}</div>
-              <div class="pc-sub">so'm sof foyda</div>
-            </div>
-            <div class="profit-card profit-total">
-              <div class="pc-label">Jami sof foyda</div>
-              <div class="pc-value">${fmtMoney(jamiProfit)}</div>
-              <div class="pc-sub">so'm</div>
-            </div>
-            <div class="profit-card profit-sub">
-              <div class="pc-label">Premium Send</div>
-              <div class="pc-value">${fmtMoney(psProfitTotal)}</div>
-              <div class="pc-sub">so'm sof foyda (10% + Stars 1/6)</div>
-            </div>
-            <div class="profit-card profit-sub">
-              <div class="pc-label">Premium24</div>
-              <div class="pc-value">${fmtMoney(p24Profit)}</div>
-              <div class="pc-sub">so'm sof foyda</div>
-            </div>
-            <div class="profit-card profit-sub">
-              <div class="pc-label">UDONAT</div>
-              <div class="pc-value">${fmtMoney(udProfit)}</div>
-              <div class="pc-sub">so'm sof foyda (donat + Stars/Premium)</div>
-            </div>
-            <div class="profit-card">
-              <div class="pc-label">Umumiy daromad</div>
-              <div class="pc-value pc-dim">${fmtMoney(revenue + uzExtraRevenue + (ov.p24Revenue || 0) + (ov.udRevenue || 0))}</div>
-              <div class="pc-sub">so'm — barcha yo'nalishlar</div>
-            </div>
-            <div class="profit-card">
-              <div class="pc-label">Buyurtmalar</div>
-              <div class="pc-value pc-dim">${ov.totalOrders + uzExtraOrders + (ov.p24Orders || 0) + (ov.udOrders || 0)}</div>
-              <div class="pc-sub">ta — barcha yo'nalishlar</div>
-            </div>` + bonusCardHTML;
+          heroValue = jamiProfit;
+          heroLabel = 'Jami sof foyda';
+          heroSub = 'Barcha loyihalar';
+          metaRevenue = revenue + uzExtraRevenue + (ov.p24Revenue || 0) + (ov.udRevenue || 0);
+          metaOrders = ov.totalOrders + uzExtraOrders + (ov.p24Orders || 0) + (ov.udOrders || 0);
+          projects = [
+            { k: 'sj', name: 'Starsjoy', v: starsjoyProfit, sub: 'Stars · Gift · Premium · Donat' },
+            { k: 'uz', name: 'Uzgets', v: uz.total, sub: 'Stars 10% + Premium fixed' },
+            { k: 'ps', name: 'Premium Send', v: psProfitTotal, sub: '10% + Stars 1/6' },
+            { k: 'p24', name: 'Premium24', v: p24Profit, sub: 'Stars + Premium' },
+            { k: 'ud', name: 'UDONAT', v: udProfit, sub: 'Donat + Stars/Premium' },
+          ];
         } else {
-          var profit = currentSource === 'starsjoy' ? starsjoyProfit
+          heroValue = currentSource === 'starsjoy' ? starsjoyProfit
             : currentSource === 'premium_send' ? psProfitTotal
             : currentSource === 'premium24' ? p24Profit
             : currentSource === 'udonat' ? udProfit
             : uz.total;
-          var profitLabel = currentSource === 'premium_send' ? "Sof foyda (10% + Stars 1/6)" :
-            currentSource === 'starsjoy' ? 'Sof foyda (12%/10%)' :
-            currentSource === 'premium24' ? 'Sof foyda (Stars + Premium)' :
-            currentSource === 'udonat' ? 'Sof foyda (donat + Stars 12% + Premium 10%)' : 'Sof foyda (10% + fixed)';
-          cardsEl.className = 'profit-cards';
-          cardsEl.innerHTML = `
-            <div class="profit-card profit-main">
-              <div class="pc-label">${profitLabel}</div>
-              <div class="pc-value">${fmtMoney(profit)}</div>
-              <div class="pc-sub">so'm</div>
-            </div>
-            <div class="profit-card">
-              <div class="pc-label">Umumiy daromad</div>
-              <div class="pc-value pc-dim">${fmtMoney(revenue)}</div>
-              <div class="pc-sub">so'm</div>
-            </div>
-            <div class="profit-card">
-              <div class="pc-label">Buyurtmalar</div>
-              <div class="pc-value pc-dim">${ov.totalOrders}</div>
-              <div class="pc-sub">ta</div>
-            </div>` + (currentSource === 'starsjoy' || currentSource === 'premium24' || currentSource === 'uzgets' || currentSource === 'premium_send' ? bonusCardHTML : '');
+          heroLabel = (PF_PROJECTS[pfSrcKey(currentSource)] || {}).name + ' · sof foyda';
+          heroSub = currentSource === 'premium_send' ? '10% + Stars 1/6' :
+            currentSource === 'starsjoy' ? 'Stars/Gift/Donat 12%, Premium 10%' :
+            currentSource === 'premium24' ? 'Stars + Premium' :
+            currentSource === 'udonat' ? 'Donat aniq + Stars 12% + Premium 10%' : 'Stars 10% + Premium fixed + Donat 12%';
+          metaRevenue = revenue;
+          metaOrders = ov.totalOrders;
         }
+
+        var accent = isAll ? '#10b981' : (PF_PROJECTS[pfSrcKey(currentSource)] || {}).c || '#10b981';
+        var posSum = projects.reduce(function(a, p) { return a + Math.max(0, p.v); }, 0);
+        var shareOf = function(v) { return posSum > 0 ? Math.max(0, v) / posSum * 100 : 0; };
+
+
+        var html = `
+          <div class="pf-hero${reveal ? ' pf-in' : ''}" style="--acc:${accent}">
+            <div class="pf-hero-glow" aria-hidden="true"></div>
+            <div class="pf-hero-head">
+              <span class="pf-hero-label"><span class="pf-hero-dot"></span>${esc(heroLabel)}</span>
+              <span class="pf-hero-period">${esc(pfPeriodLabel())}</span>
+            </div>
+            <div class="pf-hero-value">${pfNum('hero', heroValue, reveal, 150)}<span class="pf-hero-cur">so'm</span></div>
+            <div class="pf-hero-sub">${esc(heroSub)}</div>`
+          + (isAll ? `
+            <div class="pf-share" aria-hidden="true">${projects.map(function(p, i) {
+              var w = shareOf(p.v);
+              return w > 0 ? `<span style="--c:${PF_PROJECTS[p.k].c};--w:${w.toFixed(2)}%;--d:${0.5 + i * 0.08}s" title="${esc(p.name)} ${w.toFixed(1)}%"></span>` : '';
+            }).join('')}</div>` : '')
+          + `
+            <div class="pf-meta">
+              <div class="pf-meta-item">
+                <span class="pf-meta-label">Umumiy daromad</span>
+                <span class="pf-meta-val">${pfNum('rev', metaRevenue, reveal, 350)} <small>so'm</small></span>
+              </div>
+              <div class="pf-meta-item">
+                <span class="pf-meta-label">Buyurtmalar</span>
+                <span class="pf-meta-val">${pfNum('ord', metaOrders, reveal, 450)} <small>ta</small></span>
+              </div>`
+          + (hasBonus ? `
+              <div class="pf-meta-item pf-meta-bonus">
+                <span class="pf-meta-label">Bonus ayrilganda</span>
+                <span class="pf-meta-val">${pfNum('bonus', bonusBase - bonusCost, reveal, 550)} <small>so'm</small></span>
+                <span class="pf-meta-note">−${fmtMoney(bonusCost)} · ${fmtMoney(ov.bonusStars || 0)} ⭐ · ${ov.bonusCount || 0} ta</span>
+              </div>` : '')
+          + `
+            </div>
+          </div>`;
+
+        if (isAll) {
+          html += `<div class="pf-projects">` + projects.map(function(p, i) {
+            var w = shareOf(p.v);
+            return `
+            <div class="pf-proj${reveal ? ' pf-in' : ''}" style="--c:${PF_PROJECTS[p.k].c};--d:${0.25 + i * 0.07}s">
+              <div class="pf-proj-head">
+                <span class="pf-proj-name"><span class="pf-proj-dot"></span>${p.name}</span>
+                <span class="pf-proj-share">${w.toFixed(w > 0 && w < 10 ? 1 : 0)}%</span>
+              </div>
+              <div class="pf-proj-val">${pfNum('p_' + p.k, p.v, reveal, 300 + i * 90)}<small>so'm</small></div>
+              <div class="pf-proj-bar"><span style="--w:${w.toFixed(2)}%"></span></div>
+              <div class="pf-proj-sub">${p.sub}</div>
+            </div>`;
+          }).join('') + `</div>`;
+        }
+
+        cardsEl.className = 'profit-cards pf-all';
+        cardsEl.innerHTML = html;
+        pfRunCounters(cardsEl, reveal);
 
         // Dynamic breakdown
         var sjRows = `
