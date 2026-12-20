@@ -1773,6 +1773,12 @@ if (authenticated && !dbReady) {
       position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
     }
     .pf-bg i, .pf-bg b { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
+    .pf-in > .pf-bg { opacity: 0; animation: pfBgIn 1s ease 0.25s both; }
+    .pf-in > .pf-bg.is-hue { animation: pfBgIn 1s ease 0.25s both, pfHue 40s linear var(--hd, 0s) infinite; }
+    @keyframes pfBgIn { from { opacity: 0; } to { opacity: 1; } }
+    .pf-proj.pf-in > .pf-bg { animation-name: pfBgInSm; }
+    .pf-proj.pf-in > .pf-bg.is-hue { animation-name: pfBgInSm, pfHue; }
+    @keyframes pfBgInSm { from { opacity: 0; } to { opacity: 0.5; } }
     .pf-bg b { display: none; }
     .pf-bg.v-off { display: none; }
 
@@ -5305,7 +5311,6 @@ if (authenticated && !dbReady) {
           cardsEl.className = 'profit-cards pf-all';
           cardsEl.innerHTML = `
             <div class="pf-loader" data-src="${esc(currentSource)}" aria-busy="true" aria-label="Yuklanmoqda">
-              ${pfBgHTML(7, null, null, 14)}
               <div class="pf-ld-bar"><span></span></div>
               <div class="pf-ld-head"><span class="sk" style="width:132px"></span><span class="sk sk-pill" style="width:64px"></span></div>
               <div class="sk sk-num"></div>
@@ -5315,7 +5320,7 @@ if (authenticated && !dbReady) {
                 ${[0, 1, 2].map(function() { return '<div><span class="sk" style="width:86px;height:8px"></span><span class="sk" style="width:120px;height:20px;margin-top:10px"></span></div>'; }).join('')}
               </div>
             </div>
-            ${isAll ? `<div class="pf-projects pf-skel-row">${keys.map(function(k, i) { return '<div class="pf-skel" style="--c:' + PF_PROJECTS[k].c + '">' + pfBgHTML(i) + '<span class="sk" style="width:70px;height:9px"></span><span class="sk" style="width:110px;height:20px;margin-top:16px"></span><span class="sk" style="width:100%;height:3px;margin-top:16px"></span></div>'; }).join('')}</div>` : ''}`;
+            ${isAll ? `<div class="pf-projects pf-skel-row">${keys.map(function(k, i) { return '<div class="pf-skel">' + '<span class="sk" style="width:70px;height:9px"></span><span class="sk" style="width:110px;height:20px;margin-top:16px"></span><span class="sk" style="width:100%;height:3px;margin-top:16px"></span></div>'; }).join('')}</div>` : ''}`;
           loader = cardsEl.querySelector('.pf-loader');
         }
 
