@@ -1764,7 +1764,11 @@ if (authenticated && !dbReady) {
     /* ── Fon animatsiyalari (Sozlamalar → Fon animatsiyasi) ── */
     .pf-hero > *, .pf-proj > * { position: relative; z-index: 1; }
     .pf-hero { --g1: var(--acc); --g2: #22d3ee; }
-    .pf-proj { --g1: var(--c); --g2: var(--c); }
+    .pf-loader { --g1: #10b981; --g2: #22d3ee; }
+    .pf-proj, .pf-skel { --g1: var(--c); --g2: var(--c); }
+    .pf-skel { position: relative; overflow: hidden; }
+    .pf-skel > .sk, .pf-loader > .pf-ld-head, .pf-loader > .sk, .pf-loader > .pf-ld-meta { position: relative; z-index: 1; }
+    .pf-loader > .pf-ld-bar { z-index: 2; }
     .pf-hero > .pf-bg, .pf-proj > .pf-bg, .pf-bg {
       position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
     }
@@ -1776,17 +1780,17 @@ if (authenticated && !dbReady) {
     .pf-bg.v-glow i { border-radius: 50%; }
     .pf-bg.v-glow i:nth-child(1) {
       width: 120%; aspect-ratio: 1; top: calc(-80% + var(--py, 0%)); right: calc(-35% + var(--px, 0%));
-      background: radial-gradient(circle, color-mix(in srgb, var(--g1) 24%, transparent) 0%, transparent 62%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--g1) 16%, transparent) 0%, transparent 62%);
       animation: var(--a1, pfDriftA) var(--t1, 24s) ease-in-out var(--d1, 0s) infinite var(--dir, normal), pfBreathe var(--b1, 9s) ease-in-out var(--d2, 0s) infinite;
     }
     .pf-bg.v-glow i:nth-child(2) {
       width: 100%; aspect-ratio: 1; bottom: calc(-75% - var(--py, 0%)); left: calc(-20% - var(--px, 0%));
-      background: radial-gradient(circle, color-mix(in srgb, var(--g2) 15%, transparent) 0%, transparent 62%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--g2) 10%, transparent) 0%, transparent 62%);
       animation: var(--a2, pfDriftB) var(--t2, 31s) ease-in-out var(--d3, 0s) infinite, pfBreathe var(--b2, 12s) ease-in-out var(--d1, 0s) infinite;
     }
     .pf-bg.v-glow i:nth-child(3) { display: none; }
-    .pf-hero .pf-bg.v-glow i:nth-child(1) { width: 60%; top: -70%; right: -10%; }
-    .pf-hero .pf-bg.v-glow i:nth-child(2) { width: 46%; bottom: -80%; left: 10%; }
+    :is(.pf-hero, .pf-loader) .pf-bg.v-glow i:nth-child(1) { width: 60%; top: -70%; right: -10%; }
+    :is(.pf-hero, .pf-loader) .pf-bg.v-glow i:nth-child(2) { width: 46%; bottom: -80%; left: 10%; }
 
     /* 2 — Mayda nurlar */
     .pf-bg.v-dots i { display: none; }
@@ -1801,51 +1805,51 @@ if (authenticated && !dbReady) {
     .pf-bg.v-aurora i { width: 180%; height: 70%; left: -40%; border-radius: 50%; filter: blur(2px); }
     .pf-bg.v-aurora i:nth-child(1) {
       top: -30%;
-      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 22%, transparent) 0%, transparent 60%);
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 14%, transparent) 0%, transparent 60%);
       animation: pfAurora var(--t1, 18s) ease-in-out var(--d1, 0s) infinite var(--dir, normal);
     }
     .pf-bg.v-aurora i:nth-child(2) {
       top: 10%;
-      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g2) 14%, transparent) 0%, transparent 60%);
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g2) 9%, transparent) 0%, transparent 60%);
       animation: pfAurora var(--t2, 24s) ease-in-out var(--d2, -8s) infinite reverse;
     }
     .pf-bg.v-aurora i:nth-child(3) {
       top: 55%;
-      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 10%, transparent) 0%, transparent 60%);
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--g1) 6%, transparent) 0%, transparent 60%);
       animation: pfAurora var(--t3, 30s) ease-in-out var(--d3, -14s) infinite;
     }
 
     /* 4 — Aylanma */
     .pf-bg.v-spin i:nth-child(1) {
       width: 220%; aspect-ratio: 1; left: 50%; top: 50%; margin: -110% 0 0 -110%; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--g1) 16%, transparent) 60deg, transparent 140deg, color-mix(in srgb, var(--g2) 10%, transparent) 220deg, transparent 300deg);
+      background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--g1) 10%, transparent) 60deg, transparent 140deg, color-mix(in srgb, var(--g2) 6%, transparent) 220deg, transparent 300deg);
       animation: pfSpin var(--sp, 28s) linear var(--d1, 0s) infinite var(--dir, normal);
       -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 62%); mask-image: radial-gradient(circle, #000 20%, transparent 62%);
     }
-    .pf-hero .pf-bg.v-spin i:nth-child(1) { width: 110%; margin: -55% 0 0 -55%; left: 80%; top: 30%; }
+    :is(.pf-hero, .pf-loader) .pf-bg.v-spin i:nth-child(1) { width: 110%; margin: -55% 0 0 -55%; left: 80%; top: 30%; }
     .pf-bg.v-spin i:nth-child(n+2) { display: none; }
 
     /* 5 — Puls */
     .pf-bg.v-pulse i {
       width: 70%; aspect-ratio: 1; right: -20%; top: -35%; border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--g1) 45%, transparent);
-      box-shadow: 0 0 24px color-mix(in srgb, var(--g1) 18%, transparent), inset 0 0 24px color-mix(in srgb, var(--g1) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--g1) 28%, transparent);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--g1) 10%, transparent), inset 0 0 20px color-mix(in srgb, var(--g1) 7%, transparent);
       opacity: 0; animation: pfPulse var(--pt, 9s) ease-out calc(var(--pt, 9s) * -0.1) infinite;
       transform-origin: center;
       margin-top: var(--py, 0%); margin-right: var(--px, 0%);
     }
     .pf-bg.v-pulse i:nth-child(2) { animation-delay: calc(var(--pt, 9s) * -0.43); }
     .pf-bg.v-pulse i:nth-child(3) { animation-delay: calc(var(--pt, 9s) * -0.76); border-color: color-mix(in srgb, var(--g2) 40%, transparent); }
-    .pf-hero .pf-bg.v-pulse i { width: 34%; right: -4%; top: -40%; }
+    :is(.pf-hero, .pf-loader) .pf-bg.v-pulse i { width: 34%; right: -4%; top: -40%; }
 
     /* Kichik kartalarda: kichikroq va xiraroq */
-    .pf-proj .pf-bg { opacity: 0.6; }
-    .pf-proj .pf-bg.v-glow i:nth-child(1) { width: 80%; top: calc(-50% + var(--py, 0%)); right: calc(-25% + var(--px, 0%)); }
-    .pf-proj .pf-bg.v-glow i:nth-child(2) { width: 65%; bottom: calc(-45% - var(--py, 0%)); left: calc(-15% - var(--px, 0%)); }
-    .pf-proj .pf-bg.v-dots b { width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); }
-    .pf-proj .pf-bg.v-aurora i { height: 50%; }
-    .pf-proj .pf-bg.v-spin i:nth-child(1) { width: 150%; margin: -75% 0 0 -75%; }
-    .pf-proj .pf-bg.v-pulse i { width: 45%; right: -12%; top: -22%; }
+    :is(.pf-proj, .pf-skel) .pf-bg { opacity: 0.5; }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-glow i:nth-child(1) { width: 80%; top: calc(-50% + var(--py, 0%)); right: calc(-25% + var(--px, 0%)); }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-glow i:nth-child(2) { width: 65%; bottom: calc(-45% - var(--py, 0%)); left: calc(-15% - var(--px, 0%)); }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-dots b { width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-aurora i { height: 50%; }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-spin i:nth-child(1) { width: 150%; margin: -75% 0 0 -75%; }
+    :is(.pf-proj, .pf-skel) .pf-bg.v-pulse i { width: 45%; right: -12%; top: -22%; }
 
     /* Ranglar o'zgarib tursin */
     .pf-bg.is-hue { animation: pfHue 40s linear var(--hd, 0s) infinite; }
@@ -1878,12 +1882,12 @@ if (authenticated && !dbReady) {
       80%  { transform: translate(8%, 22%) scale(0.95); }
       100% { transform: translate(0, 0) scale(1.05); }
     }
-    @keyframes pfBreathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @keyframes pfBreathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
     @keyframes pfFloat {
       0%   { opacity: 0; transform: translate(0, 10px) scale(0.6); }
-      20%  { opacity: 0.9; }
-      50%  { opacity: 0.35; transform: translate(var(--dx), -14px) scale(1); }
-      80%  { opacity: 0.85; }
+      20%  { opacity: 0.55; }
+      50%  { opacity: 0.2; transform: translate(var(--dx), -14px) scale(1); }
+      80%  { opacity: 0.5; }
       100% { opacity: 0; transform: translate(calc(var(--dx) * -0.5), -34px) scale(0.7); }
     }
     @keyframes pfAurora {
@@ -1893,7 +1897,7 @@ if (authenticated && !dbReady) {
     @keyframes pfSpin { to { transform: rotate(360deg); } }
     @keyframes pfPulse {
       0%   { transform: scale(0.25); opacity: 0; }
-      15%  { opacity: 0.9; }
+      15%  { opacity: 0.6; }
       100% { transform: scale(1.9); opacity: 0; }
     }
     @keyframes pfHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
@@ -2826,18 +2830,15 @@ if (authenticated && !dbReady) {
       .pc-grid-all .profit-bonus { grid-column: auto; }
       .pc-value { font-size: 2rem; }
       .pf-hero { padding: 22px 18px 18px; border-radius: 16px; }
-      .pf-hero-value { font-size: clamp(2.3rem, 11vw, 3rem); }
       .pf-meta { grid-template-columns: 1fr 1fr; row-gap: 14px; }
       .pf-meta-item { padding: 0 12px; }
       .pf-meta-item:nth-child(odd) { padding-left: 0; border-left: none; }
       .pf-meta-bonus { grid-column: 1 / -1; padding: 14px 0 0 !important; border-left: none !important; border-top: 1px solid var(--border); }
-      .pf-meta-val { font-size: 1.15rem; }
       .pf-projects { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pf-proj { padding: 14px 13px 12px; }
       .pf-proj:first-child { grid-column: 1 / -1; }
       .pf-skel { height: 104px; }
       .pf-skel:first-child { grid-column: 1 / -1; }
-      .pf-proj-val { font-size: 1.25rem; }
       .pf-loader { padding: 22px 18px 16px; border-radius: 16px; }
       .pf-ld-meta { grid-template-columns: 1fr 1fr; }
       .pf-ld-meta > div:last-child { grid-column: 1 / -1; }
@@ -3186,7 +3187,6 @@ if (authenticated && !dbReady) {
       .gr-right .gr-seg { display: grid; grid-template-columns: repeat(3, 1fr); }
       .gr-right .gr-seg button { justify-content: center; padding: 0 4px; }
       .gr-kpi { padding: 13px 14px; }
-      .gr-kpi b { font-size: 1.15rem; }
       .gr-card { padding: 14px 12px; border-radius: 14px; }
       .gr-tip { min-width: 180px; }
     }
@@ -3336,6 +3336,23 @@ if (authenticated && !dbReady) {
       .rv-acts { width: 100%; padding-left: 30px; }
       .rv-acts .rv-act { flex: 1; height: 36px; }
     }
+    /* ── Katta summalar bir qatorda: raqam bo'linmaydi, shrift karta kengligiga moslashadi ── */
+    html body .pf-num { white-space: nowrap; }
+    html body .pf-hero, html body .pf-proj, html body .pf-meta-item, html body .gr-kpi { container-type: inline-size; }
+    html body .pf-hero-value { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(1.9rem, 10.5cqi, 4.8rem); }
+    html body .pf-hero-row { flex-wrap: wrap; row-gap: 10px; }
+    html body .pf-proj-val { white-space: nowrap; font-size: clamp(0.95rem, 12.5cqi, 1.45rem); }
+    html body .pf-meta-val { white-space: nowrap; font-size: clamp(0.78rem, 9.5cqi, 1.35rem); }
+    html body .gr-kpi b { overflow: visible; text-overflow: clip; font-size: clamp(1rem, 10.5cqi, 1.45rem); }
+    html body .pf-hero-label { white-space: nowrap; }
+    html body .pf-hero-period { white-space: nowrap; flex-shrink: 0; }
+    html body .pf-hero-head { min-width: 0; }
+    html body .pf-proj-head { min-width: 0; }
+    html body .pf-proj-name { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    html body .pf-proj-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    html body .pf-proj-share { flex-shrink: 0; }
+    html body .pf-hero-spark { margin-left: auto; }
+
   </style>
 
   {authenticated && !isAssistant && (
@@ -3659,7 +3676,7 @@ if (authenticated && !dbReady) {
           t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
-        for (var i = 0; i < (count || 12); i++) {
+        for (var i = 0; i < (count || 5); i++) {
           dots += '<b style="--x:' + (rnd() * 96).toFixed(1) + '%;--y:' + (15 + rnd() * 80).toFixed(1) + '%;--s:' + (6 + rnd() * 10).toFixed(1) + 'px;--dur:' + (6 + rnd() * 7).toFixed(1) + 's;--del:-' + (rnd() * 10).toFixed(1) + 's;--dx:' + (rnd() * 24 - 12).toFixed(0) + 'px"></b>';
         }
         // Har karta o'z yo'li, tezligi, joyi va yo'nalishi bilan harakatlanadi
@@ -5134,6 +5151,12 @@ if (authenticated && !dbReady) {
 
       function pfPeriodLabel() {
         if (salesFrom) {
+          // To'liq oy tanlangan bo'lsa — "Noyabr 2026"
+          var fp = salesFrom.split('-'), tp = (salesTo || salesFrom).split('-');
+          if (fp[2] === '01' && fp[0] === tp[0] && fp[1] === tp[1]
+              && +tp[2] === new Date(Date.UTC(+tp[0], +tp[1], 0)).getUTCDate()) {
+            return monthNamesFull[+fp[1] - 1] + ' ' + fp[0];
+          }
           var f = function(d) { var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
           return salesTo && salesTo !== salesFrom ? f(salesFrom) + ' → ' + f(salesTo) : f(salesFrom);
         }
@@ -5282,6 +5305,7 @@ if (authenticated && !dbReady) {
           cardsEl.className = 'profit-cards pf-all';
           cardsEl.innerHTML = `
             <div class="pf-loader" data-src="${esc(currentSource)}" aria-busy="true" aria-label="Yuklanmoqda">
+              ${pfBgHTML(7, null, null, 14)}
               <div class="pf-ld-bar"><span></span></div>
               <div class="pf-ld-head"><span class="sk" style="width:132px"></span><span class="sk sk-pill" style="width:64px"></span></div>
               <div class="sk sk-num"></div>
@@ -5291,7 +5315,7 @@ if (authenticated && !dbReady) {
                 ${[0, 1, 2].map(function() { return '<div><span class="sk" style="width:86px;height:8px"></span><span class="sk" style="width:120px;height:20px;margin-top:10px"></span></div>'; }).join('')}
               </div>
             </div>
-            ${isAll ? `<div class="pf-projects pf-skel-row">${keys.map(function() { return '<div class="pf-skel"><span class="sk" style="width:70px;height:9px"></span><span class="sk" style="width:110px;height:20px;margin-top:16px"></span><span class="sk" style="width:100%;height:3px;margin-top:16px"></span></div>'; }).join('')}</div>` : ''}`;
+            ${isAll ? `<div class="pf-projects pf-skel-row">${keys.map(function(k, i) { return '<div class="pf-skel" style="--c:' + PF_PROJECTS[k].c + '">' + pfBgHTML(i) + '<span class="sk" style="width:70px;height:9px"></span><span class="sk" style="width:110px;height:20px;margin-top:16px"></span><span class="sk" style="width:100%;height:3px;margin-top:16px"></span></div>'; }).join('')}</div>` : ''}`;
           loader = cardsEl.querySelector('.pf-loader');
         }
 
@@ -5422,7 +5446,7 @@ if (authenticated && !dbReady) {
 
         var html = `
           <div class="pf-hero${reveal ? ' pf-in' : ''}" style="--acc:${accent}">
-            ${pfBgHTML(7, null, null, 34)}
+            ${pfBgHTML(7, null, null, 14)}
             <div class="pf-hero-head">
               <span class="pf-hero-label"><span class="pf-hero-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>${esc(heroLabel)}</span>
               <span class="pf-hero-period">${esc(pfPeriodLabel())}</span>
@@ -5464,7 +5488,7 @@ if (authenticated && !dbReady) {
             <div class="pf-proj${reveal ? ' pf-in' : ''}" style="--c:${PF_PROJECTS[p.k].c};--d:${0.25 + i * 0.07}s" title="${esc(p.sub)}">
               ${pfBgHTML(i)}
               <div class="pf-proj-head">
-                <span class="pf-proj-name"><span class="pf-proj-ico">${{ sj: 'SJ', uz: 'UZ', ps: 'PS', p24: '24', ud: 'UD' }[p.k]}</span>${p.name}</span>
+                <span class="pf-proj-name"><span class="pf-proj-ico">${{ sj: 'SJ', uz: 'UZ', ps: 'PS', p24: '24', ud: 'UD' }[p.k]}</span><span class="pf-proj-nm">${p.name}</span></span>
                 <span class="pf-proj-share">${w.toFixed(w > 0 && w < 10 ? 1 : 0)}%</span>
               </div>
               <div class="pf-proj-val">${pfNum('p_' + p.k, p.v, reveal, 300 + i * 90)}<small>so'm</small></div>
