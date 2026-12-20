@@ -135,7 +135,7 @@ function nowTashkent(): Date {
   return new Date(utc.getTime() + TZ_OFFSET * 60 * 60 * 1000);
 }
 
-function getSince(period: string): string {
+export function getSince(period: string): string {
   const now = nowTashkent();
   // Start of today in Tashkent
   const todayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - TZ_OFFSET * 60 * 60 * 1000);
@@ -1790,6 +1790,60 @@ export async function getOrderStats(period: string, from?: string, to?: string, 
       totalMonths: +d.total_months,
     })),
   };
+}
+
+// ───── Foyda: loyihalar kesimida (oldingi davr bilan solishtirish va 7 kunlik qator uchun) ─────
+// Formulalar modad.astro dagi renderProfit/calcUzgets bilan bir xil bo'lishi SHART.
+// Stavka o'zgarsa ikkala joyni ham yangilang.
+export const UZ_PREMIUM_PROFIT: Record<3 | 6 | 12, number> = { 3: 15000, 6: 25000, 12: 35000 };
+const PF_TYPES = [
+  'stars', 'gift', 'premium', 'donat',
+  'premium_send', 'premium_send_stars',
+  'uzgets_stars', 'uzgets_premium', 'uzgets_donat',
+  'premium24_stars', 'premium24_premium',
+  'udonat_donat', 'udonat_stars', 'udonat_premium',
+];
+export interface ProjectProfit { sj: number; uz: number; ps: number; p24: number; ud: number; jami: number; }
+
+export async function getProjectProfit(sinceISO: string, untilISO: string, byDay = false): Promise<Array<ProjectProfit & { d: string }>> {
+  const sql = getSQL();
+  const rows = await sql`
+    SELECT ${byDay ? sql`DATE(timestamp AT TIME ZONE 'Asia/Tashkent')::text` : sql`''`} AS d,
+      type,
+      COALESCE(SUM(price), 0)::float8 AS rev,
+      COALESCE(SUM(NULLIF(REGEXP_REPLACE(SPLIT_PART(amount, ' ', 1), '[^0-9]', '', 'g'), '')::INTEGER), 0)::float8 AS amt,
+      COUNT(*) FILTER (WHERE amount = '3 oy')::int AS m3,
+      COUNT(*) FILTER (WHERE amount = '6 oy')::int AS m6,
+      COUNT(*) FILTER (WHERE amount = '12 oy')::int AS m12,
+      COALESCE(SUM(profit), 0)::float8 AS prof
+    FROM orders
+    WHERE timestamp >= ${sinceISO} AND timestamp <= ${untilISO} AND type = ANY(${PF_TYPES})
+    GROUP BY 1, 2
+  `;
+  const byD = new Map<string, Record<string, any>>();
+  for (const r of rows) {
+    if (!byD.has(r.d)) byD.set(r.d, {});
+    byD.get(r.d)![r.type] = r;
+  }
+  const z = { rev: 0, amt: 0, m3: 0, m6: 0, m12: 0, prof: 0 };
+  const out: Array<ProjectProfit & { d: string }> = [];
+  for (const [d, t] of byD) {
+    const g = (k: string) => t[k] || z;
+    const sj = Math.round(g('stars').rev * 0.12) + Math.round(g('gift').rev * 0.12)
+      + Math.round(g('premium').rev * 0.10) + Math.round(g('donat').rev * 0.12);
+    const ps = Math.round(g('premium_send').rev * 0.10) + Math.round(g('premium_send_stars').rev / 6);
+    const up = g('uzgets_premium');
+    const uz = Math.round(g('uzgets_stars').rev * 0.10)
+      + up.m3 * UZ_PREMIUM_PROFIT[3] + up.m6 * UZ_PREMIUM_PROFIT[6] + up.m12 * UZ_PREMIUM_PROFIT[12]
+      + Math.round(g('uzgets_donat').rev * 0.12);
+    const pp = g('premium24_premium');
+    const p24 = g('premium24_stars').amt * P24_STAR_PROFIT
+      + pp.m3 * P24_PREMIUM_PROFIT[3] + pp.m6 * P24_PREMIUM_PROFIT[6] + pp.m12 * P24_PREMIUM_PROFIT[12];
+    const ud = g('udonat_donat').prof + Math.round(g('udonat_stars').rev * UD_STARS_RATE)
+      + Math.round(g('udonat_premium').rev * UD_PREMIUM_RATE);
+    out.push({ d, sj, uz, ps, p24, ud, jami: sj + uz + ps + p24 + ud });
+  }
+  return out;
 }
 
 // Buyer insights: new vs returning customers

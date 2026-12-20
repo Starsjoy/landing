@@ -59,12 +59,21 @@ export function looksLikeCode(s: string): boolean {
   return CODE_RE.test(s);
 }
 
+// Faqat shu mahsulotlar uchun sharh qabul qilinadi (forma hozir faqat 'premium' yuboradi)
+const ALLOWED_PRODUCTS = new Set(['premium']);
+
+// SQL injection va avtomat skaner izlari (02.12.2026 dagi hujumdan olingan): jimgina tashlanadi
+const PROBE_RE = /'\s*(?:or|and)\s|pg_sleep|sleep\s*\(|benchmark\s*\(|\bunion\s+(?:all\s+)?select\b|\bselect\s+(?:pg_|sleep|version|\*|@@)|\bversion\s*\(\)|--\s*-?$|;\s*--|\|\||\[object object\]|(?<rep>.)\k<rep>{9,}/i;
+export function looksLikeProbe(s: string): boolean {
+  return PROBE_RE.test(s);
+}
+
 // Ko'rsatishda qo'shimcha qatlam: eski yozuvlarda ham burchak qavslar chiqmasin
 function cleanText(s: string): string {
   return String(s || '').replace(/[<>]/g, '');
 }
 
-export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; error?: string }> {
+export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; error?: string; saved?: { name: string; rating: number; body: string } }> {
   const name = input.author_name.trim().slice(0, 60);
   const body = input.body.trim().slice(0, 600);
   const rating = Math.round(Number(input.rating));
@@ -75,7 +84,8 @@ export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; e
   if (body.length < 3) return { ok: false, error: 'Izoh juda qisqa' };
   // Kod yoki havola bo'lsa jimgina tashlaymiz (yuboruvchi farqini bilmasin)
   if (looksLikeCode(name) || looksLikeCode(body) || looksLikeCode(product)) return { ok: true };
-  if (!/^[a-z0-9_-]{2,40}$/.test(product)) return { ok: false, error: "Noto'g'ri so'rov" };
+  if (looksLikeProbe(name) || looksLikeProbe(body) || looksLikeProbe(product)) return { ok: true };
+  if (!ALLOWED_PRODUCTS.has(product)) return { ok: true };
 
   const sql = getSQL();
   await initReviewsDB();
@@ -97,7 +107,7 @@ export async function submitReview(input: SubmitInput): Promise<{ ok: boolean; e
     INSERT INTO reviews (id, product, author_name, rating, body, status, ip)
     VALUES (${id}, ${product}, ${name}, ${rating}, ${body}, 'pending', ${input.ip || ''})
   `;
-  return { ok: true };
+  return { ok: true, saved: { name, rating, body } };
 }
 
 // ---- Ko'rsatish: tasdiqlangan sharhlar (TTL kesh) ----
@@ -180,4 +190,40 @@ export async function setReviewStatus(id: string, status: ReviewStatus): Promise
   await initReviewsDB();
   await sql`UPDATE reviews SET status = ${status} WHERE id = ${id}`;
   clearReviewsCache(); // tasdiq/rad qilingach kesh yangilansin
+}
+
+// Bir nechta sharhni birdan tasdiqlash/rad etish (modad'dagi ommaviy amal)
+export async function setReviewsStatus(ids: string[], status: ReviewStatus): Promise<number> {
+  const clean = Array.from(new Set(ids.map(String).filter((x) => /^rv-[a-z0-9]{6,40}$/.test(x)))).slice(0, 500);
+  if (!clean.length) return 0;
+  const sql = getSQL();
+  await initReviewsDB();
+  const rows = await sql`UPDATE reviews SET status = ${status} WHERE id IN ${sql(clean)} RETURNING id`;
+  clearReviewsCache();
+  return rows.length;
+}
+
+// ---- Yangi sharh haqida Telegram xabari ----
+// Vercel env: REVIEW_TG_BOT_TOKEN va REVIEW_TG_CHAT_ID. Ikkalasi bo'lmasa — hech narsa qilmaydi.
+// Xato yoki sekin javob sharh yuborishni to'xtatmaydi (2.5s timeout).
+export async function notifyNewReview(r: { name: string; rating: number; body: string }): Promise<void> {
+  const token = import.meta.env.REVIEW_TG_BOT_TOKEN;
+  const chatId = import.meta.env.REVIEW_TG_CHAT_ID;
+  if (!token || !chatId) return;
+  const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+  const text = `Yangi sharh tekshiruvni kutyapti\n\n${stars}  ${r.name}\n${r.body}\n\nTasdiqlash: https://starsjoy.uz/modad`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2500);
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+      signal: ctrl.signal,
+    });
+  } catch (e) {
+    console.error('Review notify error:', (e as Error).message);
+  } finally {
+    clearTimeout(timer);
+  }
 }

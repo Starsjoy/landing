@@ -3,7 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { verifyOwnerToken } from '../../lib/analytics';
 import {
-  submitReview, getPendingReviews, getAllReviews, setReviewStatus, initReviewsDB,
+  submitReview, getPendingReviews, getAllReviews, setReviewStatus, setReviewsStatus, initReviewsDB, notifyNewReview,
 } from '../../lib/reviews';
 
 function clientIp(request: Request): string {
@@ -47,9 +47,14 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   if (body.action === 'approve' || body.action === 'reject') {
     const token = cookies.get('moda_token')?.value || '';
     if (!await verifyOwnerToken(token)) return new Response('unauthorized', { status: 401 });
+    const status = body.action === 'approve' ? 'approved' : 'rejected';
+    if (Array.isArray(body.ids)) {
+      const n = await setReviewsStatus(body.ids, status);
+      return json({ ok: true, updated: n });
+    }
     const id = String(body.id || '');
     if (!id) return json({ ok: false, error: 'id yo\'q' }, 400);
-    await setReviewStatus(id, body.action === 'approve' ? 'approved' : 'rejected');
+    await setReviewStatus(id, status);
     return json({ ok: true });
   }
 
@@ -68,5 +73,6 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   });
 
   if (!result.ok) return json(result, 400);
+  if (result.saved) await notifyNewReview(result.saved);
   return json({ ok: true, message: 'Rahmat! Sharhingiz tekshiruvdan so\'ng chop etiladi.' });
 };

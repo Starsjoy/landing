@@ -45,15 +45,18 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 
   // Agar salesFrom bor bo'lsa, visits va buyers ham shu diapazon bo'yicha filter qilinadi
   const effectivePeriod = salesFrom ? 'custom' : period;
-  const [stats, orders, analytics, buyerInsights, ai] = await Promise.all([
+  const [stats, orders, analytics, buyerInsights, ai, uzOrders] = await Promise.all([
     getFilteredStats(effectivePeriod, salesFrom, salesTo),
     getOrderStats(period, salesFrom, salesTo, source),
     getAnalyticsData(salesFrom ? 'month' : analyticsPeriod, source, salesFrom, salesTo),
     getBuyerInsights(effectivePeriod, source, salesFrom, salesTo),
     // AI bloki xato bersa ham qolgan dashboard ishlashda davom etadi
     getAiStats(effectivePeriod, salesFrom, salesTo).catch(e => { console.error('AI stats error:', e); return null; }),
+    // "Umumiy" foyda uchun Uzgets alohida so'rov bilan olinardi (ketma-ket, ~2.7s qo'shimcha).
+    // Endi shu javobning ichida parallel qaytariladi.
+    source === 'all' ? getOrderStats(period, salesFrom, salesTo, 'uzgets').then(o => ({ overview: o.overview })) : Promise.resolve(null),
   ]);
-  return new Response(JSON.stringify({ ...stats, orders, analytics, buyerInsights, ai }), {
+  return new Response(JSON.stringify({ ...stats, orders, analytics, buyerInsights, ai, uzOrders }), {
     headers: { 'Content-Type': 'application/json' },
   });
 };

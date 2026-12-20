@@ -312,6 +312,7 @@ if (authenticated && !dbReady) {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </span>
             <span>Sharhlar</span>
+            <span class="sb-badge" id="sbRvBadge" hidden title="Kutilayotgan sharhlar"></span>
           </a>
           <a data-section="blogplan" onclick="showSection('blogplan')">
             <span class="sb-icon">
@@ -447,12 +448,39 @@ if (authenticated && !dbReady) {
           </div>
 
           <div id="section-reviews" class="section-content" hidden>
-            <div class="panel">
-              <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between">
-                <h2>Kutilayotgan sharhlar (<span id="reviewsPendingCount">0</span>)</h2>
-                <button class="rf-btn" onclick="fetchReviews()">Yangilash</button>
+            <div class="rv-page">
+              <div class="rv-top">
+                <div>
+                  <h1 class="rv-h1">Sharhlar</h1>
+                  <p class="rv-sub">Saytdagi sharhlar moderatsiyasi. Tasdiqlangani starsjoy.uz da chiqadi.</p>
+                </div>
+                <button class="rv-btn" id="rvRefresh" onclick="fetchReviews()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                  <span>Yangilash</span>
+                </button>
               </div>
-              <div class="panel-body" id="reviewsTable"></div>
+
+              <div class="rv-stats" id="rvStats"></div>
+
+              <div class="rv-bar">
+                <div class="rv-tabs" id="rvTabs">
+                  <button data-tab="pending" class="active" onclick="rvSetTab('pending')">Kutilayotgan <b id="reviewsPendingCount">0</b></button>
+                  <button data-tab="approved" onclick="rvSetTab('approved')">Tasdiqlangan <b>0</b></button>
+                  <button data-tab="rejected" onclick="rvSetTab('rejected')">Rad etilgan <b>0</b></button>
+                </div>
+                <label class="rv-search">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+                  <input type="search" id="rvSearch" placeholder="Ism yoki matn bo'yicha qidirish" oninput="rvRender()" />
+                </label>
+              </div>
+
+              <div class="rv-bulk" id="rvBulk">
+                <label class="rv-check"><input type="checkbox" id="rvAll" onchange="rvToggleAll(this.checked)" /><span></span></label>
+                <span class="rv-bulk-txt" id="rvBulkTxt">Hammasini belgilash</span>
+                <div class="rv-bulk-actions" id="rvBulkActions"></div>
+              </div>
+
+              <div class="rv-list" id="reviewsTable"></div>
             </div>
           </div>
 
@@ -927,6 +955,13 @@ if (authenticated && !dbReady) {
     .sb-label { padding: 0 22px; margin-bottom: 6px; font-size: 0.65rem; font-weight: 600; color: var(--text-4); text-transform: uppercase; letter-spacing: 1.2px; }
 
     #sidebar-nav { flex: 1; padding: 0 10px; }
+    .sb-badge {
+      margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 100px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent);
+    }
+    .sb-badge[hidden] { display: none; }
     #sidebar-nav a {
       display: flex; align-items: center; gap: 12px; padding: 11px 14px; margin-bottom: 2px;
       border-radius: var(--radius-sm); color: var(--text-2); font-size: 0.85rem; font-weight: 500;
@@ -1053,6 +1088,22 @@ if (authenticated && !dbReady) {
       padding: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); min-width: 200px;
     }
     .month-picker-dropdown.open { display: block; }
+    .mp-range { margin-top: 8px; padding: 10px 6px 4px; border-top: 1px solid var(--border); }
+    .mp-range-title { font-size: 0.66rem; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .mp-range-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+    .mp-range-row span { color: var(--text-4); font-size: 0.8rem; }
+    .mp-range-row input {
+      width: 100%; min-width: 0; height: 34px; padding: 0 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-1); color: var(--text-0);
+      font-size: 0.76rem; font-family: inherit; color-scheme: dark; outline: none;
+    }
+    .mp-range-row input:focus { border-color: var(--border-light); }
+    .mp-range-go {
+      width: 100%; height: 34px; margin-top: 8px; border: none; border-radius: 8px;
+      background: var(--accent); color: var(--bg-0); font-size: 0.78rem; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .mp-range-go:hover { background: var(--accent-light); }
+    .month-picker-dropdown { min-width: 280px; }
     .mp-year { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; margin-bottom: 4px; }
     .mp-year span { font-size: 0.82rem; font-weight: 700; color: var(--text-0); }
     .mp-year button {
@@ -1088,6 +1139,13 @@ if (authenticated && !dbReady) {
     }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(16,185,129,0.5); animation: pulse 2s ease-in-out infinite; }
     .live-text { font-size: 0.7rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.8px; }
+    .tb-live { --lv: var(--green); transition: border-color 0.25s, background 0.25s; }
+    .tb-live.is-loading { --lv: var(--orange); }
+    .tb-live.is-err { --lv: var(--red); }
+    .tb-live { border-color: color-mix(in srgb, var(--lv) 28%, var(--border)); background: color-mix(in srgb, var(--lv) 7%, transparent); }
+    .tb-live .live-dot { background: var(--lv); box-shadow: 0 0 8px color-mix(in srgb, var(--lv) 55%, transparent); transition: background 0.25s, box-shadow 0.25s; }
+    .tb-live .live-text { color: var(--lv); transition: color 0.25s; }
+    .tb-live.is-err .live-dot { animation: none; }
     @media (max-width: 1320px) and (min-width: 641px) {
       .tb-btn span { display: none; }
       .tb-btn { width: 40px; padding: 0; justify-content: center; }
@@ -2437,7 +2495,7 @@ if (authenticated && !dbReady) {
       .tb-months .tb-pick.active svg { display: none; }
       .tb-months .month-picker-wrap { padding-left: 3px; margin-left: 0; }
       .tb-months .tb-pick span { overflow: hidden; text-overflow: ellipsis; }
-      .month-picker-dropdown { right: 0; min-width: 220px; }
+      .month-picker-dropdown { right: 0; min-width: 280px; }
 
       /* ── Stat cards — 2 col grid, 3rd full width ── */
       .stat-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
@@ -2734,6 +2792,206 @@ if (authenticated && !dbReady) {
       .cf-month-card { padding: 14px; }
       .cf-mh-title { font-size: 0.88rem; }
     }
+
+
+    /* ── Foyda: solishtirish va sparkline ── */
+    .pf-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .pf-hero-spark { position: relative; flex-shrink: 0; width: 160px; height: 44px; margin-bottom: 4px; color: var(--c, var(--green)); }
+    .pf-hero-spark:empty { display: none; }
+    .pf-spark-label { position: absolute; right: 0; top: -16px; font-size: 0.62rem; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.8px; }
+    .pf-hero-spark svg, .pf-spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .sp-area { fill: color-mix(in srgb, currentColor 16%, transparent); stroke: none; }
+    .sp-line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .sp-dot { fill: currentColor; }
+    .pf-hero-sub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pf-delta { display: inline-flex; align-items: center; gap: 8px; }
+    .pf-delta:empty { display: none; }
+    .pf-d {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default;
+    }
+    .pf-d.is-up { color: #34d399; background: rgba(16,185,129,0.14); }
+    .pf-d.is-down { color: #f87171; background: rgba(239,68,68,0.14); }
+    .pf-d.is-flat { color: var(--text-3); background: color-mix(in srgb, var(--text-0) 6%, transparent); }
+    .pf-d-note { font-size: 0.76rem; color: var(--text-3); font-weight: 500; }
+    .pf-delta.is-big + span { padding-left: 10px; border-left: 1px solid var(--border-light); }
+    .pf-delta.is-big:empty + span { padding-left: 0; border-left: none; }
+    .pf-proj-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
+    .pf-proj-foot .pf-d { height: 20px; font-size: 0.68rem; padding: 0 7px; }
+    .pf-spark { width: 84px; height: 26px; color: var(--c); flex-shrink: 0; margin-left: auto; }
+    .pf-fade { animation: pfFadeIn 0.5s ease both; }
+    @keyframes pfFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* ── Tafsilot: ochilib-yopiladigan guruhlar ── */
+    .profit-breakdown { max-width: 760px; border-radius: 18px; padding: 18px 20px 12px; }
+    .profit-breakdown .pb-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .pb-toggle-all {
+      height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent;
+      color: var(--text-3); font-size: 0.7rem; font-weight: 600; font-family: inherit; cursor: pointer; text-transform: none; letter-spacing: 0;
+    }
+    .pb-toggle-all:hover { color: var(--text-0); border-color: var(--border-light); }
+    .pb-grp { border-top: 1px solid var(--border); }
+    .pb-grp:first-of-type { border-top: none; }
+    .pb-grp summary {
+      display: flex; align-items: center; gap: 10px; padding: 13px 4px; cursor: pointer; list-style: none;
+      border-radius: 8px; transition: background 0.15s;
+    }
+    .pb-grp summary::-webkit-details-marker { display: none; }
+    .pb-grp summary:hover { background: color-mix(in srgb, var(--text-0) 3%, transparent); }
+    .pb-grp-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--c); flex-shrink: 0; }
+    .pb-grp-name { font-size: 0.86rem; font-weight: 700; color: var(--text-0); }
+    .pb-grp-sum { margin-left: auto; font-size: 0.88rem; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+    .pb-grp-chev { color: var(--text-4); transition: transform 0.2s; flex-shrink: 0; }
+    .pb-grp[open] .pb-grp-chev { transform: rotate(180deg); }
+    .pb-grp-body { padding: 0 4px 10px 23px; }
+    .pb-grp[open] .pb-grp-body { animation: pfFadeIn 0.25s ease both; }
+    .pb-grp-body .pb-row { padding: 9px 0; font-size: 0.8rem; }
+    .pb-grp-body .pb-name { width: 140px; }
+
+    /* ───── SHARHLAR ───── */
+    .rv-page { max-width: 1080px; }
+    .rv-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .rv-h1 { font-size: 1.5rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; }
+    .rv-sub { margin-top: 4px; font-size: 0.82rem; color: var(--text-3); }
+    .rv-btn {
+      display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; flex-shrink: 0;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2);
+      color: var(--text-2); font-size: 0.79rem; font-weight: 600; font-family: inherit; cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .rv-btn:hover { border-color: var(--border-light); color: var(--text-0); background: var(--bg-3); }
+    .rv-btn.is-busy svg { animation: spin 0.8s linear infinite; }
+
+    .rv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .rv-stat {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
+      padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2);
+    }
+    .rv-stat::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--c, var(--text-4)), transparent); }
+    .rv-stat span { font-size: 0.68rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; }
+    .rv-stat b { font-size: 1.6rem; font-weight: 800; color: var(--text-0); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .rv-stat b i { font-style: normal; font-size: 0.7em; color: #f5b83d; }
+    .rv-stat.is-pend { --c: #f59e0b; }
+    .rv-stat.is-ok { --c: var(--green); }
+    .rv-stat.is-no { --c: var(--red); }
+    .rv-stat.is-avg { --c: #f5b83d; }
+
+    .rv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .rv-tabs { display: flex; gap: 2px; height: 40px; padding: 4px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2); }
+    .rv-tabs button {
+      display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; white-space: nowrap;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-3);
+      font-size: 0.79rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: color 0.15s, background 0.15s;
+    }
+    .rv-tabs button b {
+      min-width: 22px; height: 20px; padding: 0 6px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 700; background: color-mix(in srgb, var(--text-0) 8%, transparent); color: var(--text-2);
+    }
+    .rv-tabs button:hover:not(.active) { color: var(--text-0); background: color-mix(in srgb, var(--text-0) 5%, transparent); }
+    .rv-tabs button.active { background: var(--accent); color: var(--bg-0); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+    .rv-tabs button.active b { background: color-mix(in srgb, var(--bg-0) 15%, transparent); color: var(--bg-0); }
+    .rv-search {
+      display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; width: 300px; max-width: 100%;
+      border: 1px solid var(--border); border-radius: 11px; background: var(--bg-2); color: var(--text-3);
+      transition: border-color 0.15s;
+    }
+    .rv-search:focus-within { border-color: var(--border-light); color: var(--text-1); }
+    .rv-search input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; color: var(--text-0); font-size: 0.82rem; font-family: inherit; }
+    .rv-search input::placeholder { color: var(--text-4); }
+
+    .rv-bulk {
+      display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px 6px 16px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s;
+    }
+    .rv-bulk[hidden] { display: none; }
+    .rv-bulk.is-active { background: color-mix(in srgb, var(--text-0) 4%, var(--bg-2)); border-color: var(--border-light); }
+    .rv-bulk-txt { font-size: 0.8rem; font-weight: 600; color: var(--text-2); }
+    .rv-bulk-actions { margin-left: auto; display: flex; gap: 8px; }
+
+    .rv-check { position: relative; display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; cursor: pointer; }
+    .rv-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .rv-check span {
+      width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--text-4); background: transparent;
+      transition: background 0.15s, border-color 0.15s; position: relative;
+    }
+    .rv-check input:checked + span, .rv-check input:indeterminate + span { background: var(--accent); border-color: var(--accent); }
+    .rv-check input:checked + span::after {
+      content: ''; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
+      border: solid var(--bg-0); border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .rv-check input:indeterminate + span::after { content: ''; position: absolute; left: 3px; right: 3px; top: 7px; height: 2px; background: var(--bg-0); border-radius: 2px; }
+    .rv-check input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    .rv-list { display: flex; flex-direction: column; gap: 8px; }
+    .rv-card {
+      display: flex; align-items: flex-start; gap: 14px; padding: 16px;
+      border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2);
+      transition: border-color 0.15s, background 0.15s, opacity 0.2s, transform 0.2s;
+    }
+    .rv-card:hover { border-color: var(--border-light); }
+    .rv-card.is-sel { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: color-mix(in srgb, var(--text-0) 3%, var(--bg-2)); }
+    .rv-card.is-leaving { opacity: 0; transform: translateX(12px); }
+    .rv-card > .rv-check { margin-top: 9px; }
+    .rv-card-sk { align-items: center; }
+    .rv-ava {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+      font-size: 0.9rem; font-weight: 800; color: var(--text-0);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--text-0) 14%, var(--bg-3)), var(--bg-3));
+      border: 1px solid var(--border-light);
+    }
+    .rv-main { flex: 1; min-width: 0; }
+    .rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rv-name { font-size: 0.9rem; font-weight: 700; color: var(--text-0); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rv-stars { font-size: 0.82rem; letter-spacing: 1px; color: color-mix(in srgb, var(--text-0) 15%, transparent); white-space: nowrap; }
+    .rv-stars i { font-style: normal; color: #f5b83d; }
+    .rv-prod { font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; color: #fca5a5; background: rgba(239,68,68,0.12); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rv-date { margin-left: auto; font-size: 0.72rem; color: var(--text-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rv-body { margin-top: 6px; font-size: 0.86rem; line-height: 1.55; color: var(--text-2); word-break: break-word; white-space: pre-line; }
+    .rv-acts { display: flex; gap: 6px; flex-shrink: 0; align-self: center; }
+    .rv-act {
+      height: 32px; padding: 0 12px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; font-family: inherit; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--text-2); white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .rv-act.is-ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 35%, var(--border)); }
+    .rv-act.is-ok:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .rv-act.is-no { color: #f87171; border-color: color-mix(in srgb, var(--red) 35%, var(--border)); }
+    .rv-act.is-no:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .rv-empty { padding: 48px 20px; text-align: center; font-size: 0.86rem; color: var(--text-3); border: 1px dashed var(--border-light); border-radius: 14px; }
+    .rv-empty.is-err { color: #f87171; }
+    .rv-more { margin-top: 4px; height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-2); font-size: 0.8rem; font-weight: 600; font-family: inherit; cursor: pointer; }
+    .rv-more:hover { color: var(--text-0); border-color: var(--border-light); }
+
+    @media (max-width: 640px) {
+      .rv-top { align-items: center; margin-bottom: 14px; }
+      .pf-hero-spark { width: 96px; height: 34px; }
+      .pf-spark-label { display: none; }
+      .pf-d-note { display: none; }
+      .pf-delta.is-big + span { padding-left: 0; border-left: none; }
+      .pf-spark { width: 64px; }
+      .profit-breakdown { padding: 14px 14px 8px; border-radius: 14px; }
+      .pb-grp-body { padding-left: 8px; }
+      .pb-grp-body .pb-name { width: 96px; }
+      .rv-h1 { font-size: 1.25rem; }
+      .rv-sub { display: none; }
+      .rv-btn span { display: none; }
+      .rv-btn { width: 38px; padding: 0; justify-content: center; }
+      .rv-stats { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+      .rv-stat { padding: 13px 14px; }
+      .rv-stat b { font-size: 1.3rem; }
+      .rv-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+      .rv-tabs { display: grid; grid-template-columns: repeat(3, 1fr); height: 42px; }
+      .rv-tabs button { justify-content: center; padding: 0 4px; font-size: 0.72rem; gap: 5px; height: 32px; }
+      .rv-tabs button b { min-width: 18px; height: 18px; padding: 0 5px; font-size: 0.62rem; }
+      .rv-search { width: 100%; }
+      .rv-bulk { padding-left: 14px; flex-wrap: wrap; }
+      .rv-card { flex-wrap: wrap; gap: 10px 12px; padding: 14px; }
+      .rv-card > .rv-check { margin-top: 9px; }
+      .rv-main { flex-basis: calc(100% - 80px); }
+      .rv-date { margin-left: 0; width: 100%; }
+      .rv-acts { width: 100%; padding-left: 30px; }
+      .rv-acts .rv-act { flex: 1; height: 36px; }
+    }
   </style>
 
   {authenticated && !isAssistant && (
@@ -2767,42 +3025,191 @@ if (authenticated && !dbReady) {
           return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
         });
       }
+      // ───── SHARHLAR: moderatsiya ─────
+      var rvAllList = [], rvTab = 'pending', rvSel = new Set(), rvLimit = 40, rvLoaded = false;
+      var RV_ACT = {
+        pending:  [['approve', 'Tasdiqlash', 'ok'], ['reject', 'Rad etish', 'no']],
+        approved: [['reject', 'Yashirish', 'no']],
+        rejected: [['approve', 'Tiklash', 'ok']],
+      };
+      var RV_EMPTY = { pending: "Kutilayotgan sharh yo'q", approved: "Tasdiqlangan sharh yo'q", rejected: "Rad etilgan sharh yo'q" };
+
       async function fetchReviews() {
         var box = document.getElementById('reviewsTable');
-        var cnt = document.getElementById('reviewsPendingCount');
-        if (box) box.innerHTML = '<div style="padding:20px;color:#888">Yuklanmoqda...</div>';
+        var btn = document.getElementById('rvRefresh');
+        if (btn) btn.classList.add('is-busy');
+        if (box && !rvLoaded) box.innerHTML = [0, 1, 2].map(function() {
+          return '<div class="rv-card rv-card-sk"><span class="sk" style="width:36px;height:36px;border-radius:50%"></span><div style="flex:1"><span class="sk" style="width:140px"></span><span class="sk" style="width:70%;margin-top:12px"></span><span class="sk" style="width:40%;margin-top:8px"></span></div></div>';
+        }).join('');
         try {
-          var res = await fetch('/api/reviews');
-          if (!res.ok) { if (box) box.innerHTML = '<div style="padding:20px;color:#c00">Xatolik: ' + res.status + '</div>'; return; }
+          var res = await fetch('/api/reviews?all=1');
+          if (res.status === 401) { location.reload(); return; }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           var j = await res.json();
-          var list = j.reviews || [];
-          if (cnt) cnt.textContent = list.length;
-          if (!list.length) { if (box) box.innerHTML = '<div style="padding:20px;color:#888">Kutilayotgan sharh yo\'q</div>'; return; }
-          box.innerHTML = list.map(function (r) {
-            return '<div style="border-bottom:1px solid #eee;padding:14px 16px">'
-              + '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">'
-              + '<strong>' + escRv(r.author_name) + '</strong>'
-              + '<span style="color:#F5A623;white-space:nowrap">' + '★'.repeat(r.rating) + '</span>'
-              + '</div>'
-              + '<div style="color:#555;font-size:0.9rem;margin-bottom:10px">' + escRv(r.body) + '</div>'
-              + '<div style="display:flex;gap:8px">'
-              + '<button class="rf-btn" style="background:#10B981;color:#fff;border:none" onclick="moderateReview(\'' + r.id + '\',\'approve\')">Tasdiqlash</button>'
-              + '<button class="rf-btn" style="background:#EF4444;color:#fff;border:none" onclick="moderateReview(\'' + r.id + '\',\'reject\')">Rad etish</button>'
-              + '</div></div>';
-          }).join('');
+          rvAllList = j.reviews || [];
+          rvLoaded = true;
+          rvRender();
         } catch (e) {
-          if (box) box.innerHTML = '<div style="padding:20px;color:#c00">Tarmoq xatosi</div>';
+          if (box) box.innerHTML = '<div class="rv-empty is-err">Yuklab bo\'lmadi. Qayta urinib ko\'ring.</div>';
+        } finally {
+          if (btn) btn.classList.remove('is-busy');
         }
       }
+
+      // Sidebar: kutilayotgan sharhlar soni (har 5 daqiqada tekshiriladi)
+      function sbRvBadge(n) {
+        var b = document.getElementById('sbRvBadge');
+        if (!b) return;
+        b.hidden = !(n > 0);
+        b.textContent = n > 99 ? '99+' : String(n || 0);
+      }
+      async function sbRvCheck() {
+        try {
+          var r = await fetch('/api/reviews');
+          if (!r.ok) return;
+          var j = await r.json();
+          sbRvBadge((j.reviews || []).length);
+        } catch (e) {}
+      }
+
+      function rvSetTab(t) {
+        rvTab = t; rvSel.clear(); rvLimit = 40;
+        document.querySelectorAll('#rvTabs button').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === t); });
+        rvRender();
+      }
+
+      function rvDate(d) {
+        var x = new Date(d);
+        return x.toLocaleString('ru-RU', { timeZone: 'Asia/Tashkent', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+      }
+
+      function rvVisible() {
+        var q = (document.getElementById('rvSearch') || {}).value || '';
+        q = q.trim().toLowerCase();
+        return rvAllList.filter(function(r) {
+          if (r.status !== rvTab) return false;
+          if (!q) return true;
+          return (String(r.author_name) + ' ' + String(r.body)).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+
+      function rvRender() {
+        var by = { pending: 0, approved: 0, rejected: 0 }, sum = 0;
+        rvAllList.forEach(function(r) { by[r.status] = (by[r.status] || 0) + 1; if (r.status === 'approved') sum += +r.rating || 0; });
+        var avg = by.approved ? (sum / by.approved) : 0;
+        var st = document.getElementById('rvStats');
+        if (st) st.innerHTML = [
+          ['Kutilayotgan', by.pending, 'is-pend'], ['Tasdiqlangan', by.approved, 'is-ok'], ['Rad etilgan', by.rejected, 'is-no'],
+        ].map(function(x) { return '<div class="rv-stat ' + x[2] + '"><span>' + x[0] + '</span><b>' + fmtMoney(x[1]) + '</b></div>'; }).join('')
+          + '<div class="rv-stat is-avg"><span>O\'rtacha baho</span><b>' + avg.toFixed(2) + ' <i>★</i></b></div>';
+        document.querySelectorAll('#rvTabs button').forEach(function(b) { b.querySelector('b').textContent = by[b.dataset.tab] || 0; });
+        sbRvBadge(by.pending);
+
+        var list = rvVisible();
+        // tanlov faqat ko'rinayotganlar ichida qoladi
+        var visIds = new Set(list.map(function(r) { return r.id; }));
+        rvSel.forEach(function(id) { if (!visIds.has(id)) rvSel.delete(id); });
+
+        var box = document.getElementById('reviewsTable');
+        if (!box) return;
+        if (!list.length) {
+          box.innerHTML = '<div class="rv-empty">' + RV_EMPTY[rvTab] + '</div>';
+        } else {
+          var shown = list.slice(0, rvLimit);
+          box.innerHTML = shown.map(function(r) {
+            var name = String(r.author_name || '?');
+            var rating = Math.max(0, Math.min(5, +r.rating || 0));
+            var acts = RV_ACT[r.status] || [];
+            return '<div class="rv-card' + (rvSel.has(r.id) ? ' is-sel' : '') + '" data-id="' + escRv(r.id) + '">'
+              + '<label class="rv-check"><input type="checkbox"' + (rvSel.has(r.id) ? ' checked' : '') + ' onchange="rvToggle(\'' + escRv(r.id) + '\', this.checked)" /><span></span></label>'
+              + '<div class="rv-ava">' + escRv(name.trim().charAt(0).toUpperCase()) + '</div>'
+              + '<div class="rv-main">'
+              +   '<div class="rv-head">'
+              +     '<span class="rv-name">' + escRv(name) + '</span>'
+              +     '<span class="rv-stars" title="' + rating + ' / 5"><i>' + '★'.repeat(rating) + '</i>' + '★'.repeat(5 - rating) + '</span>'
+              +     (r.product && r.product !== 'premium' ? '<span class="rv-prod">' + escRv(r.product) + '</span>' : '')
+              +     '<span class="rv-date">' + rvDate(r.created_at) + '</span>'
+              +   '</div>'
+              +   '<div class="rv-body">' + escRv(r.body) + '</div>'
+              + '</div>'
+              + '<div class="rv-acts">' + acts.map(function(a) {
+                  return '<button class="rv-act is-' + a[2] + '" onclick="moderateReview(\'' + escRv(r.id) + '\',\'' + a[0] + '\')">' + a[1] + '</button>';
+                }).join('') + '</div>'
+              + '</div>';
+          }).join('')
+          + (list.length > rvLimit ? '<button class="rv-more" onclick="rvLimit += 40; rvRender()">Yana ko\'rsatish (' + (list.length - rvLimit) + ')</button>' : '');
+        }
+        rvBulkSync(list);
+      }
+
+      function rvBulkSync(list) {
+        list = list || rvVisible();
+        var bulk = document.getElementById('rvBulk');
+        var all = document.getElementById('rvAll');
+        var txt = document.getElementById('rvBulkTxt');
+        var actsEl = document.getElementById('rvBulkActions');
+        if (!bulk) return;
+        bulk.hidden = !list.length;
+        var n = rvSel.size;
+        all.checked = n > 0 && n === list.length;
+        all.indeterminate = n > 0 && n < list.length;
+        txt.textContent = n ? n + ' ta tanlandi' : 'Hammasini belgilash (' + list.length + ')';
+        bulk.classList.toggle('is-active', n > 0);
+        actsEl.innerHTML = n ? (RV_ACT[rvTab] || []).map(function(a) {
+          return '<button class="rv-act is-' + a[2] + '" onclick="rvBulk(\'' + a[0] + '\')">' + a[1] + ' (' + n + ')</button>';
+        }).join('') : '';
+      }
+
+      function rvToggle(id, on) {
+        if (on) rvSel.add(id); else rvSel.delete(id);
+        var card = document.querySelector('.rv-card[data-id="' + CSS.escape(id) + '"]');
+        if (card) card.classList.toggle('is-sel', on);
+        rvBulkSync();
+      }
+      function rvToggleAll(on) {
+        rvSel.clear();
+        if (on) rvVisible().forEach(function(r) { rvSel.add(r.id); });
+        rvRender();
+      }
+
+      function rvApplyLocal(ids, action) {
+        var st = action === 'approve' ? 'approved' : 'rejected';
+        var set = new Set(ids);
+        rvAllList.forEach(function(r) { if (set.has(r.id)) r.status = st; });
+        ids.forEach(function(id) { rvSel.delete(id); });
+      }
+
       async function moderateReview(id, action) {
+        var card = document.querySelector('.rv-card[data-id="' + CSS.escape(id) + '"]');
+        if (card) card.classList.add('is-leaving');
         try {
           var res = await fetch('/api/reviews', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: action, id: id })
           });
-          if (res.ok) fetchReviews();
-          else alert('Xatolik: ' + res.status);
-        } catch (e) { alert('Tarmoq xatosi'); }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          rvApplyLocal([id], action);
+          setTimeout(rvRender, card ? 220 : 0);
+        } catch (e) {
+          if (card) card.classList.remove('is-leaving');
+          alert('Xatolik: ' + e.message);
+        }
+      }
+
+      async function rvBulk(action) {
+        var ids = Array.from(rvSel);
+        if (!ids.length) return;
+        var verb = action === 'approve' ? (rvTab === 'rejected' ? 'tiklansinmi' : 'tasdiqlansinmi') : (rvTab === 'approved' ? 'yashirilsinmi' : 'rad etilsinmi');
+        if (!confirm(ids.length + ' ta sharh ' + verb + '?')) return;
+        try {
+          var res = await fetch('/api/reviews', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: action, ids: ids })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          rvApplyLocal(ids, action);
+          rvRender();
+        } catch (e) { alert('Xatolik: ' + e.message); }
       }
 
       // ───── REJA: maqolalar rejasi ─────
@@ -2984,7 +3391,7 @@ if (authenticated && !dbReady) {
           var act = document.querySelector('.sb-dropdown-menu a.active .dd-label');
           sub = act ? act.textContent.trim() : '';
         } else {
-          var a = document.querySelector('#sidebar-nav > a[data-section="' + name + '"] > span:not(.sb-icon)');
+          var a = document.querySelector('#sidebar-nav > a[data-section="' + name + '"] > span:not(.sb-icon):not(.sb-badge)');
           main = a ? a.textContent.trim() : '';
         }
         t.innerHTML = esc(main) + (sub ? '<span>' + esc(sub) + '</span>' : '');
@@ -3147,6 +3554,9 @@ if (authenticated && !dbReady) {
         html += '<div class="month-picker-dropdown" id="monthPicker">';
         html += '<div class="mp-year"><button onclick="changePickerYear(-1)">‹</button><span id="pickerYearLabel">' + pickerYear + '</span><button onclick="changePickerYear(1)">›</button></div>';
         html += '<div class="mp-grid" id="pickerGrid"></div>';
+        html += '<div class="mp-range"><div class="mp-range-title">Sana oralig\'i</div>'
+          + '<div class="mp-range-row"><input type="date" id="mpFrom" aria-label="Boshlanish sanasi"><span>→</span><input type="date" id="mpTo" aria-label="Tugash sanasi"></div>'
+          + '<button type="button" class="mp-range-go" onclick="setRange()">Ko\'rsatish</button></div>';
         html += '</div></div>';
         el.innerHTML = html;
         renderPickerGrid();
@@ -3156,6 +3566,48 @@ if (authenticated && !dbReady) {
         e.stopPropagation();
         var dd = document.getElementById('monthPicker');
         dd.classList.toggle('open');
+        if (dd.classList.contains('open')) {
+          var today = new Date(Date.now() + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          var f = document.getElementById('mpFrom'), t = document.getElementById('mpTo');
+          if (f && t) {
+            f.max = today; t.max = today;
+            if (salesFrom) { f.value = salesFrom; t.value = salesTo || salesFrom; }
+          }
+        }
+      }
+
+      // Ixtiyoriy sana oralig'i (masalan 05.11 → 20.11)
+      function setRange() {
+        var f = (document.getElementById('mpFrom') || {}).value || '';
+        var t = (document.getElementById('mpTo') || {}).value || f;
+        if (!f) { var fi = document.getElementById('mpFrom'); if (fi) fi.focus(); return; }
+        if (t < f) { var x = f; f = t; t = x; }
+        var today = new Date(Date.now() + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        if (t > today) t = today;
+        var short = function(d) { return d.slice(8, 10) + '.' + d.slice(5, 7); };
+
+        currentMonth = null;
+        currentPeriod = 'custom_range';
+        document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tb-months > button').forEach(b => b.classList.remove('active'));
+        var pb = document.getElementById('tbPickBtn');
+        if (pb) {
+          pb.classList.add('active');
+          pb.innerHTML = TB_PICK_HTML.replace('<span>Tanlash</span>', '<span>' + short(f) + (t !== f ? ' – ' + short(t) : '') + '</span>');
+        }
+        var dd = document.getElementById('monthPicker');
+        if (dd) dd.classList.remove('open');
+
+        salesFrom = f;
+        salesTo = t;
+        var dfrom = document.getElementById('salesDateFrom');
+        var dto = document.getElementById('salesDateTo');
+        if (dfrom) dfrom.value = f;
+        if (dto) dto.value = t;
+        renderPickerGrid();
+        chartPeriod = 'month';
+        fetchStats();
+        fetchAnalytics();
       }
 
       function changePickerYear(delta) {
@@ -3289,12 +3741,19 @@ if (authenticated && !dbReady) {
         return 'pill pill-bot pill-bot-' + botColors[name];
       }
 
+      // Live belgisi: nuqta, matn va ramka bir xil rangda (ok / loading / err)
+      function tbLive(state) {
+        var el = document.getElementById('refreshDot');
+        if (!el) return;
+        el.classList.toggle('is-loading', state === 'loading');
+        el.classList.toggle('is-err', state === 'err');
+        el.title = state === 'err' ? "Ulanishda xato. 30 soniyadan keyin qayta urinadi" : state === 'loading' ? 'Yangilanmoqda...' : 'Har 30s yangilanadi';
+      }
+
       async function fetchStats() {
-        var dot = document.querySelector('.live-dot');
-        var txt = document.querySelector('.live-text');
-        if (dot) { dot.style.background = 'var(--orange)'; dot.style.boxShadow = '0 0 8px rgba(245,158,11,0.5)'; }
-        if (txt) txt.style.color = 'var(--orange)';
+        tbLive('loading');
         var reqKey = pfKey();
+        if (currentSection === 'profit') pfFetchExtra();
         if (reqKey !== pfShownKey) renderProfitLoading(false, false);
         try {
           var statsUrl = '/api/stats?period=' + currentPeriod + '&ap=' + chartPeriod + '&source=' + currentSource;
@@ -3304,14 +3763,14 @@ if (authenticated && !dbReady) {
           if (res.status === 401) { location.reload(); return; }
           statsData = await res.json();
           pfKeyStats = reqKey;
+          // Uzgets endi shu javobning ichida keladi (alohida ketma-ket so'rov shart emas)
+          if (statsData.uzOrders && statsData.uzOrders.overview) { uzgetsOv = statsData.uzOrders.overview; pfKeyUz = reqKey; }
           sourceData[currentSource] = { orders: statsData.orders, analytics: statsData.analytics, buyerInsights: statsData.buyerInsights };
           renderAll();
-          if (currentSource === 'all') fetchUzgetsProfit();
-          if (dot) { dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 8px rgba(16,185,129,0.5)'; }
-          if (txt) txt.style.color = 'var(--green)';
+          if (currentSource === 'all' && !statsData.uzOrders) fetchUzgetsProfit();
+          tbLive('ok');
         } catch (e) {
-          if (dot) { dot.style.background = 'var(--red)'; dot.style.boxShadow = '0 0 8px rgba(239,68,68,0.5)'; }
-          if (txt) txt.style.color = 'var(--red)';
+          tbLive('err');
         }
         var loader = document.getElementById('loading');
         if (loader) loader.style.display = 'none';
@@ -3319,6 +3778,7 @@ if (authenticated && !dbReady) {
 
       async function fetchSourceData(source) {
         var reqKey = pfKey(source);
+        if (currentSection === 'profit') pfFetchExtra();
         if (reqKey !== pfShownKey) renderProfitLoading(false, false);
         try {
           var params = 'period=' + currentPeriod + '&source=' + source + '&ap=' + chartPeriod;
@@ -3328,6 +3788,7 @@ if (authenticated && !dbReady) {
           if (res.status === 401) { location.reload(); return; }
           var data = await res.json();
           pfKeyStats = reqKey;
+          if (source === 'all' && data.uzOrders && data.uzOrders.overview) { uzgetsOv = data.uzOrders.overview; pfKeyUz = reqKey; }
           sourceData[source] = { orders: data.orders, analytics: data.analytics, buyerInsights: data.buyerInsights };
           statsData.orders = data.orders;
           statsData.analytics = data.analytics;
@@ -3336,7 +3797,7 @@ if (authenticated && !dbReady) {
           renderBuyerInsights();
           renderProfit(statsData.orders);
           renderCharts();
-          if (source === 'all') fetchUzgetsProfit();
+          if (source === 'all' && !data.uzOrders) fetchUzgetsProfit();
         } catch (e) { console.error('Source fetch error:', e); }
       }
 
@@ -4028,6 +4489,99 @@ if (authenticated && !dbReady) {
         });
       }
 
+      // ───── Oldingi davr bilan solishtirish + 7 kunlik sparkline ─────
+      var pfExtra = null, pfExtraBusy = null, pfCur = {};
+      function pfExtraKey() { return currentPeriod + '|' + (salesFrom || '') + '|' + (salesTo || ''); }
+
+      async function pfFetchExtra(force) {
+        var k = pfExtraKey();
+        if (pfExtraBusy === k) return;
+        if (!force && pfExtra && pfExtra.key === k && Date.now() - pfExtra.at < 5 * 60 * 1000) return;
+        pfExtraBusy = k;
+        try {
+          var q = 'period=' + currentPeriod + (salesFrom ? '&salesFrom=' + salesFrom : '') + (salesTo ? '&salesTo=' + salesTo : '');
+          var r = await fetch('/api/profit-extra?' + q);
+          if (!r.ok) return;
+          var d = await r.json();
+          pfExtra = { key: k, at: Date.now(), data: d };
+          if (k === pfExtraKey()) pfApplyExtra(true);
+        } catch (e) { console.error('profit-extra:', e); }
+        finally { if (pfExtraBusy === k) pfExtraBusy = null; }
+      }
+
+      function pfDeltaHTML(cur, prev, label, big) {
+        cur = Math.round(cur || 0); prev = Math.round(prev || 0);
+        var note = big ? '<span class="pf-d-note">' + esc(label) + ': ' + fmtMoney(prev) + " so'm</span>" : '';
+        var tip = esc(label) + ': ' + fmtMoney(prev) + " so'm";
+        if (!prev && !cur) return '<span class="pf-d is-flat" title="' + tip + '">0%</span>' + note;
+        if (!prev) return '<span class="pf-d is-up" title="' + tip + '">yangi</span>' + note;
+        var pct = (cur - prev) / Math.abs(prev) * 100;
+        var cls = pct >= 0.5 ? 'is-up' : pct <= -0.5 ? 'is-down' : 'is-flat';
+        var arrow = cls === 'is-up' ? '↑' : cls === 'is-down' ? '↓' : '→';
+        var a = Math.abs(pct);
+        var num = a >= 1000 ? '999+' : a.toFixed(a < 10 ? 1 : 0);
+        return '<span class="pf-d ' + cls + '" title="' + tip + '">' + arrow + ' ' + num + '%</span>' + note;
+      }
+
+      function pfSparkSVG(vals, days, w, h) {
+        var max = Math.max.apply(null, vals), min = Math.min(0, Math.min.apply(null, vals));
+        var rng = (max - min) || 1, step = w / (vals.length - 1);
+        var pts = vals.map(function(v, i) { return [i * step, h - 3 - (v - min) / rng * (h - 6)]; });
+        var line = pts.map(function(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+        var last = pts[pts.length - 1];
+        var tip = days.map(function(d, i) { return d.slice(8, 10) + '.' + d.slice(5, 7) + ': ' + fmtMoney(Math.round(vals[i])); }).join('\n');
+        return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-label="Oxirgi 7 kun"><title>Oxirgi 7 kun\n' + tip + '</title>'
+          + '<path class="sp-area" d="M0,' + h + ' L' + line.split(' ').join(' L') + ' L' + w + ',' + h + ' Z"/>'
+          + '<polyline class="sp-line" points="' + line + '" vector-effect="non-scaling-stroke"/>'
+          + '<circle class="sp-dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.4"/></svg>';
+      }
+
+      function pfApplyExtra(animate) {
+        var root = document.querySelector('.profit-cards');
+        if (!root || !pfExtra || pfExtra.key !== pfExtraKey()) return;
+        var d = pfExtra.data || {};
+        root.querySelectorAll('[data-pfd]').forEach(function(el) {
+          var k = el.dataset.pfd;
+          if (!(k in pfCur) || !d.prev) return;
+          el.innerHTML = pfDeltaHTML(pfCur[k], d.prev[k], d.prevLabel || 'oldingi davr', el.classList.contains('is-big'));
+          if (animate) { el.classList.remove('pf-fade'); void el.offsetWidth; el.classList.add('pf-fade'); }
+        });
+        var series = d.series || [];
+        if (series.length > 1) {
+          var days = series.map(function(x) { return x.d; });
+          root.querySelectorAll('[data-pfs]').forEach(function(el) {
+            var k = el.dataset.pfs;
+            var vals = series.map(function(x) { return +x[k] || 0; });
+            var big = el.classList.contains('pf-hero-spark');
+            el.innerHTML = (big ? '<span class="pf-spark-label">7 kun</span>' : '') + pfSparkSVG(vals, days, big ? 160 : 84, big ? 44 : 26);
+            if (animate) { el.classList.remove('pf-fade'); void el.offsetWidth; el.classList.add('pf-fade'); }
+          });
+        }
+      }
+
+      // Tafsilot guruhlari: ochiq holat 30s yangilanishda saqlanadi
+      var pbOpen = new Set();
+      var PB_COLORS = { sj: '#10b981', uz: '#22d3ee', ps: '#60a5fa', p24: '#f59e0b', ud: '#c084fc' };
+      function pbGroup(k, name, sum, rows) {
+        return '<details class="pb-grp" data-g="' + k + '"' + (pbOpen.has(k) ? ' open' : '') + ' style="--c:' + PB_COLORS[k] + '">'
+          + '<summary><span class="pb-grp-dot"></span><span class="pb-grp-name">' + name + '</span>'
+          + '<span class="pb-grp-sum">' + fmtMoney(sum) + " so'm</span>"
+          + '<svg class="pb-grp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+          + '</summary><div class="pb-grp-body">' + rows + '</div></details>';
+      }
+      function pbToggleAll() {
+        var all = document.querySelectorAll('.profit-breakdown .pb-grp');
+        var openAll = pbOpen.size < all.length;
+        all.forEach(function(g) { g.open = openAll; });
+      }
+      document.addEventListener('toggle', function(e) {
+        var g = e.target;
+        if (!g.classList || !g.classList.contains('pb-grp')) return;
+        if (g.open) pbOpen.add(g.dataset.g); else pbOpen.delete(g.dataset.g);
+        var b = document.querySelector('.pb-toggle-all');
+        if (b) b.textContent = pbOpen.size >= document.querySelectorAll('.profit-breakdown .pb-grp').length ? 'Hammasini yopish' : 'Hammasini ochish';
+      }, true);
+
       function renderProfitLoading(statsOk, uzOk) {
         var cardsEl = document.querySelector('.profit-cards');
         if (!cardsEl) return;
@@ -4190,8 +4744,11 @@ if (authenticated && !dbReady) {
               <span class="pf-hero-label"><span class="pf-hero-dot"></span>${esc(heroLabel)}</span>
               <span class="pf-hero-period">${esc(pfPeriodLabel())}</span>
             </div>
-            <div class="pf-hero-value">${pfNum('hero', heroValue, reveal, 150)}<span class="pf-hero-cur">so'm</span></div>
-            <div class="pf-hero-sub">${esc(heroSub)}</div>`
+            <div class="pf-hero-row">
+              <div class="pf-hero-value">${pfNum('hero', heroValue, reveal, 150)}<span class="pf-hero-cur">so'm</span></div>
+              <div class="pf-hero-spark" data-pfs="${isAll ? 'jami' : pfSrcKey(currentSource)}" style="--c:${accent}"></div>
+            </div>
+            <div class="pf-hero-sub"><span class="pf-delta is-big" data-pfd="${isAll ? 'jami' : pfSrcKey(currentSource)}"></span><span>${esc(heroSub)}</span></div>`
           + (isAll ? `
             <div class="pf-share" aria-hidden="true">${projects.map(function(p, i) {
               var w = shareOf(p.v);
@@ -4221,14 +4778,14 @@ if (authenticated && !dbReady) {
           html += `<div class="pf-projects">` + projects.map(function(p, i) {
             var w = shareOf(p.v);
             return `
-            <div class="pf-proj${reveal ? ' pf-in' : ''}" style="--c:${PF_PROJECTS[p.k].c};--d:${0.25 + i * 0.07}s">
+            <div class="pf-proj${reveal ? ' pf-in' : ''}" style="--c:${PF_PROJECTS[p.k].c};--d:${0.25 + i * 0.07}s" title="${esc(p.sub)}">
               <div class="pf-proj-head">
                 <span class="pf-proj-name"><span class="pf-proj-dot"></span>${p.name}</span>
                 <span class="pf-proj-share">${w.toFixed(w > 0 && w < 10 ? 1 : 0)}%</span>
               </div>
               <div class="pf-proj-val">${pfNum('p_' + p.k, p.v, reveal, 300 + i * 90)}<small>so'm</small></div>
               <div class="pf-proj-bar"><span style="--w:${w.toFixed(2)}%"></span></div>
-              <div class="pf-proj-sub">${p.sub}</div>
+              <div class="pf-proj-foot"><span class="pf-delta" data-pfd="${p.k}"></span><span class="pf-spark" data-pfs="${p.k}"></span></div>
             </div>`;
           }).join('') + `</div>`;
         }
@@ -4236,6 +4793,9 @@ if (authenticated && !dbReady) {
         cardsEl.className = 'profit-cards pf-all';
         cardsEl.innerHTML = html;
         pfRunCounters(cardsEl, reveal);
+        pfCur = { jami: jamiProfit, sj: starsjoyProfit, uz: uz.total, ps: psProfitTotal, p24: p24Profit, ud: udProfit };
+        pfApplyExtra(reveal);
+        if (currentSection === 'profit') pfFetchExtra();
 
         // Dynamic breakdown
         var sjRows = `
@@ -4272,18 +4832,15 @@ if (authenticated && !dbReady) {
             <div class="pb-row"><span class="pb-dot" style="background:#facc15"></span><span class="pb-name">UD Stars</span><span class="pb-revenue">${fmtMoney(ov.udStarsRevenue || 0)} so'm</span><span class="pb-arrow">&rarr;</span><span class="pb-profit">${fmtMoney(ov.udStarsProfit || 0)} so'm (12%)</span></div>
             <div class="pb-row"><span class="pb-dot" style="background:#c084fc"></span><span class="pb-name">UD Premium</span><span class="pb-revenue">${fmtMoney(ov.udPremiumRevenue || 0)} so'm</span><span class="pb-arrow">&rarr;</span><span class="pb-profit">${fmtMoney(ov.udPremiumProfit || 0)} so'm (10%)</span></div>`;
 
-        var breakdownHTML = '<div class="pb-header">Tafsilot</div>';
+        var breakdownHTML = '<div class="pb-header"><span>Tafsilot</span>'
+          + (isAll ? '<button type="button" class="pb-toggle-all" onclick="pbToggleAll()">' + (pbOpen.size >= 5 ? 'Hammasini yopish' : 'Hammasini ochish') + '</button>' : '')
+          + '</div>';
         if (isAll) {
-          breakdownHTML += `<div class="pb-group">Starsjoy<span class="pb-group-sum">${fmtMoney(starsjoyProfit)} so'm</span></div>`
-            + sjRows
-            + `<div class="pb-group">Uzgets<span class="pb-group-sum is-uz">${fmtMoney(uz.total)} so'm</span></div>`
-            + uzRows
-            + `<div class="pb-group">Premium Send<span class="pb-group-sum">${fmtMoney(psProfitTotal)} so'm</span></div>`
-            + psRows
-            + `<div class="pb-group">Premium24<span class="pb-group-sum">${fmtMoney(p24Profit)} so'm</span></div>`
-            + p24Rows
-            + `<div class="pb-group">UDONAT<span class="pb-group-sum">${fmtMoney(udProfit)} so'm</span></div>`
-            + udRows;
+          breakdownHTML += pbGroup('sj', 'Starsjoy', starsjoyProfit, sjRows)
+            + pbGroup('uz', 'Uzgets', uz.total, uzRows)
+            + pbGroup('ps', 'Premium Send', psProfitTotal, psRows)
+            + pbGroup('p24', 'Premium24', p24Profit, p24Rows)
+            + pbGroup('ud', 'UDONAT', udProfit, udRows);
         } else if (currentSource === 'starsjoy') {
           breakdownHTML += sjRows;
         } else if (currentSource === 'premium_send') {
@@ -5597,6 +6154,8 @@ if (authenticated && !dbReady) {
       showSection('profit');
       fetchStats();
       fetchMqsYesterday();
+      setTimeout(sbRvCheck, 1500);
+      setInterval(sbRvCheck, 5 * 60 * 1000);
       setInterval(fetchStats, 30000);
       setInterval(fetchMqsYesterday, 60000);
     </script>
