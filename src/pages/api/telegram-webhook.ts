@@ -223,6 +223,19 @@ function parseOrderMessage(text: string, isPremium112: boolean = false) {
   return null;
 }
 
+/**
+ * Eski buyurtma keyinroq yuborilsa backend xabarga "📅 Sana: 13.12.2026 14:48" (Toshkent) qatorini
+ * qo'shadi: foyda xabar kelgan kunga emas, buyurtma kuniga yoziladi. Qator yo'q yoki sana
+ * mantiqsiz bo'lsa (kelajak, 92 kundan eski) xabar vaqti qoladi.
+ */
+function orderTimestamp(text: string, posted: Date): Date {
+  const m = text.match(/^📅\s*Sana:\s*(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})\s*$/m);
+  if (!m) return posted;
+  const d = new Date(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00+05:00`);
+  const age = posted.getTime() - d.getTime();
+  return age >= 0 && age <= 92 * 86400000 ? d : posted;
+}
+
 export const POST: APIRoute = async ({ request }) => {
   // Verify webhook secret
   const url = new URL(request.url);
@@ -262,9 +275,10 @@ export const POST: APIRoute = async ({ request }) => {
     console.log('[WEBHOOK] chat_id=' + chatId + ' | premium_send=' + isPremiumSend + ' | premium_1_12=' + isPremium112 + ' | uzgets=' + isUzgets);
     console.log('[WEBHOOK] text:', JSON.stringify(text));
 
-    const timestamp = update.channel_post?.date
+    const postedAt = update.channel_post?.date
       ? new Date(update.channel_post.date * 1000)
       : new Date();
+    const timestamp = orderTimestamp(text, postedAt);
 
     // Telegram javobni kutolmasa (timeout) o'sha update'ni qayta yuboradi.
     // chat_id + message_id — xabarning yagona identifikatori, shu kalit bo'yicha
