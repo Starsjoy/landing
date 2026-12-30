@@ -25,6 +25,14 @@ export interface EnPost {
 // Eng yangisi birinchi
 export const EN_POSTS: EnPost[] = [
   {
+    slug: 'telegram-stars-new-year-delays',
+    title: 'Telegram Stars delayed around New Year: Uzcard and Humo',
+    excerpt:
+      'A sent notification but no Stars? StarsJoy support observations from December 30, confirmations after waiting, and how to check an order without paying twice.',
+    date: '2026-12-31',
+    tag: 'Stars',
+  },
+  {
     slug: 'buy-pubg-uc-with-uzcard',
     title: 'Buy PUBG UC with Uzcard: in Uzbek Som, No Visa Needed',
     excerpt:

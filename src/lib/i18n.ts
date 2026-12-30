@@ -14,6 +14,7 @@
 
 /** EN sahifa → uning o'zbekcha ekvivalenti */
 export const EN_TO_UZ: Record<string, string> = {
+  '/en/blog/telegram-stars-new-year-delays': '/blog/telegram-stars-yangi-yil-kechikish',
   '/en': '/',
   '/en/premium': '/premium',
   '/en/stars': '/stars',

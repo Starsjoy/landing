@@ -90,6 +90,7 @@ const GROUPS = [
   {
     title: 'Telegram Stars — xavfsizlik, refund va muammolar',
     slugs: [
+      'telegram-stars-yangi-yil-kechikish',
       'telegram-akkaunt-buzib-olinsa-stars-premium',
       'starsjoy-ishonchli-sharhlar-kafolat',
       'telegram-stars-firibgarlik-himoya',

@@ -26,6 +26,7 @@ StarsJoy sells Telegram Stars, Premium and Gifts to people in Uzbekistan, paid i
 - Blog index (English guides): https://starsjoy.uz/en/blog
 
 ### English guides
+- Telegram Stars delayed around New Year: Uzcard and Humo: https://starsjoy.uz/en/blog/telegram-stars-new-year-delays — A sent notification but no Stars? StarsJoy support observations from December 30, confirmations after waiting, and how to check an order without paying twice.
 - Buy PUBG UC with Uzcard: in Uzbek Som, No Visa Needed: https://starsjoy.uz/en/blog/buy-pubg-uc-with-uzcard — You do not need an international card for UC: an ordinary Uzcard in som is enough. Which cards work, why Midasbuy declines Uzcard, bank limits on big packs and where to get the receipt.
 - Buy PUBG UC with Click or Payme: Uzcard and Humo: https://starsjoy.uz/en/blog/pubg-uc-click-payme — You can buy UC without an international card, with an ordinary card transfer in Click or Payme. The steps, how the fee affects the amount and when a payment does not go through automatically.
 - Cheapest PUBG UC: Which Pack Gives the Lowest Price, Uzcard, Humo: https://starsjoy.uz/en/blog/cheapest-pubg-uc-uzbekistan — The price of PUBG UC depends on the pack size: in a big pack each UC is noticeably cheaper. What 1 UC costs in every pack, why small packs bought again and again cost more, and what to watch for in offers that look too cheap.
@@ -148,7 +149,7 @@ StarsJoy har to'liq 50 Stars xaridi uchun +2 ⭐, ya'ni har 100 Stars uchun +4 �
 ## Referral dasturi
 Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yoziladi: Stars'da har to'liq 50 ta uchun +3 ⭐, Premium'da har oy uchun +1 ⭐. Gift xaridi uchun referal bonusi yo'q.
 
-## Maqolalar (79 ta mavzu, har biri o'zbek va rus tilida)
+## Maqolalar (80 ta mavzu, har biri o'zbek va rus tilida)
 
 ### Telegram Stars — asoslar, narx va xarid
 
@@ -179,6 +180,7 @@ Yangi do'stning birinchi xaridi uchun taklif qilgan foydalanuvchiga bonus yozila
 - Chet elda o'zbeklar Telegram Stars/Premium sotib oladimi? (2026): https://starsjoy.uz/blog/chet-elda-telegram-stars-premium-sotib-olish (RU: https://starsjoy.uz/ru/blog/chet-elda-telegram-stars-premium-sotib-olish) — Chet eldagi o'zbeklar Telegram Stars yoki Premium sotib ola oladimi? Ha — @StarsjoySupport orqali, Uzcard/Humo/Visa bilan 10 daqiqada yetkaziladi.
 
 ### Telegram Stars — xavfsizlik, refund va muammolar
+- Telegram Stars kelmadi: Yangi yil, Uzcard va Humo: https://starsjoy.uz/blog/telegram-stars-yangi-yil-kechikish (RU: https://starsjoy.uz/ru/blog/telegram-stars-yangi-yil-kechikish) — Yangi yil arafasida Telegram Stars kelmadimi? Uzcard va Humo bilan to‘lov, yuborildi xabari, kutish va supportga murojaat qilish tartibini tushuntiramiz.
 
 - Telegram akkaunt buzib olinsa: Stars va Premium bilan nima bo'ladi? (2026): https://starsjoy.uz/blog/telegram-akkaunt-buzib-olinsa-stars-premium (RU: https://starsjoy.uz/ru/blog/telegram-akkaunt-buzib-olinsa-stars-premium) — Telegram akkauntingiz buzilsa (hack qilinsa), undagi Stars balansi va Premium obunasi bilan nima bo'ladi?
 - StarsJoy ishonchlimi? Sharhlar va kafolat (2026): https://starsjoy.uz/blog/starsjoy-ishonchli-sharhlar-kafolat (RU: https://starsjoy.uz/ru/blog/starsjoy-ishonchli-sharhlar-kafolat) — StarsJoy ishonchlimi? 8000+ buyurtma, 78 ta sanali mijoz sharhi (4.9/5), xizmat ko'rsatilmasa 100% pul qaytarish kafolati — barcha dalillar va tekshirish…
