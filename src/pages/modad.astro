@@ -3510,15 +3510,22 @@ if (authenticated && !dbReady) {
         // Joriy (to'liq emas) davr — oxirgi bucket
         var cur = B[B.length - 1], last = B[B.length - 2], prev2 = B[B.length - 3];
         var curV = val(cur), lastV = last ? val(last) : 0, prev2V = prev2 ? val(prev2) : 0;
-        // Prognoz: joriy davr oxirigacha shu sur'atda davom etsa
-        var proj = null;
+        // Prognoz: shu kungacha bo'lgani + qolgan kunlar × kutilgan kunlik sur'at.
+        // Oylikda sur'at = joriy oy sur'ati va oxirgi 30 kunning odatiy kuni (d.base) aralashmasi;
+        // joriy oy ulushi kun o'tgani sari oshadi: el / (el + 7). Oy boshidagi 1-2 kunlik sakrash butun oyga ko'paymaydi.
+        var proj = null, projEarly = false;
         var today = d.today;
+        var at = new Date(c.at); // curV olingan payt (kesh 5 daqiqagacha turadi)
+        var dayFrac = ((at.getUTCHours() + 5) % 24 + at.getUTCMinutes() / 60) / 24;
         if (g === 'month') {
           var dim = new Date(Date.UTC(+cur.d.slice(0, 4), +cur.d.slice(5, 7), 0)).getUTCDate();
-          var el = +today.slice(8, 10) - 1 + (new Date().getUTCHours() + 5) % 24 / 24;
-          if (el > 0.5) proj = curV / el * dim;
+          var el = +today.slice(8, 10) - 1 + dayFrac;
+          var base = d.base ? +(d.base[m] || {})[pj] || 0 : null;
+          if (base != null) proj = curV + (curV + 7 * base) / (el + 7) * (dim - el);
+          else if (el > 0.5) proj = curV / el * dim;
+          projEarly = proj != null && el < 7;
         } else if (g === 'week') {
-          var dw = (Date.parse(today) - Date.parse(cur.d)) / 864e5 + ((new Date().getUTCHours() + 5) % 24) / 24;
+          var dw = (Date.parse(today) - Date.parse(cur.d)) / 864e5 + dayFrac;
           if (dw > 0.5) proj = curV / dw * 7;
         }
         // O'sish: oylikda oxirgi 6 oyning o'rtacha oylik o'sishi;
@@ -3548,7 +3555,7 @@ if (authenticated && !dbReady) {
           return '<div class="gr-kpi"><span>' + lbl + '</span><b>' + (typeof v === 'number' ? fmtMoney(Math.round(v)) + ' <small>' + unit + '</small>' : v) + '</b><em class="' + (cls || '') + '">' + note + '</em></div>';
         };
         document.getElementById('grKpis').innerHTML =
-          kp(gg.cur + ' (hozircha)', curV, proj != null ? 'Prognoz: ' + fmtMoney(Math.round(proj)) + (cmpCur ? ' <i class="pf-d ' + cmpCur.c + '">' + cmpCur.t + '</i>' : '') : grLabel(cur.d, g, true))
+          kp(gg.cur + ' (hozircha)', curV, proj != null ? 'Prognoz: ' + fmtMoney(Math.round(proj)) + (cmpCur ? ' <i class="pf-d ' + cmpCur.c + '">' + cmpCur.t + '</i>' : '') + (projEarly ? ' <span class="gr-cur-tag" style="margin-left:0">taxminiy, ma\'lumot kam</span>' : '') : grLabel(cur.d, g, true))
           + kp(gg.last, lastV, '<i class="pf-d ' + p1.c + '">' + p1.t + '</i> ' + (prev2 ? 'oldingisiga nisbatan' : ''))
           + kp(growLbl, avg == null ? '—' : (avg >= 0 ? '+' : '') + avg.toFixed(1) + '%', growNote, avg == null ? '' : avg >= 0 ? 'is-pos' : 'is-neg')
           + kp(gg.sum, total, best ? 'Eng yaxshi ' + gg.one + ': ' + grLabel(best.d, g, true) : '');

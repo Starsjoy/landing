@@ -12,6 +12,12 @@ const TZ = 5 * 60 * 60 * 1000;
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
 }
+// Chetki 10% (eng past va eng yuqori) kunlar tashlangan o'rtacha: bayram yoki yirik xarid prognozni buzmasin
+function trimMean(a: number[]) {
+  const s = [...a].sort((x, y) => x - y), c = Math.floor(s.length / 10);
+  const t = s.slice(c, s.length - c);
+  return t.length ? t.reduce((x, y) => x + y, 0) / t.length : 0;
+}
 const ymd = (ms: number) => new Date(ms + TZ).toISOString().slice(0, 10);
 
 export const GET: APIRoute = async ({ request, cookies }) => {
@@ -57,5 +63,16 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       ? { d, p: { sj: r.sj, uz: r.uz, ps: r.ps, p24: r.p24, ud: r.ud, jami: r.jami }, r: r.r, n: r.n }
       : { d, p: zero, r: zero, n: zero };
   });
-  return json({ ok: true, gran, first, today: ymd(todayStart), buckets });
+
+  // Oylik prognoz tayanchi: oxirgi 30 to'liq kundagi odatiy kunlik ko'rsatkich
+  let base: Record<'p' | 'r' | 'n', typeof zero> | null = null;
+  if (gran === 'month') {
+    const dr = await getProjectProfit(new Date(todayStart - 30 * DAY).toISOString(), new Date(todayStart - 1).toISOString(), 'day');
+    const dm = new Map(dr.map((r) => [r.d, r]));
+    const days = Array.from({ length: 30 }, (_, i) => dm.get(ymd(todayStart - (i + 1) * DAY)));
+    const pick = (f: (r: (typeof dr)[number]) => typeof zero) =>
+      Object.fromEntries((Object.keys(zero) as Array<keyof typeof zero>).map((k) => [k, trimMean(days.map((r) => (r ? f(r)[k] : 0)))])) as typeof zero;
+    base = { p: pick((r) => r), r: pick((r) => r.r), n: pick((r) => r.n) };
+  }
+  return json({ ok: true, gran, first, today: ymd(todayStart), buckets, base });
 };
